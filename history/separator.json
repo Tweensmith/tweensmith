@@ -1,0 +1,26 @@
+{
+  "slug": "separator",
+  "since": "0.1.0",
+  "changes": [
+    { "version": "0.1.0", "date": "2026-12-04", "kind": "changed", "summary": "The gallery's sample address uses the reserved `.example` ending (you@company.example) instead of a made-up domain that could be someone's real site. Only sample text changed." },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The margins from `spacing` and the width and margins from `inset` are set by the stylesheet now, not written on the element, so a single class of your own can change them. It looks the same."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-22",
+      "kind": "added",
+      "summary": "First version of Separator."
+    }
+  ]
+}

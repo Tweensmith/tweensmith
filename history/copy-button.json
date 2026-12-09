@@ -1,0 +1,31 @@
+{
+  "slug": "copy-button",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "New `labels` to change any of its words, which a Phrasebook on <Theme> can also set. The root carries `data-success`, `data-error` and `data-disabled` while those states are on, listed in a new `styling` field, and the value reads the Theme's code size."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "Right to left: the wider padding, the space after the value and the space after the prompt sit on the correct side."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Copy Button."
+    }
+  ]
+}

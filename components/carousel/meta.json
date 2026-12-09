@@ -1,0 +1,155 @@
+{
+  "name": "Carousel",
+  "slug": "carousel",
+  "export": "Carousel",
+  "order": 93.5,
+  "kind": "components",
+  "category": "display",
+  "subcategory": "containers",
+  "platform": "web",
+  "level": "composite",
+  "tier": "free",
+  "added": "2026-11-25",
+  "hint": "Drag the row and let go: the dot lights where it will land before it gets there. Flick to pass several. Tab to the region and use the arrow keys, Home and End.",
+  "description": "Flat slides in a row that you drag, flick, swipe sideways on a trackpad or step through with arrows, dots and keys. It knows where it will come to rest the moment you let go: the release speed is projected forward, the slide to land on is picked, and one spring runs there starting at your hand's own speed, so there is no stop and no second move. The dots, the count and the arrows change at that moment. Held, the row follows the finger exactly; a vertical swipe stays the page's scroll. The ends give and spring back, or with loop it goes round without cloning a single slide. Any slide shape: a number of slides per view (fractional, to show a peek), or each slide its own width.",
+  "intents": [
+    "a row of cards you can swipe through",
+    "what's new or release notes carousel on a product home",
+    "slider of slides with arrows and dots",
+    "swipeable gallery that snaps to each slide",
+    "show one and a bit cards so the next one peeks",
+    "looping carousel without duplicated slides",
+    "accessible carousel with keyboard and screen reader support"
+  ],
+  "tags": [
+    "carousel",
+    "slider",
+    "slideshow",
+    "swipe",
+    "snap",
+    "drag",
+    "flick",
+    "inertia",
+    "loop",
+    "dots",
+    "pagination",
+    "arrows",
+    "autoplay",
+    "peek",
+    "trackpad"
+  ],
+  "usage": "Use for a handful of things of the same kind that do not all need to be seen at once: release notes, featured items, testimonials, a set of plans or photos on a phone. Not for content people must compare side by side (use a grid or a table), not for a single sequence people must complete (use a Stepper), and not as the only way to reach important actions: what is on slide five is easy to miss. Each child is a slide. `perView` is how many slides show at once (1.2 shows a peek of the next one) or \"auto\" (each slide is as wide as its own content or CSS); `gap` is the space between them in px (default the `--ts-carousel-gap` variable, 16px); `align` puts the landing slide at the start or the centre. Slide widths are CSS: `--ts-carousel-per` and `--ts-carousel-gap` on the root, or your own width on each slide with perView \"auto\". A resize keeps the current slide in place. Release: a slow drag past half a slide advances one; a release at 300px/s or faster always lands ahead of its motion; the landing coasts 0.2s of the release speed (capped at 6000px/s) and is never more than `maxFlick` slides from where the drag began. Without `loop` the row gives past the ends and springs back, and the arrow at an end is disabled. With `loop` the slides go round with no clones: each slide is placed by its own transform where it can be seen, so the DOM holds each one once. Looping needs the slides together to be wider than the view plus the widest slide (five slides at perView 1.2 do; three at perView 3 do not, and then it does not loop). Reading and Tab order are always the slides' own order. Uncontrolled: `defaultIndex`. Controlled: `index` with `onIndexChange(index, reason)`; a landing you do not take goes back to `index`. The ref is the root element and carries `next()`, `prev()` and `goTo(i)`. `autoplay` (milliseconds) advances by itself with a visible Pause / Play; it waits while a pointer is over it, keyboard focus is inside, a finger is down, the tab is hidden or it is off screen, and stops for good once the reader moves it. Leave it off unless the content is a showcase. Slides that are not wholly in view are inert; a press on a peeking slide brings it in. Mark a part of a slide that drags by itself with `data-carousel-ignore` (inputs, textareas, selects and sliders are left alone already). Touch: the row takes a sideways swipe and leaves a vertical one to the page (touch-action: pan-y); arrows and dots are 44px targets on touch screens. Under reduced motion a drag still follows the finger, every landing is immediate with a 0.2s fade, and autoplay never starts. Print shows every slide, stacked. `demo` shows Northwind's What's new (gallery only); with the default `perView` it shows 1.2 slides on a wide screen and one on a phone.",
+  "states": [
+    "default",
+    "active",
+    "focus",
+    "disabled"
+  ],
+  "previewState": "default",
+  "keyboard": [
+    { "keys": "Tab", "does": "Reaches the region (one stop), then the controls inside the slides that are wholly in view, then Pause, the dots and the arrows." },
+    { "keys": "ArrowRight / ArrowLeft", "does": "Next or previous slide (mirrored right to left). Wraps with loop.", "when": "focus anywhere in the region, not in a field or a control that uses arrow keys" },
+    { "keys": "Home / End", "does": "First or last slide.", "when": "focus in the region" },
+    { "keys": "PageDown / PageUp", "does": "Forward or back by as many slides as are wholly in view.", "when": "focus in the region" },
+    { "keys": "Enter / Space", "does": "On an arrow, a dot or Pause: presses it." }
+  ],
+  "screenReader": "A region named by `label` with the role description \"carousel\" and the description \"Arrow keys move between slides.\" Each slide is a group with the role description \"slide\" named \"3 of 7\"; slides not wholly in view are inert, so they are not read until they are shown. The arrows are buttons named \"Previous slide\" and \"Next slide\" (disabled at an end without loop); the dots are a group \"Choose a slide\" of buttons named \"Slide 3 of 7\", the current one marked aria-current. When the reader changes the slide (drag, wheel, keys, arrows, dots), a polite live line says \"Slide 3 of 7\"; it is silent while autoplay runs, and for changes made by the app. Pause / Play is a button named \"Pause\" or \"Play\". Every string is in `labels`.",
+  "controls": [
+    { "group": "Layout", "key": "perView", "label": "Slides in view", "type": "select", "options": [1, 1.2, 1.5, 2, 3, "auto"], "default": 1 },
+    { "group": "Layout", "key": "align", "label": "Align", "type": "select", "options": ["start", "center"], "default": "start" },
+    { "group": "Movement", "key": "loop", "label": "Loop", "type": "toggle", "default": false },
+    { "group": "Movement", "key": "maxFlick", "label": "Most slides a flick passes", "type": "range", "min": 1, "max": 6, "step": 1, "default": 3 },
+    { "group": "Movement", "key": "spring", "label": "Spring", "type": "select", "options": ["snappy", "settle", "soft", "entrance", "playful"], "default": "settle" },
+    { "group": "Movement", "key": "draggable", "label": "Drag and swipe", "type": "toggle", "default": true },
+    { "group": "Movement", "key": "autoplay", "label": "Autoplay", "type": "select", "options": [false, 4000, 6000, 9000], "default": false },
+    { "group": "Controls", "key": "arrows", "label": "Arrows", "type": "toggle", "default": true },
+    { "group": "Controls", "key": "dots", "label": "Dots", "type": "toggle", "default": true },
+    { "group": "Content", "key": "label", "label": "Label", "type": "text", "default": "" },
+    { "group": "State", "key": "defaultIndex", "label": "Starting slide", "type": "range", "min": 0, "max": 4, "step": 1, "default": 0 },
+    { "group": "State", "key": "disabled", "label": "Disabled", "type": "toggle", "default": false },
+    { "group": "Demo", "key": "demo", "label": "Sample content", "type": "toggle", "default": false }
+  ],
+  "presets": {
+    "Peek and loop": { "perView": 1.2, "loop": true },
+    "Centred cards": { "perView": 1.5, "align": "center", "loop": true },
+    "Showcase": { "autoplay": 6000, "loop": true }
+  },
+  "demoProps": {
+    "demo": true
+  },
+  "dataProps": [
+    { "key": "children", "type": "ReactNode", "description": "The slides: each child is one slide, wrapped in a group named \"3 of 7\". A slide keeps working: a press that does not move reaches its links and buttons." },
+    { "key": "index", "type": "number", "description": "Controlled slide index. Pass it with onIndexChange; a landing you do not take goes back here. A new value moves the row there quietly (no live line)." },
+    { "key": "defaultIndex", "type": "number", "description": "Starting slide when uncontrolled. Shown in place on a server render when perView is a number.", "default": 0 },
+    { "key": "onIndexChange", "type": "(index: number, reason: \"drag\" | \"wheel\" | \"key\" | \"arrow\" | \"dot\" | \"press\" | \"autoplay\" | \"api\") => void", "description": "Called the moment a landing is decided (at the release, not on arrival), once per new slide." },
+    { "key": "perView", "type": "number | \"auto\"", "description": "Slides in view at once; fractional shows a peek of the next one. \"auto\": each slide is as wide as its content or your CSS.", "default": 1 },
+    { "key": "gap", "type": "number", "description": "Space between slides in px. Left out, the --ts-carousel-gap variable (16px)." },
+    { "key": "align", "type": "\"start\" | \"center\"", "description": "Where the landing slide sits in the view. Without loop, \"start\" stops at the last full view; \"center\" centres every slide, the first and last too.", "default": "start" },
+    { "key": "loop", "type": "boolean", "description": "Go round, with no cloned slides. Needs the slides together to be wider than the view plus the widest slide; below that it does not loop.", "default": false },
+    { "key": "maxFlick", "type": "number", "description": "The most slides one release can pass, counted from where the drag began.", "default": 3 },
+    { "key": "arrows", "type": "boolean", "description": "Previous and next buttons (the kit's Button).", "default": true },
+    { "key": "dots", "type": "boolean", "description": "One dot per landing, the current one marked; with autoplay the current dot fills as the time passes.", "default": true },
+    { "key": "autoplay", "type": "number | false", "description": "Milliseconds per slide, or false. Waits on hover, keyboard focus inside, a finger down, a hidden tab and off screen; stops for good when the reader moves the row; never under reduced motion.", "default": false },
+    { "key": "draggable", "type": "boolean", "description": "Drag, flick and the sideways trackpad swipe. false leaves arrows, dots and keys.", "default": true },
+    { "key": "spring", "type": "\"snappy\" | \"settle\" | \"soft\" | \"entrance\" | \"playful\"", "description": "The kit's named spring each landing runs on (tokens.json motion.springs).", "default": "settle" },
+    { "key": "label", "type": "string", "description": "The region's accessible name (\"Slides\" when empty).", "default": "" },
+    { "key": "labels", "type": "{ carousel?: string; slide?: string; name?: string; previous?: string; next?: string; pause?: string; play?: string; dots?: string; hint?: string; slideOf?: string | ((i: number, n: number) => string); goTo?: string | ((i: number, n: number) => string); announce?: string | ((i: number, n: number) => string) }", "description": "Every fixed string: the role descriptions, button names, the dots' group, the keys hint, each slide's name (\"{index} of {count}\", read \"3 of 7\"), each dot's name and the live line (\"Slide {index} of {count}\"). The last three take {index} and {count}, or a function (index, count) as before. A Phrasebook on <Theme> sets them for every carousel." },
+    { "key": "disabled", "type": "boolean", "description": "The row does not move: no drag, wheel or keys; arrows, dots and Pause are disabled. What is in the slides still works.", "default": false },
+    { "key": "demo", "type": "boolean", "description": "With no children: Northwind's What's new, five release cards. Gallery only.", "default": false },
+    { "key": "as", "type": "string", "description": "The root element's tag.", "default": "section" },
+    { "key": "className", "type": "string", "description": "Class on the root." },
+    { "key": "style", "type": "React.CSSProperties", "description": "Style on the root (set the variables listed under styling here)." },
+    { "key": "ref", "type": "Ref<HTMLElement & { next(): void; prev(): void; goTo(index: number): void }>", "description": "The root element. It carries next(), prev() and goTo(i), which move the row like the arrows (quietly: no live line, autoplay keeps going)." },
+    { "key": "...rest", "type": "attributes", "description": "Any other attribute (id, data-*, aria-*, event handlers) goes to the root <section>." }
+  ],
+  "styling": {
+    "root": {
+      "element": "section",
+      "otherwise": "the `as` tag when it is set"
+    },
+    "states": [
+      {
+        "name": "disabled",
+        "when": "`disabled` is on"
+      }
+    ],
+    "options": [
+      {
+        "name": "align",
+        "values": [
+          "center"
+        ],
+        "absent": "start"
+      }
+    ],
+    "variables": [
+      {
+        "name": "carousel-per",
+        "default": "`perView`, 1 by default (a value you set wins over the prop)",
+        "does": "How many slides show at once",
+        "only": "`perView` a number"
+      },
+      {
+        "name": "carousel-gap",
+        "default": "16px, or `gap` when it is set (a value you set wins over the prop)",
+        "does": "Space between slides"
+      },
+      {
+        "name": "carousel-radius",
+        "default": "radius-lg",
+        "does": "The corners of the focus ring"
+      },
+      {
+        "name": "carousel-dot-width",
+        "default": "18px",
+        "does": "Each dot's width"
+      },
+      {
+        "name": "carousel-dot-height",
+        "default": "3px",
+        "does": "Each dot's height"
+      }
+    ]
+  },
+  "example": "import { Carousel } from \"@tweensmith/ui/carousel\";\n\nconst [slide, setSlide] = useState(0);\n\n<Carousel label=\"What's new\" perView={1.2} loop index={slide} onIndexChange={(i) => setSlide(i)}>\n  {releases.map((r) => (\n    <article key={r.id} className=\"release\">\n      <h3>{r.title}</h3>\n      <p>{r.summary}</p>\n      <a href={r.href}>Read more</a>\n    </article>\n  ))}\n</Carousel>"
+}

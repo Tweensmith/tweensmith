@@ -1,0 +1,416 @@
+{
+  "name": "Date Picker",
+  "slug": "date-picker",
+  "export": "DatePicker",
+  "order": 30,
+  "kind": "components",
+  "category": "forms",
+  "subcategory": "pickers",
+  "platform": "web",
+  "level": "composite",
+  "tier": "free",
+  "added": "2026-11-30",
+  "hint": "Click a start day, hover to preview the span, click an end day.",
+  "description": "Single-date or range calendar with one or two months. Months slide in the direction you travel, the range band follows the pointer before you commit, and the header counts the days (or nights). Takes a value, works in a form, formats through Intl.",
+  "intents": [
+    "pick check in and check out dates",
+    "date range picker",
+    "choose a date",
+    "booking calendar",
+    "select travel dates"
+  ],
+  "tags": [
+    "date",
+    "calendar",
+    "range",
+    "booking",
+    "check-in",
+    "nights",
+    "schedule",
+    "day picker"
+  ],
+  "usage": "Use `mode=\"range\"` for stays, bookings and reporting periods, `single` for one day. Pass `value` + `onChange` (or `defaultValue`): range mode takes { start, end }, single mode a date; dates may be Date objects or \"YYYY-MM-DD\" strings, and onChange(next, iso) gives both. With no value nothing is selected. Bound what can be picked with `disablePast` (on by default), `min`, `max` and `isDateDisabled`. In a form give it `name` (range mode posts `${name}Start` and `${name}End`, as \"YYYY-MM-DD\") and `required`; show a server message with `error`. Dates and weekday names follow `locale` (the Theme's by default) or your `formatDate`; set `unit` (\"night\" for stays) or `formatCount` for the count, and any wording through `labels` (emptyRange, emptySingle, pickStart, pickEnd, chooseOne, range, rangeOpen, dayCount, nightCount, unitCount, preview, confirm, today, daysAgo, daysAway, clear, previousMonth, nextMonth, withMark, startMark, endMark, selectedMark, todayMark, requiredRange, requiredSingle); a Phrasebook on <Theme> fills the rest. Give it `aria-label` when no heading names it. Arrow keys, PageUp/PageDown and Home/End move focus; Enter or Space picks. In a right-to-left page the calendar mirrors: the first month and the first day of the week are on the right, the band runs leftward from the start day, the previous-month arrow is on the right and points right, and the left and right arrow keys and a sideways swipe follow the screen (the left arrow moves to the next day). It is an inline calendar: to open it from a field, put it in a Popover.",
+  "states": [
+    "default",
+    "focus",
+    "disabled"
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab / Shift+Tab",
+      "does": "Moves through Clear (shown once a day is picked), Previous month, Next month, then one day of the calendar: the day last focused, else the first day that can be picked. Tab from that day leaves the picker. A month button that cannot go further is disabled and skipped; with `disabled` nothing in the picker takes focus."
+    },
+    {
+      "keys": "ArrowLeft / ArrowRight",
+      "does": "Moves to the day before or after. Right to left the two swap: ArrowLeft is the next day.",
+      "when": "on a day"
+    },
+    {
+      "keys": "ArrowUp / ArrowDown",
+      "does": "Moves to the same weekday a week before or after.",
+      "when": "on a day"
+    },
+    {
+      "keys": "Home / End",
+      "does": "Moves to the first or last day of the week.",
+      "when": "on a day"
+    },
+    {
+      "keys": "PageUp / PageDown",
+      "does": "Moves to the same day in the month before or after, or to that month's last day when it is shorter (31 January to 28 February).",
+      "when": "on a day"
+    },
+    {
+      "keys": "ArrowLeft / ArrowRight / ArrowUp / ArrowDown / Home / End / PageUp / PageDown",
+      "does": "A move past the first or last day that can be picked (`min`, `max`, `disablePast`) stops on that day, and a move into a month that is not showing slides to it. A day `isDateDisabled` switches off does not take focus: a move that would land on one carries on to the next day that can be picked. Arrows keep going the same way, a day at a time or a week at a time on the same weekday; Home and End stop at the first or last day of that week that can be picked; PageUp and PageDown take the nearest such day of the month they land in. With none to reach, focus stays where it is.",
+      "when": "on a day"
+    },
+    {
+      "keys": "Enter / Space",
+      "does": "Picks the focused day. In range mode the first pick is the start and a later day picked second is the end; a pick once the range is whole, or on or before the start, starts again from that day. With `readOnly` the arrow keys still move focus and these two pick nothing.",
+      "when": "on a day"
+    },
+    {
+      "keys": "Enter / Space",
+      "does": "Removes the pick and moves focus to the day that takes Tab.",
+      "when": "on Clear"
+    },
+    {
+      "keys": "Enter / Space",
+      "does": "Shows the month before or after; focus stays on the button. A button that cannot go further after the press turns disabled and hands focus to the other month button.",
+      "when": "on Previous month or Next month"
+    }
+  ],
+  "screenReader": "A group with no name of its own: name it with `aria-label` or `aria-labelledby`. The error line is its description while one shows. The header is a polite live region: it reads the picked date in full (\"Thursday, December 10, 2026\", where the eye gets \"Thu, Dec 10, 2026\") or the range, and the line under it, which is the count of days or what to do next (\"Pick an end date\"), and while a range is half picked each move reads the range it would make. Each month is a grid named by its month and year (\"December 2026\") with the weekdays as column headers read in full (\"Monday\"). Each day is a button named by its whole date and then what applies: \"today\", \"start\", \"end\", or \"selected\" in single mode (\"Tuesday, December 1, 2026, today\"); today's button is also `aria-current=\"date\"`. A picked start or end day is pressed, and its cell and the cells between the two are selected; a day that cannot be picked is disabled. Clear, Previous month and Next month are named buttons, and a month button that cannot go further is disabled. An error, yours or the one `required` shows, is an alert. `disabled` marks the group and its grids aria-disabled; `readOnly` marks the grids aria-readonly.",
+  "controls": [
+    {
+      "group": "Mode",
+      "key": "mode",
+      "label": "Mode",
+      "type": "select",
+      "options": [
+        "range",
+        "single"
+      ],
+      "default": "range"
+    },
+    {
+      "group": "Layout",
+      "key": "months",
+      "label": "Months shown",
+      "type": "range",
+      "min": 1,
+      "max": 2,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "group": "Layout",
+      "key": "weekStartsOn",
+      "label": "Week starts",
+      "type": "select",
+      "options": [
+        {
+          "label": "Sunday",
+          "value": 0
+        },
+        {
+          "label": "Monday",
+          "value": 1
+        }
+      ],
+      "default": 1
+    },
+    {
+      "group": "Layout",
+      "key": "cell",
+      "label": "Cell size",
+      "type": "range",
+      "min": 32,
+      "max": 52,
+      "step": 1,
+      "default": 40
+    },
+    {
+      "group": "Behaviour",
+      "key": "disablePast",
+      "label": "Disable past days",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "group": "Initial",
+      "key": "startOffset",
+      "label": "Start (days from today, −1 none)",
+      "type": "range",
+      "min": -1,
+      "max": 30,
+      "step": 1,
+      "default": -1
+    },
+    {
+      "group": "Initial",
+      "key": "length",
+      "label": "Length",
+      "type": "range",
+      "min": 0,
+      "max": 21,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "group": "Content",
+      "key": "unit",
+      "label": "Unit",
+      "type": "text",
+      "default": "day"
+    },
+    {
+      "group": "State",
+      "key": "required",
+      "label": "Required",
+      "type": "toggle",
+      "default": false
+    },
+    {
+      "group": "State",
+      "key": "readOnly",
+      "label": "Read only",
+      "type": "toggle",
+      "default": false
+    },
+    {
+      "group": "State",
+      "key": "disabled",
+      "label": "Disabled",
+      "type": "toggle",
+      "default": false
+    },
+    {
+      "group": "Demo",
+      "key": "demo",
+      "label": "Sample content",
+      "type": "toggle",
+      "default": false
+    }
+  ],
+  "presets": {
+    "Single date": {
+      "mode": "single",
+      "months": 1
+    },
+    "Compact": {
+      "months": 1,
+      "cell": 34
+    },
+    "Empty": {
+      "startOffset": -1
+    }
+  },
+  "demoProps": {
+    "demo": true,
+    "startOffset": 3,
+    "unit": "night"
+  },
+  "dataProps": [
+    {
+      "key": "value",
+      "type": "{ start?: Date | string | null; end?: Date | string | null } | Date | string | null",
+      "description": "Controlled value. Range mode: { start, end } (end null while picking). Single mode: a date, or { start }. Dates are Date objects or \"YYYY-MM-DD\" strings. Pass it with onChange; leave undefined to let the picker keep its own."
+    },
+    {
+      "key": "defaultValue",
+      "type": "{ start?: Date | string | null; end?: Date | string | null } | Date | string",
+      "description": "Starting value when uncontrolled. A form reset returns to it. Leave it out for no selection."
+    },
+    {
+      "key": "onChange",
+      "type": "(next: { start: Date | null; end: Date | null }, iso: { start: string | null; end: string | null }) => void",
+      "description": "(next: { start: Date | null, end: Date | null }, iso: { start: string | null, end: string | null }) => void, on every pick, Clear and form reset. iso holds the same days as \"YYYY-MM-DD\"."
+    },
+    {
+      "key": "month",
+      "type": "Date | string",
+      "description": "Controlled first month in view (any day of it). Pass with onMonthChange."
+    },
+    {
+      "key": "defaultMonth",
+      "type": "Date | string",
+      "description": "First month in view when uncontrolled. Defaults to the month of the value, else of today."
+    },
+    {
+      "key": "onMonthChange",
+      "type": "(iso: string, detail: { date: Date }) => void",
+      "description": "(iso: string, { date }) => void with the first day of the new first month, when the arrows, a swipe or keyboard focus turns the page."
+    },
+    {
+      "key": "min",
+      "type": "Date | string",
+      "description": "Earliest day that can be picked."
+    },
+    {
+      "key": "max",
+      "type": "Date | string",
+      "description": "Latest day that can be picked; the next-month arrow stops there."
+    },
+    {
+      "key": "isDateDisabled",
+      "type": "(date: Date, iso: string) => boolean",
+      "description": "(date: Date, iso: string) => boolean: true blocks that day (struck through, skipped by Enter)."
+    },
+    {
+      "key": "disablePast",
+      "type": "boolean",
+      "description": "Block days before today.",
+      "default": true
+    },
+    {
+      "key": "today",
+      "type": "Date | string",
+      "description": "The day treated as today (dot, past days, \"Today\"). Defaults to the browser's own date; set it for tests or another time zone. A server cannot know the reader's day, so on a server-rendered page with no `today` the calendar keeps its place, hidden, and appears as soon as the page has loaded; give `today` from the server to have it in the first HTML."
+    },
+    {
+      "key": "locale",
+      "type": "string",
+      "description": "BCP 47 locale for month, day and weekday names (\"fr-FR\", \"ja-JP\"). Default: the locale of the nearest <Theme> (\"en-US\" when none sets one). English locales show two-letter weekdays."
+    },
+    {
+      "key": "formatDate",
+      "type": "(date: Date, kind: \"short\" | \"medium\" | \"long\" | \"month\" | \"weekday\" | \"weekdayLong\") => string | undefined",
+      "description": "(date: Date, kind: \"short\" | \"medium\" | \"long\" | \"month\" | \"weekday\" | \"weekdayLong\") => string, to replace any formatted date; return undefined to keep the Intl one. \"medium\" is the picked date in the header (\"Thu, Dec 10, 2026\"); \"long\" is what a screen reader is given there and each day's name."
+    },
+    {
+      "key": "unit",
+      "type": "string",
+      "description": "Word for the count under a range (\"night\" for stays). \"day\" and \"night\" are written through labels.dayCount and labels.nightCount (so a Phrasebook translates them); any other word through labels.unitCount, pluralised with s.",
+      "default": "day"
+    },
+    {
+      "key": "formatCount",
+      "type": "(n: number) => string",
+      "description": "(n: number) => string for the count under a range, replacing labels.dayCount / nightCount / unitCount; it wins over `labels` and a Phrasebook."
+    },
+    {
+      "key": "labels",
+      "type": "Partial<{ emptyRange: string; emptySingle: string; pickStart: string; pickEnd: string; chooseOne: string; range: string; rangeOpen: string; dayCount: string | { one: string; other: string }; nightCount: string | { one: string; other: string }; unitCount: string | { one: string; other: string }; preview: string; confirm: string; today: string; daysAgo: string | { one: string; other: string }; daysAway: string | { one: string; other: string }; relative: (days: number) => string; clear: string; previousMonth: string; nextMonth: string; withMark: string; startMark: string; endMark: string; selectedMark: string; todayMark: string; requiredRange: string; requiredSingle: string }>",
+      "description": "Words the picker writes or announces, for translation; pass only the ones you change and a Phrasebook on <Theme> fills the rest. Headings: emptyRange (\"Add dates\"), emptySingle (\"Pick a date\"), range (\"{start} – {end}\"), rangeOpen (\"{start} – ?\"). Lines under them: pickStart (\"Pick a start date\"), pickEnd (\"Pick an end date\"), chooseOne (\"Choose one day\"), the range's length dayCount / nightCount / unitCount ({ one: \"{number} day\", other: \"{number} days\" }; unitCount has {unit}), preview (\"{length} · {confirm}\") with confirm (\"pick to confirm\") while the band follows the pointer, and in single mode today (\"Today\"), daysAgo and daysAway ({ one: \"{number} day ago\" … }). Buttons: clear (\"Clear\"), previousMonth, nextMonth. A day's name for screen readers: withMark (\"{label}, {mark}\") with startMark, endMark, selectedMark, todayMark. Messages: requiredRange, requiredSingle. The older relative: (days) => string still writes the single-mode line when you pass it."
+    },
+    {
+      "key": "name",
+      "type": "string",
+      "description": "Form field name. Single mode posts the day as \"YYYY-MM-DD\" under it; range mode posts `${name}Start` and `${name}End` (empty while unset)."
+    },
+    {
+      "key": "startName",
+      "type": "string",
+      "description": "Range mode: field name of the start day, instead of `${name}Start`."
+    },
+    {
+      "key": "endName",
+      "type": "string",
+      "description": "Range mode: field name of the end day, instead of `${name}End`."
+    },
+    {
+      "key": "id",
+      "type": "string",
+      "description": "id of the root group. The root is role=\"group\": name it with aria-label (or aria-labelledby) when no visible heading does; aria-describedby is kept and the error message's id is added to it while one shows."
+    },
+    {
+      "key": "required",
+      "type": "boolean",
+      "description": "A form will not submit until a day (range mode: both ends) is picked; the picker then shows labels.requiredSingle / requiredRange and takes focus.",
+      "default": false
+    },
+    {
+      "key": "disabled",
+      "type": "boolean",
+      "description": "Not focusable, dimmed, left out of FormData, every button inert.",
+      "default": false
+    },
+    {
+      "key": "readOnly",
+      "type": "boolean",
+      "description": "The value shows and months can be browsed, but no day can be picked or cleared.",
+      "default": false
+    },
+    {
+      "key": "error",
+      "type": "string",
+      "description": "A message you already have (for example from the server), shown under the calendar with a red outline until you clear it."
+    },
+    {
+      "key": "demo",
+      "type": "boolean",
+      "description": "Gallery sample: booking wording (check-in, check-out). The gallery also sets startOffset 3 and unit \"night\". Leave off in real UI.",
+      "default": false
+    },
+    {
+      "key": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "description": "The root. ref.current.focus() moves focus to the day a keyboard user would land on (the selected or focused day, else the first open day shown)."
+    },
+    {
+      "key": "...rest",
+      "type": "attributes",
+      "description": "Any other attribute (data-*, aria-*, event handlers) goes to the root, a <div> with the role group, and so do className and style, merged with the root's own."
+    }
+  ],
+  "styling": {
+    "root": {
+      "element": "div"
+    },
+    "states": [
+      {
+        "name": "disabled",
+        "when": "`disabled` is on"
+      },
+      {
+        "name": "readonly",
+        "when": "`readOnly` is on"
+      },
+      {
+        "name": "invalid",
+        "when": "a message shows under the calendar (`error`, or the required message after a blocked submit)"
+      },
+      {
+        "name": "selected",
+        "when": "the day is the picked day, or in the picked range (its start, its end and the days between; not the span previewed while picking)",
+        "on": "each day (its <button>)"
+      },
+      {
+        "name": "current",
+        "when": "the day is today (the `today` prop, else the real date)",
+        "on": "each day (its <button>)"
+      },
+      {
+        "name": "disabled",
+        "when": "the day cannot be picked (before `min`, after `max`, in the past with `disablePast`, blocked by `isDateDisabled`, or the whole picker is disabled)",
+        "on": "each day (its <button>)"
+      }
+    ],
+    "options": [],
+    "variables": [
+      {
+        "name": "date-picker-fill",
+        "default": "surface",
+        "does": "The calendar's background"
+      },
+      {
+        "name": "date-picker-radius",
+        "default": "radius-lg + 2px",
+        "does": "The calendar's corners"
+      },
+      {
+        "name": "date-picker-line",
+        "default": "line",
+        "does": "The calendar's edge (while a message shows, the edge is the danger colour instead)"
+      },
+      {
+        "name": "date-picker-range-fill",
+        "default": "accent at 16%",
+        "does": "In range mode, the band behind a picked range, from its start day to its end day (the lighter band previewed while picking keeps its own colour)"
+      }
+    ]
+  },
+  "example": "const [stay, setStay] = useState<{ start: Date | null; end: Date | null }>({ start: null, end: null });\n\n<form onSubmit={book}>\n  <DatePicker\n    aria-label=\"Stay dates\"\n    value={stay}\n    onChange={(next) => setStay(next)}\n    unit=\"night\"\n    max=\"2027-12-31\"\n    isDateDisabled={(d, iso) => soldOut.has(iso)}\n    name=\"stay\"   /* posts stayStart and stayEnd */\n    required\n    error={serverError}\n  />\n</form>"
+}

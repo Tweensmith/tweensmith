@@ -1,0 +1,57 @@
+{
+  "slug": "pagination",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-03",
+      "kind": "fixed",
+      "scope": "kit",
+      "summary": "A rolling figure written in another script's digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai and the rest) now rolls as a Latin one does, its reel drawn in the same digits; in a right-to-left page those digits, and a Persian percent sign, stand where the same text would put them."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-03",
+      "kind": "fixed",
+      "scope": "kit",
+      "summary": "A rolling figure keeps its digits in order in a right-to-left page (12 no longer reads 21), and a percent sign, a currency or a word around the number stands where the same text would put it."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "fixed",
+      "summary": "On a server-rendered page opened on a phone, React no longer warns that the control size it drew first differs from the server's. The first drawing over server HTML now agrees with the server and the touch size follows at once; the sizes it ends at are the same as before."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "changed",
+      "summary": "The record types `onPageChange`'s event as React's own: the click on a control or the key press on the list. It was typed with the browser's events. Nothing in the component changed."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The root carries data-disabled and data-loading, its promised names are listed in a styling field, its words go through the Phrasebook (with one \"Page {page} of {pages}\" entry for the compact line, so word order can change), and a new `linkAs` prop draws the `getHref` links with a router's link."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "In a right-to-left page the arrows and the … jumps point the way they go, and ArrowRight goes to the previous page."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Pagination."
+    }
+  ]
+}

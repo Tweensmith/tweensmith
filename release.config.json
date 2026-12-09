@@ -1,0 +1,17 @@
+{
+  "_about": "Values the release scripts fill into the licence, the contributor files, the registry and the runtime package. Every value that starts with PLACEHOLDER is the owner's to set; the scripts warn while any is left.",
+  "licenseHolder": "Tweensmith",
+  "licenseYear": "2026",
+  "runtimePackage": "@tweensmith/runtime",
+  "mcpPackage": "@tweensmith/mcp",
+  "mcpName": "com.tweensmith/mcp",
+  "repositoryUrl": "https://github.com/Tweensmith/tweensmith",
+  "homepage": "https://tweensmith.com",
+  "registryUrl": "https://tweensmith.com/r",
+  "docsUrl": "https://tweensmith.com/docs",
+  "securityContact": "security@tweensmith.com",
+  "conductContact": "conduct@tweensmith.com",
+  "registryName": "tweensmith",
+  "installDir": "components/tweensmith",
+  "licenseAllow": ["MIT", "MIT-0", "ISC", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0", "0BSD", "BlueOak-1.0.0", "CC0-1.0", "Unlicense", "Python-2.0"]
+}

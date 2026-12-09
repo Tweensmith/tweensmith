@@ -1,0 +1,146 @@
+{
+  "name": "Button Group",
+  "slug": "button-group",
+  "export": "ButtonGroup",
+  "order": 10.5,
+  "kind": "components",
+  "category": "actions",
+  "subcategory": "buttons",
+  "platform": "web",
+  "level": "primitive",
+  "tier": "free",
+  "added": "2026-11-25",
+  "hint": "Drag the handle on the panel's edge (or focus it and use the arrow keys): the actions fold into More and come back as the room does.",
+  "description": "A set of actions that belong together (Save / Save and close; Reply, Forward, Archive; Previous / Next), drawn and behaving as one object that always fits where it is put. When its row is too narrow, the trailing actions (lowest priority first) fold into one More button that opens the kit's Dropdown Menu with exactly those actions, decided by measuring before paint, so a narrow first paint never shows a wrapped or clipped row; when room returns they come back. An action that leaves closes into the More button and one that returns opens out of it on a named spring, the neighbours sliding by transform. Attached, it is one outline: outer corners follow the theme's button shape, inner corners are square, and there is exactly one hairline between neighbours whatever their variants; the seam beside a hovered or pressed button steps back, and the focused button's ring draws whole above its neighbours.",
+  "intents": [
+    "group of related action buttons",
+    "toolbar of text buttons above a table that fits a narrow screen",
+    "save and save and close buttons joined together",
+    "previous and next buttons as one control",
+    "actions that collapse into a more menu when there is no room",
+    "joined buttons with one outline",
+    "reply forward archive actions in a row"
+  ],
+  "tags": [
+    "button group",
+    "buttons",
+    "actions",
+    "joined buttons",
+    "overflow",
+    "more menu",
+    "priority plus",
+    "fold",
+    "responsive toolbar",
+    "segmented actions",
+    "action bar"
+  ],
+  "usage": "Use for two to about eight actions that belong to one thing (a record, a view, a selection) and should read as one object. Not for choosing one option out of several (use Segmented Control: a group chooses nothing), not for a row of icon-only tools with tooltips and arrow-key movement (use Icon Toolbar), and not for one main action with alternatives under it (Split Button). Children are Buttons: `<ButtonGroup label=\"Message\"><Button>Reply</Button><Button>Forward</Button></ButtonGroup>`. The group's `size`, `variant` and `disabled` reach every Button that did not set its own (the child's own prop wins); a child's ref, handlers and aria-* are untouched. A DropdownMenu child gets a Button trigger in the group's style and, folded, becomes a submenu of More; a wrapper around one Button (a Tooltip) passes the defaults to that Button; any other child keeps its own look and takes its slot, seam and outline. `priority` (higher stays longer) and `menuLabel` (the menu text of an icon-only button) are read from a child and never reach the DOM. Folding needs a box: a horizontal group asks for its natural width and may shrink below it, so put it in a flex row (give it `flex: 0 1 auto`) or a block; two groups in one row share the room in proportion to their natural widths. `fullWidth` shares the row equally between the actions that show. A vertical group never folds. `overflow=\"none\"` keeps every action in the row and lets the group keep its natural width. Right to left mirrors corners, seams and the fold. Touch: every button is at least 44px tall on a touch screen, the More button at least 44px wide, and folded actions are rows of the menu, 44px on touch. Name the group with `label` (or aria-labelledby): it is required for an icon-only set and the group warns in development without one. Under reduced motion actions fold and return at once, in place; the seams still step back (a colour change). Print shows every action, none in a menu.",
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "active",
+    "disabled"
+  ],
+  "keyboard": [
+    { "keys": "Tab / Shift+Tab", "does": "Moves between the buttons in order: each is its own tab stop, and the More button is the last when actions are folded. The group takes no arrow keys." },
+    { "keys": "Enter / Space", "does": "Presses the focused button; on More, opens the menu on its first item." },
+    { "keys": "ArrowDown / ArrowUp", "does": "Opens the menu on its first or last item.", "when": "on the More button" },
+    { "keys": "ArrowDown / ArrowUp / Home / End", "does": "Moves between the folded actions; Enter or Space does what the button did and closes the menu.", "when": "in the More menu" },
+    { "keys": "Escape", "does": "Closes the menu and puts focus back on More.", "when": "in the More menu" }
+  ],
+  "screenReader": "A group (role=\"group\") named by `label`. Each action is announced as its own button. When actions are folded the last button is the More button, named \"3 more actions\" (from `labels.count`), a menu button that says whether it is expanded; its menu items carry each action's label, and a disabled action is a disabled item. An action that folds while it has focus hands focus to More, and takes it back when it returns, so focus is never lost to the page.",
+  "controls": [
+    { "group": "Look", "key": "attached", "label": "Attached", "type": "toggle", "default": true },
+    { "group": "Look", "key": "variant", "label": "Variant", "type": "select", "options": ["primary", "secondary", "ghost", "danger"], "default": "secondary" },
+    { "group": "Look", "key": "size", "label": "Size", "type": "select", "options": ["sm", "md", "lg"], "default": "md" },
+    { "group": "Layout", "key": "orientation", "label": "Orientation", "type": "select", "options": ["horizontal", "vertical"], "default": "horizontal" },
+    { "group": "Layout", "key": "fullWidth", "label": "Full width", "type": "toggle", "default": false },
+    { "group": "Layout", "key": "overflow", "label": "When there is no room", "type": "select", "options": ["fold", "none"], "default": "fold" },
+    { "group": "Motion", "key": "spring", "label": "Spring", "type": "select", "options": ["snappy", "settle", "soft", "entrance", "playful"], "default": "snappy" },
+    { "group": "State", "key": "disabled", "label": "Disabled", "type": "toggle", "default": false },
+    { "group": "Demo", "key": "demo", "label": "Sample content", "type": "toggle", "default": false }
+  ],
+  "presets": {
+    "Apart": { "attached": false },
+    "Quiet": { "variant": "ghost" }
+  },
+  "demoProps": {
+    "demo": true
+  },
+  "dataProps": [
+    { "key": "children", "type": "ReactNode", "description": "The actions, in order: Buttons, a DropdownMenu, a wrapper around one Button (a Tooltip), or another element. A child may carry `priority` (number, higher stays in the row longest; default 0) and `menuLabel` (the text its menu item shows, for an icon-only button); both are read by the group and never reach the DOM." },
+    { "key": "attached", "type": "boolean", "description": "Join the buttons into one outline with one hairline between neighbours. false: the same set with a gap (--ts-button-group-gap) and every button its own shape.", "default": true },
+    { "key": "orientation", "type": "\"horizontal\" | \"vertical\"", "description": "A vertical group stacks the actions, gives them one width and never folds.", "default": "horizontal" },
+    { "key": "size", "type": "\"sm\" | \"md\" | \"lg\"", "description": "Passed to every Button that does not set its own, and to the More button.", "default": "md" },
+    { "key": "variant", "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"", "description": "The Button variant passed to every child that does not set its own, and the More button's. A child may use any Button variant.", "default": "secondary" },
+    { "key": "fullWidth", "type": "boolean", "description": "Fill the row and share it equally between the actions that show.", "default": false },
+    { "key": "overflow", "type": "\"fold\" | \"none\"", "description": "fold: trailing actions fold into More when the row is too narrow. none: every action stays in the row, at the group's natural width.", "default": "fold" },
+    { "key": "spring", "type": "\"snappy\" | \"settle\" | \"soft\" | \"entrance\" | \"playful\"", "description": "The kit's named spring that folding and returning move on.", "default": "snappy" },
+    { "key": "label", "type": "string", "description": "The group's accessible name. Required for an icon-only set (or pass aria-labelledby); the group warns in development without one." },
+    { "key": "labels", "type": "{ more?: string; count?: string | { one?: string; other?: string }; options?: string; action?: string }", "description": "Every fixed string: `more` names the menu (\"More\"), `count` names the More button, with {n} for how many actions it holds (\"{n} more actions\"; a { one, other } pair picks by the count); `options` and `action` are the menu text of a Dropdown Menu or a Button that gives none (\"Options\", \"Continue\"). A Phrasebook on <Theme> sets them for every group." },
+    { "key": "disabled", "type": "boolean", "description": "Disables every Button that does not set its own `disabled`, and the More button.", "default": false },
+    { "key": "onFoldChange", "type": "(count: number) => void", "description": "Called with how many actions are in the menu, each time that number changes (not on a first measure that folds none)." },
+    { "key": "demo", "type": "boolean", "description": "With no children: a Northwind schedule whose toolbar folds as its panel is narrowed by a handle. Gallery only.", "default": false },
+    { "key": "as", "type": "string", "description": "The root element's tag.", "default": "div" },
+    { "key": "className", "type": "string", "description": "Class on the root element." },
+    { "key": "style", "type": "React.CSSProperties", "description": "Style on the root element (set the variables listed under styling here)." },
+    { "key": "ref", "type": "Ref<HTMLDivElement>", "description": "The root element." },
+    { "key": "...rest", "type": "attributes", "description": "Any other attribute (id, data-*, aria-labelledby, event handlers) goes to the root <div> (or the `as` tag)." }
+  ],
+  "styling": {
+    "root": {
+      "element": "div",
+      "otherwise": "the `as` tag when it is set"
+    },
+    "states": [
+      {
+        "name": "disabled",
+        "when": "`disabled` is on"
+      }
+    ],
+    "options": [
+      {
+        "name": "orientation",
+        "values": [
+          "horizontal",
+          "vertical"
+        ],
+        "absent": "never: always written, horizontal by default"
+      }
+    ],
+    "variables": [
+      {
+        "name": "button-group-radius",
+        "default": "radius-button (radius-md when the theme sets none)",
+        "does": "The outer corners of the joined outline",
+        "only": "attached"
+      },
+      {
+        "name": "button-group-line",
+        "default": "line",
+        "does": "The joined outline's edge",
+        "only": "attached"
+      },
+      {
+        "name": "button-group-seam-line",
+        "default": "ink at 16%",
+        "does": "The hairline between two buttons that are not filled",
+        "only": "attached"
+      },
+      {
+        "name": "button-group-seam-fill",
+        "default": "bg at 58%",
+        "does": "The seam between two filled buttons (primary, danger), the page showing through",
+        "only": "attached"
+      },
+      {
+        "name": "button-group-gap",
+        "default": "8px",
+        "does": "Space between the buttons",
+        "only": "`attached` off"
+      }
+    ]
+  },
+  "example": "import { ButtonGroup } from \"@tweensmith/ui/button-group\";\nimport { Button } from \"@tweensmith/ui/button\";\n\n<ButtonGroup label=\"Invoice actions\" onFoldChange={(n) => track(\"folded\", n)}>\n  <Button variant=\"primary\" priority={2} onClick={send}>Send</Button>\n  <Button onClick={duplicate}>Duplicate</Button>\n  <Button onClick={download}>Download PDF</Button>\n  <Button variant=\"danger\" onClick={remove}>Delete</Button>\n</ButtonGroup>"
+}

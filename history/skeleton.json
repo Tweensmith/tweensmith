@@ -1,0 +1,25 @@
+{
+  "slug": "skeleton",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The root carries data-loading while the placeholder shows, for your own CSS to hook. The hidden \"Loading\" name is kept in a table of words, so a Phrasebook given to <Theme> translates it; a `label` of your own is used as it is."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Skeleton."
+    }
+  ]
+}

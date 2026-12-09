@@ -1,0 +1,23 @@
+# installed and built
+node_modules/
+dist/
+coverage/
+*.tgz
+
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# editors and systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# logs
+npm-debug.log*
+*.log

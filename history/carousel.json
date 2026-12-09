@@ -1,0 +1,19 @@
+{
+  "slug": "carousel",
+  "since": "0.1.0",
+  "changes": [
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "fixed", "summary": "Its --ts-carousel-* variables now take effect from a class of yours or from an element around the carousel, as well as from style, and a value you set wins over `perView` and `gap`; the look is unchanged." },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "Its variables take the component's full name: --ts-car-gap, -per and -radius are now --ts-carousel-gap, -per and -radius, and the dots can be sized with --ts-carousel-dot-width and --ts-carousel-dot-height; the rest are private. `data-disabled` is written with no value, and the record lists these in a `styling` field. `labels` can be set for every carousel from a Phrasebook on <Theme>; the slide names take {index} and {count}, and functions still work."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "added",
+      "summary": "First version of Carousel."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "slug": "select",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "For TypeScript: a single Select's value, defaultValue and onChange take one value (V | null), and a multiple one takes a list. Code that passed an array to a single Select is now refused. The usage example declares its state as useState<string | null>(null)."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The root carries data-open, data-empty, data-loading, data-disabled, data-readonly and data-invalid while each is true, listed with its promised names in a styling field. An option's own data-* and aria-* keys go onto its row. Its words are read through `labels`, then a Phrasebook on <Theme>, then English. The description line under an option and the empty note read their size from the type scale."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "In a right-to-left page the chevron and the clear button sit at the end of the field (the left) and the value keeps clear of them."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "A look can scale every field with one number, `--ts-size` (1 when unset), the one Button and Switch take: the trigger's height, its text, the label and the message line follow (the popup's options keep their size). On phones and touch screens the text stays 16px. Nothing changes where it is not set.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-21",
+      "kind": "added",
+      "summary": "First version of Select."
+    }
+  ]
+}

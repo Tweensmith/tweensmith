@@ -1,0 +1,43 @@
+{
+  "slug": "badge",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-01",
+      "kind": "fixed",
+      "summary": "The record's example compiles under strict TypeScript: its status table is `as const`, so each tone is one of Badge's tones. The component did not change."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "changed",
+      "summary": "The record types the events of `onClick` and `onRemove` as React's own (a click on the button, or Delete / Backspace on the badge), and says that with `href` the badge is a link whose click `onClick` then gets. They were typed with the browser's events. Nothing in the component changed."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "Writes data-selected and data-disabled on the root, for selectors; the record lists what it promises for restyling. A link is drawn with `linkAs`, or the Theme's link setting. The remove button's words read from the Phrasebook when `removeLabel` is not given."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "Right to left: on a touch screen the remove button's and the label's larger touch areas reach toward each other on the mirrored sides."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-22",
+      "kind": "added",
+      "summary": "First version of Badge."
+    }
+  ]
+}

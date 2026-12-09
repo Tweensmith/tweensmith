@@ -1,0 +1,52 @@
+{
+  "slug": "tag-input",
+  "since": "0.1.0",
+  "changes": [
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "changed", "summary": "The record types a ref given as `portal` as `RefObject<Element | null>`, which is what `useRef<HTMLDivElement>(null)` gives under React 19's types; a plain ref was refused before. Nothing in the component changed." },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "accessibility",
+      "summary": "Placeholder text is drawn in the second ink at full strength (it was 75% of it), so it stands at least 4.5 to 1 against the field in every preset and both modes.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "`data-readonly` on the root while `readOnly` is on, as on the other fields."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The root carries data-open while the suggestion list is open, and data-invalid and data-disabled while each state is on, so a stylesheet can hook every state; the record lists them in its styling field. The words come from one English table read through `messages`, then a Phrasebook on Theme; each key also takes a string with {count}, {tag}, {label} or {list}, and functions still work."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "Typing with an input method (Japanese, Chinese, Korean): the Enter that confirms a conversion no longer adds the half-typed text as a tag, and the arrows and Escape no longer act mid-conversion. In right-to-left pages the tags' padding, their remove buttons' margins and the n/max count follow the reading direction (they were set by the left and right sides)."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "A look can scale every field with one number, `--ts-size` (1 when unset), the one Button and Switch take: the box's height, the typing text, the label and the message line follow (chips keep their size). On phones and touch screens the text stays 16px. Nothing changes where it is not set.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Tag Input."
+    }
+  ]
+}

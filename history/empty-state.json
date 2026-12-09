@@ -1,0 +1,31 @@
+{
+  "slug": "empty-state",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "changed",
+      "summary": "The record types the click event of `onAction` and `onSecondary` as React's own, `React.MouseEvent<HTMLButtonElement>`, which is what they always received. It was typed with the browser's event. Nothing in the component changed."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The root carries data-disabled and data-loading while those props are on, for your own CSS to hook. The framed look (background, corners, edge) is one class strong, so a single class of your own overrides it. The title and the description read their sizes from the theme's type scale (h4 and body), so a retuned scale moves them; with no scale set they look the same."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Empty State."
+    }
+  ]
+}

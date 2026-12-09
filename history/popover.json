@@ -1,0 +1,43 @@
+{
+  "slug": "popover",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-01",
+      "kind": "changed",
+      "summary": "A render-prop `trigger` gets its `ref` as a function that takes any element (it was a ref object typed for a generic element), so `<button {...props}>`, a link and your own component that forwards its ref all compile under strict TypeScript. Spread the props as before; only code that read `props.ref.current` needs to change. An element passed as `trigger` is untouched, and the popover opens, closes and returns focus as before."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-01",
+      "kind": "fixed",
+      "summary": "Opening a popover no longer logs React's \"unique key\" warning in a Next.js development server. The panel carried a second key that did nothing; it opens and closes as before."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "fixed",
+      "summary": "An element given as `trigger` from a server component is kept. Next.js's development server hands such an element over in a form the popover did not recognise, and the page failed to hydrate. A trigger given from a client component behaves as before."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The panel and your trigger carry data-open while the popover is open, listed in a styling field, and the body text reads its size and line height from the type scale."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Popover."
+    }
+  ]
+}

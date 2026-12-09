@@ -1,0 +1,33 @@
+{
+  "slug": "list",
+  "since": "0.1.0",
+  "changes": [
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "changed", "summary": "The depot crew page the gallery shows moved out of the component into a file of its own, which an install does not include. The component no longer imports Avatar, Switch or Badge, so installing List brings none of them along; what you put in a row is still yours to import. With `demo` and no sample file the list draws from its props. One rule is written with its element: the one that gives back the pointer to what sits in a row's trailing slot tied with Switch's own rule on its input, and won only because List used to load Switch first; it now wins in either order, and a disabled control in the slot stays off as before. The list itself and the gallery's sample are unchanged." },
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "changed", "summary": "The record types `onPress`'s event, on ListRow and in `items`, as React's own, `React.MouseEvent<HTMLButtonElement>`, and says that on a link row it is the link's click. It was typed with the browser's event. Nothing in the component changed." },
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "fixed", "summary": "The --ts-list-* and --ts-description-list-* variables now take effect from a class of yours or from an element around the list, as well as from style, and a value you set wins at every size and density; the look is unchanged." },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The side padding of a row is `--ts-list-pad-x` (it was `--ts-list-pad`), as the variable names agreed for the kit read."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "Variables renamed to the kit's scheme, each listed in the record's new styling field: --ts-list-py, -row, -title, -desc, -meta, -divider-ink, -current-ink, -hl-ink and -hl-radius are --ts-list-pad-y, -row-height, -title-size, -description-size, -meta-size, -divider-line, -marker-fill, -highlight-fill and -highlight-radius; --ts-dlist-* is --ts-description-list-* (py is pad-y, term, value, hint and total end in -size, divider-ink is divider-line); the highlight's opacities and inset and the total's rule colour are private. The description and value sizes that sit on the type scale follow it."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "Rows with href are drawn with `linkAs` (on the row or the List) or the Theme's link component when one is set; a row's data-current and data-disabled can no longer be replaced by an attribute of the same name passed to it; a DescriptionList item's data-* and aria-* keys reach its term."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "added",
+      "summary": "First version of List, ListRow and DescriptionList: rows that are one honest target each, parts that line up across rows, one highlight that travels between rows, and a real description list."
+    }
+  ]
+}

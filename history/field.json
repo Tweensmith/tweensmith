@@ -1,0 +1,59 @@
+{
+  "slug": "field",
+  "since": "0.1.0",
+  "changes": [
+    { "version": "0.1.0", "date": "2026-12-04", "kind": "changed", "summary": "The gallery's sample form uses the reserved `.example` ending for its address prefix (fernwork.example/) instead of a made-up domain that could be someone's real site. Only sample text changed." },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-03",
+      "kind": "fixed",
+      "scope": "kit",
+      "summary": "A rolling figure written in another script's digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai and the rest) now rolls as a Latin one does, its reel drawn in the same digits; in a right-to-left page those digits, and a Persian percent sign, stand where the same text would put them."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-03",
+      "kind": "fixed",
+      "scope": "kit",
+      "summary": "A rolling figure keeps its digits in order in a right-to-left page (12 no longer reads 21), and a percent sign, a currency or a word around the number stands where the same text would put it."
+    },
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "changed", "summary": "The \"Create a workspace\" form the gallery shows moved out of the component into a file of its own, which an install does not include. The component no longer imports Button, so installing Field no longer brings it along. With `demo` and no sample file the Field draws from its props. Field, Fieldset, Label and ErrorSummary and the gallery's sample are unchanged." },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "changed",
+      "summary": "The record types the event that ErrorSummary's `onNavigate` gets as React's own, `React.MouseEvent<HTMLAnchorElement>`: the click on the error's link. It was typed with the browser's event. Nothing in the component changed."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "fixed",
+      "summary": "A control given as the child from a server component is tied to the label, the hint and the error. Next.js's development server hands such an element over in a form Field did not recognise, so the control was left without its id and aria-describedby and the label pointed at nothing. A control given from a client component behaves as before."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The record lists what a stylesheet can rely on in its styling field: data-invalid and data-disabled on Field's root, and data-layout, now written only for \"row\" (nothing is written for the default \"stack\"). Field's, Label's and Fieldset's own data-disabled and data-invalid now win over an attribute of the same name passed in. The hint, the Fieldset's description, ErrorSummary's title and its entries read their size from the type scale (small, h6, body), with the same sizes as before when no scale is set."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "In right-to-left pages the optional mark, the label action, the required mark, and ErrorSummary's entry marks and padding sit on the reading side, and a fixed entry's strike-through runs from the start of the text (all were set by the left and right sides)."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-22",
+      "kind": "added",
+      "summary": "First version of Field."
+    }
+  ]
+}

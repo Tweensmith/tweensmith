@@ -1,0 +1,121 @@
+{
+  "name": "Date Field",
+  "slug": "date-field",
+  "export": "DateField",
+  "order": 30.2,
+  "kind": "components",
+  "category": "forms",
+  "subcategory": "pickers",
+  "platform": "web",
+  "level": "primitive",
+  "tier": "free",
+  "added": "2026-11-30",
+  "hint": "Type a date part by part, or press the calendar button.",
+  "description": "A date someone types, part by part, in the order their language writes it, with the calendar one press away for a date they need to find. Each part is a spinbutton whose digits roll in the direction of the step; a picked or pasted date rolls every part that changes, together, once; a day past its month's end comes to rest on the last day and one line says why.",
+  "intents": [
+    "date of birth input",
+    "expiry date field",
+    "due date input",
+    "typed date field with a calendar button",
+    "date input that follows the locale's order"
+  ],
+  "tags": [
+    "date field",
+    "date input",
+    "typed date",
+    "date of birth",
+    "birthday",
+    "expiry date",
+    "due date",
+    "segments",
+    "spinbutton",
+    "calendar button"
+  ],
+  "usage": "Use for a date someone already knows and wants to type: a date of birth, an expiry date, a due date, a date written on a document. The calendar button opens the kit's Date Picker in a Popover for a date they need to find; `calendar={false}` drops both (a date of birth rarely needs one). For a calendar that is always shown, or for a start and end, use Date Picker. The parts follow the Theme's locale (or `locale`): day, month and year in that language's order and with its separators and digits; `month=\"short\"` writes the month as the locale's short name and still takes it typed by number or by its first letters. Each part takes digits and moves on by itself when another digit could not fit (a 4 in the day goes on, a 1 waits); the locale's separator keys (/ . - and space) move on too. The year wants all four digits: a two-digit year is never guessed, and the field says so when it is left at two. A day past its month's end (31, then February) is kept as typed until the field is left or the year is whole, then comes to rest on the last day with one line saying why. Value: `value` + `onChange` (controlled) or `defaultValue`, always an ISO \"YYYY-MM-DD\" string or null while the date is unfinished; `onChange(value, { segment, how })` says which part changed (\"day\", \"month\", \"year\" or \"all\") and how (\"typed\", \"stepped\", \"picked\", \"settled\", \"pasted\", \"cleared\" or \"reset\"). A `value` that is not a date the field can read (undefined, null, \"\", a malformed string, an impossible day, an invalid Date) shows the empty field. A controlled field keeps what the reader typed while `value` stays what it was, and takes a new `value` from outside in place of a half-typed date, without calling onChange. `min`, `max` (\"YYYY-MM-DD\") and `isDateDisabled(date, iso)` limit the calendar and, typed, show a line with the range written in the locale; the value is still reported so the app decides. `error` (your own message) wins over the field's lines; `invalid` marks it without a message. `name` puts the ISO value in a form through a hidden input; `required` is carried by a stand-in input, so the form's own validation stops a submit while the date is empty or unfinished, says \"Enter a date.\" and puts focus in the first empty part; a form reset brings back `defaultValue`. Enter in a part submits the form around it. `clearable` adds a clear button while there is a date. Paste a date in ISO form or in the locale's own numeric form into any part to fill all three; anything else is refused with one line and nothing changes; copy gives the date as shown. Right to left the parts keep the order Intl gives and the left and right arrow keys move the way the parts are drawn; digits typed in Latin or in the locale's own script are both taken, and shown in the locale's digits. On touch every part and button is a 44px target, and each part opens the phone's number pad. `labels` replaces the words it writes: name, day, month, year, dayPlaceholder, monthPlaceholder, yearPlaceholder, empty, openCalendar, calendar, clear, settled, settledAnyYear, yearDigits, incomplete, required, between, from, until, unavailable and pasteRefused (`settled` and `settledAnyYear` are { one, other } and get {month} and {number}; `between` gets {start} and {end}, `from` {start}, `until` {end}, `unavailable` {date}); the calendar inside keeps its own words. A Phrasebook on <Theme> fills the rest.",
+  "states": [
+    "default",
+    "focus",
+    "open",
+    "error",
+    "disabled",
+    "empty"
+  ],
+  "previewState": "focus",
+  "keyboard": [
+    { "keys": "Tab", "does": "Moves through the parts, then the clear button and the calendar button." },
+    { "keys": "Character", "does": "A digit types into the part and moves on when no other digit could fit; a separator (/ . - space) moves on; with month \"short\", letters pick the month by its name." },
+    { "keys": "ArrowUp / ArrowDown", "does": "One more or one less, wrapping within the part (the day within its month when the month is known). An empty part starts at its first or last value; the year starts at this year." },
+    { "keys": "PageUp / PageDown", "does": "A larger step: a week of days, three months, ten years." },
+    { "keys": "Home / End", "does": "The part's first or last value (the year's come from `min` and `max`)." },
+    { "keys": "ArrowLeft / ArrowRight", "does": "The part before or after, the way the parts are drawn (right to left, ArrowLeft goes on)." },
+    { "keys": "Backspace", "does": "Clears the part; on an empty part, steps back to the one before." },
+    { "keys": "Delete", "does": "Clears the part." },
+    { "keys": "Enter", "does": "Submits the form around the field." },
+    { "keys": "Escape", "does": "Closes the calendar without a change, back on the calendar button." }
+  ],
+  "screenReader": "A group named by `label` (else `aria-label`, else \"Date\") holding one spinbutton per part, named \"Day\", \"Month\" and \"Year\", each with aria-valuenow, aria-valuemin and aria-valuemax; aria-valuetext says the whole date in words once it is whole (\"Friday, 12 March 2027\"), else the part's own value, or \"Empty\". The hint, error or note line is each part's description and is read in a live region (assertive for an error). `required`, `readOnly`, `disabled` and an error are set on every part. The calendar button is named \"Open calendar\" and says whether the calendar is open; the calendar is a dialog named by the field's label, and the Date Picker inside speaks for itself.",
+  "controls": [
+    { "group": "Content", "key": "label", "label": "Label", "type": "text", "default": "Date" },
+    { "group": "Content", "key": "hint", "label": "Hint", "type": "text", "default": "" },
+    { "group": "Look", "key": "size", "label": "Size", "type": "select", "options": ["sm", "md", "lg"], "default": "md" },
+    { "group": "Look", "key": "month", "label": "Month", "type": "select", "options": ["numeric", "short"], "default": "numeric" },
+    { "group": "Behaviour", "key": "calendar", "label": "Calendar button", "type": "toggle", "default": true },
+    { "group": "Behaviour", "key": "clearable", "label": "Clear button", "type": "toggle", "default": false },
+    { "group": "Behaviour", "key": "weekStartsOn", "label": "Week starts on", "type": "select", "options": [{ "value": 1, "label": "Monday" }, { "value": 0, "label": "Sunday" }], "default": 1 },
+    { "group": "Behaviour", "key": "spring", "label": "Roll spring", "type": "select", "options": ["snappy", "settle", "soft"], "default": "snappy" },
+    { "group": "State", "key": "required", "label": "Required", "type": "toggle", "default": false },
+    { "group": "State", "key": "invalid", "label": "Invalid", "type": "toggle", "default": false },
+    { "group": "State", "key": "disabled", "label": "Disabled", "type": "toggle", "default": false },
+    { "group": "State", "key": "readOnly", "label": "Read only", "type": "toggle", "default": false },
+    { "group": "Demo", "key": "demo", "label": "Sample content", "type": "toggle", "default": false }
+  ],
+  "presets": {
+    "Date of birth": { "label": "Date of birth", "calendar": false, "required": true, "hint": "As it appears on your ID." },
+    "Month as a word": { "label": "Due date", "month": "short", "clearable": true }
+  },
+  "demoProps": {
+    "demo": true
+  },
+  "dataProps": [
+    { "key": "value", "type": "string | null", "description": "Controlled value, \"YYYY-MM-DD\" or null. Pass it with onChange. A value that is not a real day reads as the empty field." },
+    { "key": "defaultValue", "type": "string | null", "description": "Starting value when uncontrolled, \"YYYY-MM-DD\"; also what a form reset brings back." },
+    { "key": "onChange", "type": "(value: string | null, detail: { segment: \"day\" | \"month\" | \"year\" | \"all\"; how: \"typed\" | \"stepped\" | \"picked\" | \"settled\" | \"pasted\" | \"cleared\" | \"reset\" }) => void", "description": "Called when the value changes: the ISO date once it is whole and real, null when it stops being whole. Not called for a change that came in through `value`." },
+    { "key": "error", "type": "string", "description": "Your own message: shown under the box in place of the field's own lines, and the box turns the danger colour." },
+    { "key": "min", "type": "string", "description": "The first day that can be chosen, \"YYYY-MM-DD\": days before it are off in the calendar, and a typed day before it shows a line with the range." },
+    { "key": "max", "type": "string", "description": "The last day that can be chosen, \"YYYY-MM-DD\", the same way." },
+    { "key": "isDateDisabled", "type": "(date: Date, iso: string) => boolean", "description": "Return true for a day that cannot be chosen (a weekend, a holiday): off in the calendar, and a line when typed." },
+    { "key": "locale", "type": "string", "description": "A BCP 47 locale for the parts' order, separators, digits and month names, and the calendar. Defaults to the Theme's locale." },
+    { "key": "name", "type": "string", "description": "Form field name: a hidden input carries the ISO value (empty while unfinished). Not submitted when disabled." },
+    { "key": "labels", "type": "{ name?: string; day?: string; month?: string; year?: string; dayPlaceholder?: string; monthPlaceholder?: string; yearPlaceholder?: string; empty?: string; openCalendar?: string; calendar?: string; clear?: string; settled?: string | { one?: string; other: string }; settledAnyYear?: string | { one?: string; other: string }; yearDigits?: string; incomplete?: string; required?: string; between?: string; from?: string; until?: string; unavailable?: string; pasteRefused?: string }", "description": "Replaces the words the field writes; see usage for each key and its placeholders." },
+    { "key": "ref", "type": "Ref<HTMLDivElement>", "description": "Goes to the root <div> (the element that holds the label, the box and the message line)." },
+    { "key": "...rest", "type": "attributes", "description": "Any other attribute (id, data-*, onFocus, onBlur) goes to the root <div>; aria-label names the field when it has no label. className and style are merged with the component's own." }
+  ],
+  "styling": {
+    "root": {
+      "element": "div",
+      "otherwise": "a <section> holding two fields when `demo` is on"
+    },
+    "states": [
+      { "name": "disabled", "when": "`disabled` is on" },
+      { "name": "readonly", "when": "`readOnly` is on" },
+      { "name": "invalid", "when": "the field is marked wrong: a line shows under the box, `error` is set, or `invalid` is on" },
+      { "name": "error", "when": "an error line shows under the box (`error`, or one of the field's own)" },
+      { "name": "open", "when": "the calendar is open" },
+      { "name": "empty", "when": "no part holds anything" }
+    ],
+    "options": [
+      { "name": "size", "values": ["sm", "md", "lg"], "absent": "never: always written, md by default" },
+      { "name": "month", "values": ["numeric", "short"], "absent": "never: always written, numeric by default" }
+    ],
+    "variables": [
+      { "name": "date-field-fill", "default": "surface", "does": "The box's background" },
+      { "name": "date-field-line", "default": "line", "does": "The box's line at rest (hover, focus and error keep the field family's rings)" },
+      { "name": "date-field-radius", "default": "radius-md", "does": "The box's corners" },
+      { "name": "date-field-height", "default": "34px, 48px or 52px by size (on touch 44px, 52px or 52px), times --ts-size", "does": "The box's height" },
+      { "name": "date-field-segment-fill", "default": "accent", "does": "The part that has focus" },
+      { "name": "date-field-segment-ink", "default": "accent-ink", "does": "The digits of the part that has focus" },
+      { "name": "date-field-placeholder-ink", "default": "ink2", "does": "An empty part's placeholder" }
+    ]
+  },
+  "example": "<DateField\n  label=\"Date of birth\"\n  name=\"birth\"\n  calendar={false}\n  required\n  max={todayIso}\n  value={birth}\n  onChange={(value) => setBirth(value)}\n/>"
+}

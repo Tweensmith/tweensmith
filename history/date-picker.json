@@ -1,0 +1,35 @@
+{
+  "slug": "date-picker",
+  "since": "0.1.0",
+  "changes": [
+    { "version": "0.1.0", "date": "2026-12-04", "kind": "accessibility", "summary": "Today's day button carries `aria-current=\"date\"`, so a screen reader that reports the current date says so as well as reading \"today\" in the name. Nothing you see changed." },
+    { "version": "0.1.0", "date": "2026-12-01", "kind": "changed", "summary": "The header shows a picked date in a short form, \"Thu, Dec 10, 2026\", on one line; the long form wrapped onto two or three lines in a one-month calendar and the header changed height from date to date. A screen reader is still given the date in full. `formatDate` is asked for a new kind, \"medium\", for that text (it was asked for \"long\"): return undefined for it to keep ours. Clear's side padding went from 10px to 6px to give the date room." },
+    { "version": "0.1.0", "date": "2026-12-01", "kind": "changed", "summary": "While a range is being previewed the line under the heading reads \"27 nights · pick to confirm\"; it read \"click to confirm\", which did not fit someone moving the band with the arrow keys. The new words are slightly narrower, so no layout changed. Your own `labels.confirm`, or a Phrasebook's, is used as before." },
+    { "version": "0.1.0", "date": "2026-12-01", "kind": "fixed", "summary": "A key that would move focus onto a day `isDateDisabled` switches off did nothing you could see, and the next press jumped past it; PageUp or PageDown onto such a day dropped focus to the page. The move now carries on to the next day that can be picked: arrows keep going the same way, Home and End stop at the first or last usable day of the week, PageUp and PageDown take the nearest usable day of the month. With none to reach, focus stays where it is. With no days switched off nothing changed." },
+    { "version": "0.1.0", "date": "2026-12-01", "kind": "fixed", "summary": "Two keyboard faults. Once the arrow keys had been used, Enter or Space on Previous month or Next month could move focus off the button onto a day, and one more press picked that day; focus now stays on the button, and it stays where it is when your app changes `month` too. Enter or Space on Clear dropped focus on the page; it now goes to the day that takes Tab. A month button that turns disabled as it is pressed hands focus to the other month button, and a key held down on a day picks nothing." },
+    { "version": "0.1.0", "date": "2026-12-01", "kind": "changed", "summary": "The record now says what each key does and what a screen reader is told, written from pressing every key and reading what the picker reports. The component did not change." },
+    { "version": "0.1.0", "date": "2026-12-01", "kind": "fixed", "summary": "The record's example compiles under strict TypeScript: its state is typed `{ start: Date | null; end: Date | null }`, which is what `onChange` hands back. The component did not change." },
+    { "version": "0.1.0", "date": "2026-12-01", "kind": "changed", "summary": "The card is as wide as its months and no wider. A one-month calendar on a desktop used to widen with a long header date (from 312px up to 450px), leaving an empty strip beside the month and changing width as a day was picked; now the date wraps there as it does on a phone. Two-month and phone-width calendars are drawn as before." },
+    { "version": "0.1.0", "date": "2026-12-01", "kind": "fixed", "summary": "The date in the header wraps onto a second or third line when the calendar is too narrow for it, instead of running under Clear. This showed in a one-month calendar on a phone and inside Date Field's popover, most with a long date (\"Wednesday, December 23, 2026\") or a long language. A date that fits on one line is drawn as before." },
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "fixed", "summary": "A page that draws the date picker with no `today` no longer stops the build of a Next.js app that has Cache Components on (the setting a new app starts with). The picker read the clock while the server drew it, which Next.js refuses, and the server's day could differ from the reader's. Now the server, and the first drawing over its HTML, keep the picker's place with a hidden stand-in, and the calendar appears as soon as the page has loaded, on the reader's own day; it can be one row of days taller or shorter than the stand-in. With `today` given, and in an app drawn in the browser alone, nothing changes." },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "changed",
+      "summary": "Date Picker is now part of the free set, and its look and its left-to-right behaviour are unchanged. You can restyle it through the variables its record lists (fill, corners, edge, the range band), replace every word it writes or announces with `labels` or a Phrasebook (the range heading, the count, the screen-reader marks and the single-mode line are now entries too; an older `relative` function still works), and use it right to left: the grid, the band and the month arrows mirror, and the arrow keys and a swipe follow the screen. Day numbers and counts are written in the locale's own digits (Arabic in \"ar-EG\"; unchanged for English and other Latin-digit locales). The root carries `data-disabled`, `data-readonly` and `data-invalid`, and each day `data-selected`, `data-current` and `data-disabled`. In single mode a picked day one day ahead now reads \"1 day away\" (it read \"1 days away\"). In languages whose short weekday names are whole words (Arabic, Hebrew, Persian) the headers now use the one-letter names; the words overlapped."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Date Picker."
+    }
+  ]
+}

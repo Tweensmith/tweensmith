@@ -1,0 +1,136 @@
+{
+  "name": "Select",
+  "slug": "select",
+  "export": "Select",
+  "order": 23.8,
+  "kind": "components",
+  "category": "forms",
+  "subcategory": "pickers",
+  "platform": "web",
+  "level": "primitive",
+  "tier": "free",
+  "added": "2026-11-21",
+  "dependencies": ["@base-ui/react"],
+  "hint": "Open it with a click or the arrow keys. Watch the highlight travel and the value roll.",
+  "description": "Dropdown select field for picking one value, or several, from a list of options: a country, a role, a time zone, a status. At rest it matches Text Field (label floating or above, hint and error line, focus ring). The popup springs out of the field, one highlight pill slides between options and stretches on long jumps, the tick draws on the option you pick, and the value rolls into the field in the direction of the move. Grouped options, descriptions, icons, multiple choice, a clear button, loading and empty states. Keyboard and screen-reader behaviour (combobox and listbox roles, arrows, Home / End, typeahead) come from the @base-ui/react package.",
+  "intents": [
+    "pick one option from a dropdown list",
+    "choose a country, role or time zone in a form",
+    "select field with a long list of options",
+    "multi select dropdown",
+    "status dropdown with descriptions",
+    "grouped options in a dropdown"
+  ],
+  "tags": [
+    "select",
+    "dropdown",
+    "picker",
+    "listbox",
+    "options",
+    "form",
+    "field",
+    "multi select",
+    "choose"
+  ],
+  "usage": "Use for one value (or several, with `multiple`) out of a list too long to show at once: a country, a role, a time zone, a status. Pass `options` (strings, `{ value, label, description, icon, disabled }`, or groups `{ label, options }`), a `label`, `name` for forms, and either `value` + `onChange(value, option, event)` (controlled) or `defaultValue` (it keeps its own; a form reset returns to it). With `multiple`, `value` is an array and `onChange(values, { value, selected, option }, event)`. Do not use it for two to five short options that fit on screen (use Segmented Control or Radio Group), for actions rather than values (use Dropdown Menu), or for a list people need to type to filter (use Combobox; Command Palette is for commands). It sits in a form beside Text Field: give every field the same `labelPlacement`. `error` shows a message you already have; `required` blocks an empty submit and focuses the field; bump `revealErrors` on every submit to show the required message and shake. `loading` shows skeleton rows while you fetch options; an empty `options` shows `labels.empty`. `clearable` adds a clear button. `renderOption(option, { selected, highlighted, disabled })` and `renderValue(option | options)` swap in your own markup and keep the keyboard behaviour. The popup does not lock page scroll and stays anchored on phones, as Dropdown Menu does. The ref and unknown props (aria-*, data-*) go to the trigger button. Keyboard and screen-reader behaviour come from the @base-ui/react package (install it beside motion). A look can make every field larger or smaller with one number: set `--ts-size` on any element around them (1 when unset, the same number Button and Switch take) and the trigger's height, its text, the label and the message line follow (the popup's options keep their size); on phones and touch screens the text stays 16px.",
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "open",
+    "disabled",
+    "error",
+    "loading"
+  ],
+  "keyboard": [
+    { "keys": "Enter / Space / ArrowDown / ArrowUp", "does": "Opens the list with the chosen option highlighted.", "when": "on the closed field" },
+    { "keys": "Character", "does": "Chooses the next option starting with that letter without opening the list; repeating a letter cycles through its options.", "when": "on the closed field, not multiple" },
+    { "keys": "ArrowDown / ArrowUp", "does": "Moves the highlight to the next or previous option; a disabled option can be highlighted but not chosen." },
+    { "keys": "Home / End", "does": "Moves the highlight to the first or last option." },
+    { "keys": "Character", "does": "Moves the highlight to the next option starting with the letters typed.", "when": "the list is open" },
+    { "keys": "Enter / Space", "does": "Chooses the highlighted option, closes the list and returns focus to the field.", "when": "the list is open" },
+    { "keys": "Escape", "does": "Closes the list without changing the value and returns focus to the field." },
+    { "keys": "Tab", "does": "Closes the list and moves focus to the next control." },
+    { "keys": "Enter / Space", "does": "Clears the value and returns focus to the field.", "when": "on the Clear button (clearable)" }
+  ],
+  "screenReader": "The field is a button with role combobox, aria-haspopup=\"listbox\" and aria-expanded, named by `label` (pass `aria-label` or `aria-labelledby` when there is none) and described by `hint` or the error; an error sets aria-invalid. The list is a listbox of options with aria-selected and aria-disabled, in groups named by their label. While `loading` the field and list are aria-busy and a status says `labels.loading`; an empty list's status says `labels.empty`.",
+  "dataProps": [
+    { "key": "options", "type": "Array<string | number | { value: string | number; label?: node; description?: node; icon?: node; disabled?: boolean } | { label: string; options: Array<string | number | { value: string | number; label?: node; description?: node; icon?: node; disabled?: boolean }> }>", "description": "Strings, { value, label, description?, icon?, disabled? } objects, or groups { label, options: [...] }. A string s is short for { value: s, label: s }. Empty shows labels.empty. An option's own data-* and aria-* keys go onto its row." },
+    { "key": "value", "type": "string | number | null | Array<string | number>", "description": "Controlled value (an array with multiple; null for none). Pass it with onChange." },
+    { "key": "defaultValue", "type": "string | number | null | Array<string | number>", "description": "Starting value when uncontrolled; also what a form reset returns to.", "default": null },
+    { "key": "onChange", "type": "(value: string | number | null | Array<string | number>, detail: { value: string | number; label?: node; description?: node; icon?: node; disabled?: boolean } | null | { value: string | number; selected: boolean; option: { value: string | number; label?: node; description?: node; icon?: node; disabled?: boolean } | null }, event?: Event) => void", "description": "(value, option, event) => void; with multiple (values, { value, selected, option }, event). Also fires on clear and on a form reset that changes the value." },
+    { "key": "open", "type": "boolean", "description": "Controlled open state. Pass it with onOpenChange." },
+    { "key": "defaultOpen", "type": "boolean", "description": "Open on first render when uncontrolled.", "default": false },
+    { "key": "onOpenChange", "type": "(open: boolean, reason: \"trigger\" | \"select\" | \"escape\" | \"outside\" | \"blur\" | \"keyboard\" | \"resize\" | \"api\" | \"other\", event?: Event) => void", "description": "(open, reason, event) => void. reason: trigger, select, escape, outside, blur, keyboard, resize, other." },
+    { "key": "error", "type": "string", "description": "An error you already have; shown under the field, announced, and the field shakes once when it arrives." },
+    { "key": "revealErrors", "type": "number", "description": "Bump on every submit: the field marks itself touched, shows the required message if empty, and shakes.", "default": 0 },
+    { "key": "name", "type": "string", "description": "Form field name. A hidden input submits the value (one entry per value with multiple)." },
+    { "key": "id", "type": "string", "description": "Id for the trigger button." },
+    { "key": "autoComplete", "type": "string", "description": "Autofill hint for the hidden input, e.g. \"country\"." },
+    { "key": "labels", "type": "Partial<{ clear: string; empty: node; loading: node; required: node }>", "description": "The words the field writes, for translation; pass only the ones you change and a Phrasebook on <Theme> fills the rest: { clear: \"Clear\", empty: \"No options\", loading: \"Loading options\", required: \"Choose an option\" }." },
+    { "key": "renderOption", "type": "(option: { value: string | number; label?: node; description?: node; icon?: node; disabled?: boolean }, state: { selected: boolean; highlighted: boolean; disabled: boolean }) => node", "description": "(option, { selected, highlighted, disabled }) => node, the content of one row (the tick stays)." },
+    { "key": "renderValue", "type": "(chosen: { value: string | number; label?: node; description?: node; icon?: node; disabled?: boolean } | Array<{ value: string | number; label?: node; description?: node; icon?: node; disabled?: boolean }>) => node", "description": "(option | options) => node, what the field shows for the chosen value(s)." },
+    { "key": "ref", "type": "Ref<HTMLButtonElement>", "description": "Goes to the trigger <button>, for focus()." },
+    { "key": "...rest", "type": "attributes", "description": "Any other attribute (id, aria-*, data-*) goes to the field's <button>. className and style go to the root <div> and are merged with the component's own." }
+  ],
+  "typeShapes": {
+    "by": "multiple",
+    "value": "string | number",
+    "shapes": {
+      "option": "{ value: V; label?: node; description?: node; icon?: node; disabled?: boolean }"
+    },
+    "common": {
+      "options": "Array<V | option | { label: string; options: Array<V | option> }>"
+    },
+    "single": {
+      "value": "V | null",
+      "defaultValue": "V | null",
+      "onChange": "(value: V | null, option: option | null, event?: Event) => void",
+      "renderValue": "(chosen: option) => node"
+    },
+    "multiple": {
+      "value": "Array<V>",
+      "defaultValue": "Array<V>",
+      "onChange": "(values: Array<V>, change: { value: V; selected: boolean; option: option | null }, event?: Event) => void",
+      "renderValue": "(chosen: Array<option>) => node"
+    }
+  },
+  "controls": [
+    { "group": "Content", "key": "label", "label": "Label", "type": "text", "default": "" },
+    { "group": "Content", "key": "hint", "label": "Hint", "type": "text", "default": "" },
+    { "group": "Content", "key": "placeholder", "label": "Placeholder", "type": "text", "default": "" },
+    { "group": "Style", "key": "labelPlacement", "label": "Label placement", "type": "select", "options": ["float", "above"], "default": "float" },
+    { "group": "Style", "key": "size", "label": "Size", "type": "select", "options": ["sm", "md", "lg"], "default": "md" },
+    { "group": "Style", "key": "placement", "label": "Popup placement", "type": "select", "options": ["bottom-start", "bottom", "bottom-end", "top-start", "top", "top-end"], "default": "bottom-start" },
+    { "group": "Style", "key": "matchTriggerWidth", "label": "Popup as wide as field", "type": "toggle", "default": true },
+    { "group": "Style", "key": "maxHeight", "label": "Popup max height", "type": "range", "min": 160, "max": 520, "step": 10, "default": 320 },
+    { "group": "Style", "key": "maxWidth", "label": "Max width (0 = fill)", "type": "range", "min": 0, "max": 640, "step": 10, "default": 380 },
+    { "group": "Behaviour", "key": "multiple", "label": "Multiple", "type": "toggle", "default": false },
+    { "group": "Behaviour", "key": "clearable", "label": "Clear button", "type": "toggle", "default": false },
+    { "group": "State", "key": "disabled", "label": "Disabled", "type": "toggle", "default": false },
+    { "group": "State", "key": "readOnly", "label": "Read-only", "type": "toggle", "default": false },
+    { "group": "State", "key": "required", "label": "Required", "type": "toggle", "default": false },
+    { "group": "State", "key": "loading", "label": "Loading options", "type": "toggle", "default": false },
+    { "group": "Demo", "key": "demo", "label": "Sample content", "type": "toggle", "default": false }
+  ],
+  "presets": {
+    "Label above": { "labelPlacement": "above" },
+    "Multiple with clear": { "multiple": true, "clearable": true },
+    "Compact": { "size": "sm", "labelPlacement": "above" }
+  },
+  "demoProps": { "demo": true },
+  "example": "const [tz, setTz] = useState<string | null>(null);\n\n<Select\n  label=\"Time zone\"\n  name=\"tz\"\n  autoComplete=\"off\"\n  placeholder=\"Choose a time zone\"\n  options={[\n    { label: \"Europe\", options: [\"Europe/Lisbon\", \"Europe/Berlin\"] },\n    { label: \"Americas\", options: [\n      { value: \"America/Bogota\", label: \"Bogotá\", description: \"UTC−5\" },\n      { value: \"America/Toronto\", label: \"Toronto\", description: \"UTC−5, DST\" },\n    ] },\n  ]}\n  value={tz}\n  onChange={(value) => setTz(value)}\n  required\n/>",
+  "styling": {
+    "root": { "element": "div" },
+    "states": [
+      { "name": "open", "when": "the list is open" },
+      { "name": "empty", "when": "there are no options (not while loading)" },
+      { "name": "loading", "when": "`loading` is on" },
+      { "name": "disabled", "when": "`disabled` is on" },
+      { "name": "readonly", "when": "`readOnly` is on" },
+      { "name": "invalid", "when": "an error is shown under the field (`error`, or the required message)" }
+    ],
+    "options": [],
+    "variables": []
+  }
+}

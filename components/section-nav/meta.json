@@ -1,0 +1,165 @@
+{
+  "name": "Section Nav",
+  "slug": "section-nav",
+  "export": "SectionNav",
+  "order": 52.5,
+  "kind": "components",
+  "category": "navigation",
+  "subcategory": "page-navigation",
+  "platform": "web",
+  "level": "composite",
+  "tier": "free",
+  "added": "2026-11-25",
+  "hint": "Scroll the settings column: the marker glides between sections with the page. Press a section, or Tab to it and press Enter, and the marker travels there while the column scrolls. Invite people grows the Team section; the marker stays true.",
+  "description": "The list of a long page's sections that shows where the reader is and takes them to any of them: a settings page, a docs page, a long form. The marker follows the page the way the page moves: between two sections it sits between their two items in the same proportion, so it glides as you scroll and never snaps. A press marks the destination at once and the marker travels there on a named spring while the page scrolls under it; the sections passed on the way are not marked, and when the page arrives marker and page agree. At the very top the first item is current and at the very bottom the last one is, even when the last sections are too short to reach the reading line. Every item is a real link to #id. A rail beside the content, or a row above it that keeps the current item in view by scrolling itself.",
+  "intents": [
+    "table of contents that highlights the section you are reading",
+    "settings page section navigation",
+    "on this page links for a docs page",
+    "scroll spy navigation for a long page",
+    "jump to a section of a long form",
+    "sticky in-page nav that follows scrolling"
+  ],
+  "tags": [
+    "section nav",
+    "in-page navigation",
+    "table of contents",
+    "toc",
+    "on this page",
+    "scroll spy",
+    "scrollspy",
+    "anchor links",
+    "jump links",
+    "settings navigation",
+    "docs navigation",
+    "sticky nav",
+    "navigation"
+  ],
+  "usage": "Use beside or above one long page whose sections a reader moves between: a settings page, a docs article, a long form. Not for switching between views that replace each other (that is Tabs), not for moving between pages of an app (Sidebar, Navbar) or between pages of results (Pagination). Pass `items` ([{ id, label, children? }], one nested level; each id is the id of the section element on the page), or leave them out and the nav reads the headings matched by `from` (default \"h2[id], h3[id]\": the shallowest level found is the top, deeper ones nest under it) inside `root` (an element or ref; default the scroller, else the document) and keeps them current as the page changes. `scroller` is what scrolls (an element or ref; default the window). `offset` is the height of a sticky header in px; a section's own scroll-margin-top is honoured too (they add). The page's scroll is only ever changed by a press, and then by the browser's own smooth scrolling (instant under reduced motion) to the section's destination: its top at the scroller's top plus `offset` plus its scroll-margin-top. The current section is the last one whose destination has been reached; sections at the end too short to reach it share the last stretch of scrolling, so each is current for a while and the last one exactly at the bottom; a page shorter than its window marks the first. `value` / `defaultValue` / `onValueChange(id, reason)` (reason \"scroll\" or \"press\") is the current section's id; with `value` the marked item is exactly `value`, while the marker keeps following the page. With `hash` (default on) a press writes #id into the address with history.replaceState (no history entry); scrolling never writes the address. In an app that routes by the hash itself, set `hash` to false: a press would replace the route. With `focusTarget` (default on) a press moves focus to the section's heading, made focusable for that moment only. Place the nav yourself: make the vertical rail position: sticky in a side column, and the horizontal row sticky under your header. Touch: rows are 44px on phones and touch screens; the horizontal row scrolls sideways under a finger.",
+  "states": [
+    "default",
+    "active",
+    "focus",
+    "disabled"
+  ],
+  "keyboard": [
+    { "keys": "Tab / Shift+Tab", "does": "Moves through the section links in reading order, the nested ones included." },
+    { "keys": "Enter", "does": "Goes to the focused section: it is marked at once, the page scrolls there, and focus moves to its heading when focusTarget is on." }
+  ],
+  "screenReader": "A navigation landmark named by `label`, holding a list of links (a nested list for a section's subsections). The current section's link carries aria-current=\"location\". Nothing is announced while the page scrolls. After a press, focus lands on the section's heading (with focusTarget), so its text is read. Disabled: the links lose their href and are marked aria-disabled.",
+  "controls": [
+    { "group": "Layout", "key": "orientation", "label": "Orientation", "type": "select", "options": ["vertical", "horizontal"], "default": "vertical" },
+    { "group": "Layout", "key": "offset", "label": "Sticky header offset", "type": "range", "min": 0, "max": 160, "step": 1, "unit": "px", "default": 0 },
+    { "group": "Motion", "key": "spring", "label": "Spring", "type": "select", "options": ["snappy", "settle", "soft", "entrance", "playful"], "default": "settle" },
+    { "group": "Behaviour", "key": "hash", "label": "Write #id on a press", "type": "toggle", "default": true },
+    { "group": "Behaviour", "key": "focusTarget", "label": "Focus the heading on a press", "type": "toggle", "default": true },
+    { "group": "Behaviour", "key": "from", "label": "Headings to read", "type": "text", "default": "h2[id], h3[id]" },
+    { "group": "Content", "key": "label", "label": "Label", "type": "text", "default": "On this page" },
+    { "group": "Content", "key": "as", "label": "Root element", "type": "select", "options": ["nav", "div", "aside"], "default": "nav" },
+    { "group": "State", "key": "disabled", "label": "Disabled", "type": "toggle", "default": false },
+    { "group": "Demo", "key": "demo", "label": "Sample content", "type": "toggle", "default": false }
+  ],
+  "demoProps": {
+    "demo": true
+  },
+  "dataProps": [
+    { "key": "items", "type": "Array<{ id: string; label: ReactNode; children?: Array<{ id: string; label: ReactNode }> }>", "description": "The sections, in reading order; each id is the id of the section (or its heading) on the page. children are one nested level. An item's own data-* and aria-* keys go onto its link. Left out, the headings matched by `from` are read instead." },
+    { "key": "from", "type": "string", "description": "Selector for the headings to read when no items are given. The shallowest heading level found is the top level; deeper ones nest under the heading before them. Headings without an id are skipped.", "default": "h2[id], h3[id]" },
+    { "key": "root", "type": "RefObject<HTMLElement | null> | HTMLElement", "description": "Where `from` looks. Default: the scroller when it is an element, else the document body." },
+    { "key": "orientation", "type": "\"vertical\" | \"horizontal\"", "description": "\"vertical\": a rail beside the content, the marker a bar on its inline-start edge. \"horizontal\": a row above the content, the marker an underline; the row scrolls itself sideways to keep the current item in view and never scrolls the page.", "default": "vertical" },
+    { "key": "offset", "type": "number", "description": "Height of a sticky header, in px. A section's destination is its top at the scroller's top plus offset plus its own scroll-margin-top.", "default": 0 },
+    { "key": "scroller", "type": "RefObject<HTMLElement | null> | HTMLElement", "description": "The element that scrolls. Default: the window." },
+    { "key": "hash", "type": "boolean", "description": "A press writes #id into the address with history.replaceState, so the address can be copied and the history does not fill. Scrolling never writes it.", "default": true },
+    { "key": "focusTarget", "type": "boolean", "description": "A press moves focus to the section's heading (the section itself if it holds none). A heading that cannot take focus gets tabindex=\"-1\" while it has focus and loses it on blur. Mouse users see no ring; the browser shows one after a key press.", "default": true },
+    { "key": "value", "type": "string | null", "description": "Controlled current section id. The item marked current (aria-current, bold) is exactly this; the marker keeps following the page." },
+    { "key": "defaultValue", "type": "string", "description": "The section marked current before the page has been measured (and on a server render). Left out, the first." },
+    { "key": "onValueChange", "type": "(id: string, reason: \"scroll\" | \"press\") => void", "description": "Called when the current section changes: \"press\" in the frame of a press (with the destination's id), \"scroll\" as the reader scrolls into another section. Sections passed during a press's scroll are not reported." },
+    { "key": "spring", "type": "\"snappy\" | \"settle\" | \"soft\" | \"entrance\" | \"playful\"", "description": "The kit's named spring the marker travels on after a press (tokens.json motion.springs). While the page is scrolled by hand the marker is tied to the scroll position and needs no spring.", "default": "settle" },
+    { "key": "label", "type": "string", "description": "Accessible name of the navigation landmark.", "default": "On this page" },
+    { "key": "disabled", "type": "boolean", "description": "Presses do nothing; the links lose their href and are marked aria-disabled. The marker still shows where the reader is.", "default": false },
+    { "key": "demo", "type": "boolean", "description": "With no items: a workspace settings page whose column scrolls inside its own box (a row above the column at phone width). For the gallery and the docs: the sample page is a file of its own beside the component, which an install does not include, and without that file `demo` changes nothing (the nav draws from its props).", "default": false },
+    { "key": "as", "type": "\"nav\" | \"div\" | \"aside\"", "description": "The root element. Anything but nav gets role=\"navigation\", so the landmark stays.", "default": "nav" },
+    { "key": "className", "type": "string", "description": "Class on the root." },
+    { "key": "style", "type": "React.CSSProperties", "description": "Style on the root (make it sticky here). The variables that tune the look are listed under styling." },
+    { "key": "ref", "type": "Ref<HTMLElement>", "description": "The root element (the nav)." },
+    { "key": "...rest", "type": "attributes", "description": "Any other attribute (id, data-*, aria-*) goes to the root <nav>." }
+  ],
+  "styling": {
+    "root": {
+      "element": "nav",
+      "otherwise": "the element `as` names (div or aside, with role=\"navigation\")"
+    },
+    "states": [
+      {
+        "name": "disabled",
+        "when": "`disabled` is on"
+      }
+    ],
+    "options": [],
+    "variables": [
+      {
+        "name": "section-nav-rail",
+        "default": "2px",
+        "does": "The rail's thickness"
+      },
+      {
+        "name": "section-nav-rail-fill",
+        "default": "line",
+        "does": "The rail's colour"
+      },
+      {
+        "name": "section-nav-read-fill",
+        "default": "ink at 26%",
+        "does": "The colour of the rail already read, from the start to the marker"
+      },
+      {
+        "name": "section-nav-marker",
+        "default": "2px",
+        "does": "The marker's thickness"
+      },
+      {
+        "name": "section-nav-marker-fill",
+        "default": "accent",
+        "does": "The marker's colour"
+      },
+      {
+        "name": "section-nav-marker-radius",
+        "default": "99px",
+        "does": "The marker's and the rail's ends"
+      },
+      {
+        "name": "section-nav-marker-inset",
+        "default": "7px; 12px horizontal",
+        "does": "How far the marker stops short of each end of its item"
+      },
+      {
+        "name": "section-nav-row",
+        "default": "34px; 40px horizontal; 44px on phones and touch screens",
+        "does": "A top-level item's least height"
+      },
+      {
+        "name": "section-nav-sub-row",
+        "default": "30px; 40px horizontal; 44px on phones and touch screens",
+        "does": "A nested item's least height"
+      },
+      {
+        "name": "section-nav-indent",
+        "default": "16px",
+        "does": "A top-level item's space before its words",
+        "only": "vertical"
+      },
+      {
+        "name": "section-nav-sub-indent",
+        "default": "28px",
+        "does": "A nested item's space before its words",
+        "only": "vertical"
+      },
+      {
+        "name": "section-nav-gap",
+        "default": "2px",
+        "does": "Item to item"
+      }
+    ]
+  },
+  "example": "import { SectionNav } from \"@tweensmith/ui/section-nav\";\n\n<div style={{ display: \"grid\", gridTemplateColumns: \"200px 1fr\", gap: 32 }}>\n  <SectionNav\n    label=\"Settings sections\"\n    offset={64}\n    style={{ position: \"sticky\", top: 88, alignSelf: \"start\" }}\n    items={[\n      { id: \"profile\", label: \"Profile\" },\n      { id: \"team\", label: \"Team\" },\n      { id: \"schedule\", label: \"Schedule rules\", children: [\n        { id: \"hours\", label: \"Working hours\" },\n        { id: \"time-off\", label: \"Time off\" },\n      ] },\n      { id: \"billing\", label: \"Billing\" },\n      { id: \"danger\", label: \"Danger zone\" },\n    ]}\n    onValueChange={(id, reason) => track(\"section\", id, reason)}\n  />\n  <main>\n    <section id=\"profile\">…</section>\n    <section id=\"team\">…</section>\n    …\n  </main>\n</div>"
+}

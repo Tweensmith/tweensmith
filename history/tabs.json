@@ -1,0 +1,37 @@
+{
+  "slug": "tabs",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-01",
+      "kind": "fixed",
+      "summary": "The record's example compiles under strict TypeScript: it keeps the id as `setSection(String(id))`, since a tab id may be a number. The component did not change."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "changed",
+      "summary": "The record types `onChange`'s event as React's own: the click on a tab or the key press on the tab list, and says that a tab with `href` is a link whose click it then is. It was typed with the browser's events. Nothing in the component changed."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "data-disabled on the root is written with no value while disabled (it was \"true\"), tabs with href are drawn with `linkAs` or the Theme's link component when one is set, a tab object's own data-* and aria-* keys reach its tab, and the record lists what you can restyle in a styling field."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-22",
+      "kind": "added",
+      "summary": "First version of Tabs."
+    }
+  ]
+}

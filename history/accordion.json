@@ -1,0 +1,93 @@
+{
+  "slug": "accordion",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-03",
+      "kind": "changed",
+      "summary": "The sample help centre behind `demo` is Northwind's, the kit's one sample company, in place of a made-up travel eSIM brand, and its support chat names Linda; the questions and answers are otherwise the same."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-03",
+      "kind": "fixed",
+      "summary": "The header, search, topics, questions and help card are written visible in a server's HTML, so the questions read before any script runs, and stay still while the page hydrates; they rise in only when Accordion is drawn by the client after the page is up."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-03",
+      "kind": "fixed",
+      "scope": "kit",
+      "summary": "A rolling figure written in another script's digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai and the rest) now rolls as a Latin one does, its reel drawn in the same digits; in a right-to-left page those digits, and a Persian percent sign, stand where the same text would put them."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-03",
+      "kind": "fixed",
+      "scope": "kit",
+      "summary": "A rolling figure keeps its digits in order in a right-to-left page (12 no longer reads 21), and a percent sign, a currency or a word around the number stands where the same text would put it."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "fixed",
+      "summary": "On a server-rendered page opened on a phone, the accordion hydrates without an error. Its first drawing in the browser left out the search field's `/` key hint, which the server had sent, so React reported a mismatch and built the accordion again. The first drawing over server HTML now agrees with the server and the phone layout follows at once. A page built in the browser alone draws as before."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "fixed",
+      "summary": "With `mode=\"multiple\"` and a parent that controls `value`, a change the parent refuses no longer sticks: the next press on that question asks again, and later requests no longer carry the refused question. Before, a refusal left that question dead to presses and keys until something else changed. Single mode and an accordion that keeps its own state behave as before."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "changed",
+      "summary": "The record types `onContact`'s event as React's own, `React.MouseEvent<HTMLAnchorElement>`, and says when it comes: only from the help card's link; the buttons call it with nothing. It was typed with the browser's event. Nothing in the component changed."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "Each open question carries data-open with no value (it was data-open=\"true\" or \"false\"), and each question that can't be opened carries data-disabled; the root carries data-disabled when `disabled` is on and data-empty when no question shows. An item's or a topic's own data- and aria- keys reach its element. The plain, cards and columns layouts set the root's look one class strong, so a single class of your own overrides its background, corners and shadow. Headings and running text read their sizes from the theme's type scale; with no scale set nothing looks different."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "Every word the accordion writes is kept in one table, read through a new `labels` prop and a Phrasebook given to <Theme>; the counts use plural forms. The English is unchanged."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "Right to left: answer lists with their numbers and bullets, tables, the search field, the chips and the help card sit on the reading side; the topic chips' arrow keys follow the arrows (ArrowLeft is the next topic); the chip rail fades on the right sides and scrolls the picked chip into view. With an input method, Escape and the arrows in the search field go to it while it is still composing."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-26",
+      "kind": "fixed",
+      "summary": "A link written as `[label](href)` in an answer goes where it points when clicked; a click did nothing before. Only ordinary addresses become links (pages, anchors, web, email and phone): any other kind, in an answer or in the help card's `href`, shows as plain words and is never followed."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-23",
+      "kind": "motion",
+      "summary": "An opening or closing answer animates its height so the questions below move with it, and the topic indicator animates its width between chips (its height in the vertical layout); everything else moves by transform."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Accordion / FAQ."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+# Runs on every pull request and on pushes to main. A red run is not reviewed.
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kit:
+    name: Checker, levels, search, types, registry
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund   # exactly the versions in package-lock.json; fails if it disagrees with package.json
+      - name: Checker
+        run: node scripts/check.mjs
+      - name: Recipes
+        run: node scripts/check-recipes.mjs
+      - name: Levels 1 and 2
+        run: node scripts/ci-level.mjs
+      - name: MCP search eval
+        run: node mcp/search.test.mjs
+      - name: Types are up to date
+        run: node scripts/gen-types.mjs --check
+      - name: Registry index is up to date
+        run: node scripts/gen-registry.mjs --check
+      - name: Change history
+        run: node scripts/gen-history.mjs --check
+      - name: Every changed component has a history line
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE"
+          node scripts/gen-history.mjs --changed "$BASE" "$HEAD"
+      - name: Runtime package builds
+        run: node scripts/build-runtime.mjs --out="$RUNNER_TEMP/runtime"
+
+  render:
+    name: Server render and hydration
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund   # exactly the versions in package-lock.json; fails if it disagrees with package.json
+      - name: Server render
+        run: node tests/ssr-test.mjs "$RUNNER_TEMP/ssr.json"
+      - name: Hydration
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: node tests/hydrate-test.mjs "$RUNNER_TEMP/hydrate.json"
+      - name: Hydration with the server in another time zone
+        env:
+          CHROME: /usr/bin/google-chrome
+          SERVER_TZ: Pacific/Kiritimati
+        run: node tests/hydrate-test.mjs "$RUNNER_TEMP/hydrate-tz.json"
+
+  signoff:
+    name: Sign-off (DCO)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Every commit is signed off by its author
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/check-signoff.mjs "$BASE" "$HEAD"

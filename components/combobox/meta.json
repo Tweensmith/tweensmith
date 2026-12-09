@@ -1,0 +1,151 @@
+{
+  "name": "Combobox",
+  "slug": "combobox",
+  "export": "Combobox",
+  "order": 23.9,
+  "kind": "components",
+  "category": "forms",
+  "subcategory": "pickers",
+  "platform": "web",
+  "level": "primitive",
+  "tier": "free",
+  "added": "2026-11-22",
+  "dependencies": ["@base-ui/react"],
+  "hint": "Type a few letters. The rows that stay slide up into place, the typed part is underlined, and the highlight rides with the first match.",
+  "description": "Searchable dropdown field: type to filter a long list and pick from it, or type free text with suggestions (autocomplete). For an assignee among hundreds of people, a city, an airport, an email domain. At rest it matches Text Field and Select (label floating or above, hint and error line, focus ring); its popup is Select's. As you type the list re-forms: rows that stay slide to their new places on a spring, rows that leave fade where they were, the popup's height springs to fit, the highlight travels with the first match, and the typed part of each label is underlined as it is typed. Accent- and case-insensitive matching at the start of words, grouped options, descriptions and avatars, multiple choice as chips, create-from-text, server-side search with a loading state, and an empty state that names the query. Keyboard and screen-reader behaviour (combobox and listbox roles, arrows, Enter, Escape, active-descendant) come from the @base-ui/react package.",
+  "intents": [
+    "searchable dropdown to type and filter a long list",
+    "autocomplete input with suggestions",
+    "pick an assignee or a person by typing a name",
+    "type ahead select with server side search",
+    "multi select with search and chips",
+    "create a new option from what was typed"
+  ],
+  "tags": [
+    "combobox",
+    "autocomplete",
+    "typeahead",
+    "searchable select",
+    "search",
+    "filter",
+    "suggestions",
+    "assignee",
+    "picker",
+    "form",
+    "field"
+  ],
+  "usage": "Use when people choose from a list by typing: an assignee among hundreds, a city, an airport, a tag. Pick mode (default): pass `options` (strings, `{ value, label, description, icon, disabled, keywords }`, or groups `{ label, options }`, the same shape as Select, so you can switch by changing the tag), a `label`, `name` for forms, and `value` + `onChange(value, option, event)` or `defaultValue`. Typing filters; leaving without picking puts the last chosen label back; an emptied input clears the value when the field is left. Suggest mode (`allowCustom`): the value is the text (`value` / `defaultValue` / `onChange(text, option | null, event)`) and the list only suggests; nothing is highlighted until the arrow keys move, so Enter keeps what was typed. `multiple` (pick mode) keeps the popup open after each pick and shows chips; `onChange(values, { value, selected, option }, event)`. `creatable` adds a \"Create …\" row when nothing matches exactly and calls `onCreate(text, event)`; the value becomes the text. Matching is accent- and case-insensitive at the start of any word in the label or `keywords`; `filter(option, query)` replaces it and `filter={false}` turns client filtering off for server-side search: control `inputValue` / `onInputChange(text, event)`, set `loading` while you fetch (earlier results stay, dimmed), and pass the results as `options`. `minChars` keeps the list closed until enough is typed. `openOnFocus` (default) opens the list on a click or tap in the field; focus from the Tab key does not open it, the arrow keys or typing do. Keys: ArrowDown / ArrowUp move through the list, Enter picks, Escape closes, a second Escape clears only with `clearable`, Home / End and the left and right arrows move the caret in the text, Tab leaves without picking, Backspace in an empty input removes the last chip. Do not use it for a short list that needs no typing (use Select), two to five visible choices (Segmented Control or Radio Group), many free-form tags (Tag Input), or app commands (Command Palette). `error` shows a message you already have; `required` blocks an empty submit and focuses the input; bump `revealErrors` on every submit. The popup renders through the kit's layer: it keeps the theme, is never clipped, counts as inside a Modal or Popover, and does not lock page scroll. The ref and unknown props (aria-*, data-*) go to the <input>. Keyboard and screen-reader behaviour come from the @base-ui/react package (install it beside motion). A look can make every field larger or smaller with one number: set `--ts-size` on any element around them (1 when unset, the same number Button and Switch take) and the box's height, the text, the label and the message line follow (the popup's options and chips keep their size); on phones and touch screens the text stays 16px.",
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "open",
+    "empty",
+    "disabled",
+    "error",
+    "loading"
+  ],
+  "keyboard": [
+    { "keys": "Tab", "does": "Moves focus to the text input; the chevron button is skipped, and the list stays closed until you type or press an arrow." },
+    { "keys": "Character", "does": "Types into the input, opens the list and filters it to the options that match; the first match is highlighted." },
+    { "keys": "ArrowDown / ArrowUp", "does": "Opens the list, or moves the highlight to the next or previous option while focus stays in the input." },
+    { "keys": "Home / End", "does": "Move the caret to the start or end of the text." },
+    { "keys": "Enter", "does": "Chooses the highlighted option, puts its label in the input and closes the list; a disabled option is not chosen.", "when": "the list is open" },
+    { "keys": "Enter", "does": "Adds the highlighted option as a chip and keeps the list open for the next one.", "when": "multiple" },
+    { "keys": "Escape", "does": "Closes the list and puts back the chosen option's label; a second press on a closed field clears it only when it is clearable." },
+    { "keys": "ArrowLeft / ArrowRight", "does": "Moves focus from an empty input into the chips and between them, and back to the input; in a right-to-left page the two keys swap, so each moves toward the side it points at.", "when": "multiple" },
+    { "keys": "Backspace / Delete", "does": "Removes the focused chip; Backspace in an empty input removes the last chip.", "when": "multiple" },
+    { "keys": "Enter / Space", "does": "Clears the field and returns focus to the input.", "when": "on the Clear button (clearable)" }
+  ],
+  "screenReader": "The input is a combobox with aria-expanded and aria-autocomplete=\"list\", named by `label` (pass `aria-label` when there is none) and described by `hint` or the error; an error sets aria-invalid. The highlighted option is announced through aria-activedescendant while focus stays in the input; a polite status says the number of results once typing settles, \"No results for …\" when nothing matches, and the `labels.loading` text while `loading` (the list is aria-busy). Chips are named by their label and each remove button by `labels.remove`; the clear and chevron buttons are named by `labels.clear` and `labels.toggle`.",
+  "dataProps": [
+    { "key": "options", "type": "Array<string | number | { value: string | number; label?: node; description?: node; icon?: node; disabled?: boolean; keywords?: Array<string> } | { label: string; options: Array<string | number | { value: string | number; label?: node; description?: node; icon?: node; disabled?: boolean; keywords?: Array<string> }> }>", "description": "Strings, { value, label, description?, icon?, disabled?, keywords? } objects, or groups { label, options: [...] }. A string s is short for { value: s, label: s }. keywords are extra words that match but are not shown. An option's own data-* and aria-* keys go onto its row." },
+    { "key": "value", "type": "string | number | null | Array<string | number>", "description": "Controlled value: an option's value (pick), an array of values (multiple), or the text (allowCustom). Pass it with onChange." },
+    { "key": "defaultValue", "type": "string | number | null | Array<string | number>", "description": "Starting value when uncontrolled; also what a form reset returns to.", "default": null },
+    { "key": "onChange", "type": "(value: string | number | null | Array<string | number>, detail: { value: string | number; label?: node; description?: node; icon?: node; disabled?: boolean; keywords?: Array<string> } | null | { value: string | number; selected: boolean; option: { value: string | number; label?: node; description?: node; icon?: node; disabled?: boolean; keywords?: Array<string> } | null }, event?: Event) => void", "description": "(value, option, event) => void; with multiple (values, { value, selected, option }, event); with allowCustom (text, option | null, event) on every change of the text. Also fires on clear, create and a form reset that changes the value." },
+    { "key": "inputValue", "type": "string", "description": "Controlled text in the input (for server-side search). Pass it with onInputChange." },
+    { "key": "defaultInputValue", "type": "string", "description": "Starting text when the text is uncontrolled. Defaults to the chosen option's label (pick) or defaultValue (allowCustom)." },
+    { "key": "onInputChange", "type": "(text: string, event?: Event) => void", "description": "(text, event) => void, on every change of the text, including the label put back after a pick. Debounce in your own code." },
+    { "key": "open", "type": "boolean", "description": "Controlled open state. Pass it with onOpenChange." },
+    { "key": "defaultOpen", "type": "boolean", "description": "Open on first render when uncontrolled.", "default": false },
+    { "key": "onOpenChange", "type": "(open: boolean, reason: \"typing\" | \"input\" | \"trigger\" | \"keyboard\" | \"select\" | \"escape\" | \"outside\" | \"blur\" | \"clear\" | \"api\" | \"other\", event?: Event) => void", "description": "(open, reason, event) => void. reason: typing, input, trigger, keyboard, select, escape, outside, blur, clear, other." },
+    { "key": "onCreate", "type": "(text: string, event?: Event) => void", "description": "(text, event) => void, when the \"Create …\" row is picked (with creatable). Add the option to your list; the value becomes the text." },
+    { "key": "filter", "type": "((option: { value: string | number; label?: node; description?: node; icon?: node; disabled?: boolean; keywords?: Array<string> }, query: string) => boolean) | false", "description": "(option, query) => boolean to replace the matching, or false to show options as given (server-side search). The typed part is still marked when it can be found." },
+    { "key": "error", "type": "string", "description": "An error you already have; shown under the field, announced, and the field shakes once when it arrives." },
+    { "key": "revealErrors", "type": "number", "description": "Bump on every submit: the field marks itself touched, shows the required message if empty, and shakes.", "default": 0 },
+    { "key": "name", "type": "string", "description": "Form field name. Pick mode submits the option's value (one entry per value with multiple); allowCustom submits the text." },
+    { "key": "id", "type": "string", "description": "Id for the <input>." },
+    { "key": "autoComplete", "type": "string", "description": "The input's autocomplete attribute. \"off\" keeps the browser's own autofill list from covering the popup.", "default": "off" },
+    { "key": "labels", "type": "Partial<{ clear: string | (() => string); toggle: string | (() => string); empty: string | ((query: string) => string); none: string | (() => string); create: string | ((query: string) => string); loading: string | (() => string); remove: string | ((option: { value: string | number; label?: node; description?: node; icon?: node; disabled?: boolean; keywords?: Array<string> }) => string); required: string; results: string | { zero?: string; one?: string; two?: string; few?: string; many?: string; other: string } | ((count: number, formatted: string, plural: string) => string) }>", "description": "The words the field writes, for translation; pass only the ones you change and a Phrasebook on <Theme> fills the rest. Each is a string ({query}, {label}, {count} and {formatted} are filled in) or, as before, a function: { clear: \"Clear\", toggle: \"Show options\", empty: \"No results for “{query}”\", none: \"No options\", create: \"Create “{query}”\", loading: \"Loading options\", remove: \"Remove {label}\", required: \"Choose an option\", results: { one: \"1 result\", other: \"{formatted} results\" } }. results is a plural, picked by the number of results ({count} is the number, {formatted} the number written in the locale); a plain string given here fills {count} with the written number too, as before." },
+    { "key": "renderOption", "type": "(option: { value: string | number; label?: node; description?: node; icon?: node; disabled?: boolean; keywords?: Array<string> }, state: { selected: boolean; highlighted: boolean; disabled: boolean; query: string }) => node", "description": "(option, { selected, highlighted, disabled, query }) => node, the content of one row (the tick, keyboard and screen-reader behaviour stay)." },
+    { "key": "renderValue", "type": "(option: { value: string | number; label?: node; description?: node; icon?: node; disabled?: boolean; keywords?: Array<string> }) => node", "description": "(option) => node, a chip's content with multiple. In single pick mode the input shows the label as text." },
+    { "key": "ref", "type": "Ref<HTMLInputElement>", "description": "Goes to the <input>, for focus()." },
+    { "key": "...rest", "type": "attributes", "description": "Any other attribute (name, autoComplete, aria-*, data-*) goes to the text <input>. className and style go to the root <div> and are merged with the component's own." }
+  ],
+  "typeShapes": {
+    "by": "multiple",
+    "value": "string | number",
+    "shapes": {
+      "option": "{ value: V; label?: node; description?: node; icon?: node; disabled?: boolean; keywords?: Array<string> }"
+    },
+    "common": {
+      "options": "Array<V | option | { label: string; options: Array<V | option> }>"
+    },
+    "single": {
+      "value": "V | string | null",
+      "defaultValue": "V | string | null",
+      "onChange": "(value: V | string | null, option: option | null, event?: Event) => void"
+    },
+    "multiple": {
+      "value": "Array<V | string>",
+      "defaultValue": "Array<V | string>",
+      "onChange": "(values: Array<V | string>, change: { value: V | string; selected: boolean; option: option | null }, event?: Event) => void"
+    }
+  },
+  "controls": [
+    { "group": "Content", "key": "label", "label": "Label", "type": "text", "default": "" },
+    { "group": "Content", "key": "hint", "label": "Hint", "type": "text", "default": "" },
+    { "group": "Content", "key": "placeholder", "label": "Placeholder", "type": "text", "default": "" },
+    { "group": "Style", "key": "labelPlacement", "label": "Label placement", "type": "select", "options": ["float", "above"], "default": "float" },
+    { "group": "Style", "key": "size", "label": "Size", "type": "select", "options": ["sm", "md", "lg"], "default": "md" },
+    { "group": "Style", "key": "placement", "label": "Popup placement", "type": "select", "options": ["bottom-start", "bottom", "bottom-end", "top-start", "top", "top-end"], "default": "bottom-start" },
+    { "group": "Style", "key": "matchTriggerWidth", "label": "Popup as wide as field", "type": "toggle", "default": true },
+    { "group": "Style", "key": "maxHeight", "label": "Popup max height", "type": "range", "min": 160, "max": 520, "step": 10, "default": 320 },
+    { "group": "Style", "key": "maxWidth", "label": "Max width (0 = fill)", "type": "range", "min": 0, "max": 640, "step": 10, "default": 380 },
+    { "group": "Style", "key": "fullWidth", "label": "Full width", "type": "toggle", "default": false },
+    { "group": "Behaviour", "key": "allowCustom", "label": "Free text (suggest)", "type": "toggle", "default": false },
+    { "group": "Behaviour", "key": "multiple", "label": "Multiple", "type": "toggle", "default": false },
+    { "group": "Behaviour", "key": "creatable", "label": "Create from text", "type": "toggle", "default": false },
+    { "group": "Behaviour", "key": "clearable", "label": "Clear button", "type": "toggle", "default": false },
+    { "group": "Behaviour", "key": "openOnFocus", "label": "Open on click", "type": "toggle", "default": true },
+    { "group": "Behaviour", "key": "autoHighlight", "label": "Highlight first match", "type": "toggle", "default": true },
+    { "group": "Behaviour", "key": "minChars", "label": "Characters before opening", "type": "range", "min": 0, "max": 3, "step": 1, "default": 0 },
+    { "group": "State", "key": "disabled", "label": "Disabled", "type": "toggle", "default": false },
+    { "group": "State", "key": "readOnly", "label": "Read-only", "type": "toggle", "default": false },
+    { "group": "State", "key": "required", "label": "Required", "type": "toggle", "default": false },
+    { "group": "State", "key": "loading", "label": "Loading results", "type": "toggle", "default": false },
+    { "group": "Demo", "key": "demo", "label": "Sample content", "type": "toggle", "default": false }
+  ],
+  "presets": {
+    "Label above": { "labelPlacement": "above" },
+    "Suggest (free text)": { "allowCustom": true, "clearable": true },
+    "Multiple as chips": { "multiple": true, "clearable": true },
+    "Create from text": { "creatable": true },
+    "Compact": { "size": "sm", "labelPlacement": "above" }
+  },
+  "demoProps": { "demo": true },
+  "example": "const [tz, setTz] = useState<string | null>(null);\n\n<Combobox\n  label=\"Time zone\"\n  name=\"tz\"\n  placeholder=\"Search time zones\"\n  options={[\n    { label: \"Europe\", options: [\n      { value: \"Europe/Lisbon\", label: \"Lisbon\", description: \"UTC+0\" },\n      { value: \"Europe/Berlin\", label: \"Berlin\", description: \"UTC+1\" },\n    ] },\n    { label: \"Americas\", options: [\n      { value: \"America/Bogota\", label: \"Bogotá\", description: \"UTC−5\" },\n      { value: \"America/Sao_Paulo\", label: \"São Paulo\", description: \"UTC−3\", keywords: [\"Brasil\"] },\n    ] },\n  ]}\n  value={tz}\n  onChange={(value) => setTz(value)}\n  required\n/>;\n\n// server-side search\n<Combobox\n  label=\"Assign to\"\n  options={people}\n  filter={false}\n  inputValue={query}\n  onInputChange={(text) => setQuery(text)}\n  loading={isFetching}\n  value={assignee}\n  onChange={setAssignee}\n/>;",
+  "styling": {
+    "root": { "element": "div" },
+    "states": [
+      { "name": "open", "when": "the list is open" },
+      { "name": "empty", "when": "no option matches what was typed, or there are no options (not while loading)" },
+      { "name": "loading", "when": "`loading` is on" },
+      { "name": "disabled", "when": "`disabled` is on" },
+      { "name": "readonly", "when": "`readOnly` is on" },
+      { "name": "invalid", "when": "an error is shown under the field (`error`, or the required message)" }
+    ],
+    "options": [],
+    "variables": []
+  }
+}

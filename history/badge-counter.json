@@ -1,0 +1,44 @@
+{
+  "slug": "badge-counter",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-03",
+      "kind": "fixed",
+      "summary": "A badge already showing when the page loads is written visible in a server's HTML and stays still while the page hydrates, so its count reads before any script runs; a badge that appears later still pops in, and a count that changes still rolls."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-03",
+      "kind": "fixed",
+      "scope": "kit",
+      "summary": "A rolling figure written in another script's digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai and the rest) now rolls as a Latin one does, its reel drawn in the same digits; in a right-to-left page those digits, and a Persian percent sign, stand where the same text would put them."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-03",
+      "kind": "fixed",
+      "scope": "kit",
+      "summary": "A rolling figure keeps its digits in order in a right-to-left page (12 no longer reads 21), and a percent sign, a currency or a word around the number stands where the same text would put it."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "Placement takes top-end, top-start, bottom-end and bottom-start, which follow the text direction; top-end is the new default and looks as top-right did in left to right, and the four physical corners still work. The root writes data-empty at 0, for selectors; the record lists what it promises for restyling. A `labels` prop and the Theme's Phrasebook give the screen-reader words."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "Right to left: by default the bubble sits on the top left corner, and the \"+\" of \"99+\" keeps its small gap from the number."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Badge Counter."
+    }
+  ]
+}

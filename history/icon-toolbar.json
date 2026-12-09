@@ -1,0 +1,49 @@
+{
+  "slug": "icon-toolbar",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-01",
+      "kind": "fixed",
+      "summary": "The record's example compiles under strict TypeScript: its state is `useState<string[]>([])`. The component did not change."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "changed",
+      "summary": "The record types `onSelect`'s event as React's own, `React.MouseEvent<HTMLButtonElement>`, which is what it always received. It was typed with the browser's event. Nothing in the component changed."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The toolbar root carries data-disabled while disabled, an item's own data-* and aria-* keys reach its button, and the record lists what you can restyle in a styling field."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "accessibility",
+      "summary": "In right to left the arrow keys follow the direction they point: ArrowLeft moves to the next button and ArrowRight to the previous one."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-24",
+      "kind": "fixed",
+      "summary": "Enter activates a button while its tooltip is showing. The key press was taken for a finger peeking at the tooltip and did nothing once the tooltip had appeared, about half a second after focus; Space already worked. A long press on a touch screen still only shows the tooltip."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Icon Toolbar."
+    }
+  ]
+}

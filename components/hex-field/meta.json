@@ -1,0 +1,316 @@
+{
+  "name": "Hex Field",
+  "slug": "hex-field",
+  "export": "HexField",
+  "order": 22.6,
+  "kind": "components",
+  "category": "forms",
+  "subcategory": "text-entry",
+  "platform": "web",
+  "level": "primitive",
+  "tier": "free",
+  "added": "2026-11-27",
+  "hint": "Type a colour: hex digits, rgb() or a name. The chip follows as you type, and the text becomes hex when you leave the field.",
+  "description": "A text field for one colour. It takes hex digits with or without the #, a pasted rgb(), hsl() or oklch(), or a colour's name, and holds the colour as lowercase hex. A chip in the field shows the colour the text means as it is typed. The value changes when the field is left, on Enter or on a paste, and only when the text is a colour, so half-typed text never reaches your `onChange`. Text that is not a colour stays, with a message, and holds a form back.",
+  "intents": [
+    "hex colour input field",
+    "type a colour as hex or rgb",
+    "text field for a brand colour with a preview chip",
+    "paste a colour and get its hex",
+    "colour field in a settings form",
+    "validate that a text is a colour"
+  ],
+  "tags": [
+    "hex field",
+    "hex input",
+    "colour input",
+    "color input",
+    "colour field",
+    "color field",
+    "hex code",
+    "rgb",
+    "colour text field",
+    "brand colour",
+    "form",
+    "validation"
+  ],
+  "usage": "Use where someone types or pastes one exact colour: a brand colour in settings, a theme's accent. To choose from a few preset colours use Swatch Group; to show a colour use Swatch. The field holds a colour as lowercase hex, `#rrggbb` (`#rrggbbaa` with `alpha` when the colour is not solid), or an empty string for no colour. Controlled: pass `value` and set it in `onChange`. Uncontrolled: seed it with `defaultValue`. Either may be given in any form the field reads. It reads three, four, six or eight hex digits with or without the # (four and eight carry an alpha, so with `alpha` off they pass only when it is full), `rgb()` written as CSS writes it, and, once the page is live, anything else a browser calls a colour: `hsl()`, `oklch()`, a colour's name. Full-width letters and digits are read as plain ones. A colour outside sRGB becomes the nearest sRGB hex. A variable (`var(--brand)`), `currentColor` and `light-dark()` are refused: they have no one colour until they are somewhere on a page. While someone types, the chip shows the colour the text means so far, and `onPreview` is given what the text means each time that changes: the hex, an empty string when the box is emptied, or `null` when the text is not a colour. It also hears the colour come back on Escape, on a form's reset and when a controlling parent keeps its own value, and it is not called for the first value; use it for a live preview elsewhere on the page. The value itself is taken when the field is left, on Enter, or when a colour is pasted as the whole of the text (a paste into text already there waits, like typing): then `onChange` is given the hex (or an empty string when the field was emptied) and the text is rewritten as that hex. `onChange` is never given text that is not a colour, nor a colour that was only passed through on the way to a longer one, so an app that saves on change never saves a colour nobody meant. Text that is not a colour stays in the box when the field is left, with `messages.invalid`; the box shakes once, the held colour and the chip stay the last good colour, and a form around the field is not sent. Escape puts the held colour's text back; inside a dialog that Escape is used up and the dialog stays open, and with nothing to put back it passes on. With `alpha` off a colour that is not solid is refused with `messages.solid`; if `alpha` is turned off while one is held, the text stays with that message, the field holds and sends nothing, and `onChange` is not called. `required` refuses an empty field with `messages.required`. A message appears when the field is left, or Enter is pressed, with something wrong; it stays until the text is a colour again, and is not shown again until the field is next left with something wrong. `error` shows a message of your own (for example from the server). `name` sends the held hex with a form through a hidden input (a `form` attribute you pass is carried to it), so a form never receives the text as typed; a form that skips validation is sent the last colour held while the box shows text that is not one. `hint` is the line under the field. `label` and `labelPlacement` (\"float\" or \"above\") work as on Text Field, and `revealErrors` (a number a form raises on each submit) shows the message without a blur. A controlling parent that keeps its own value sees the field return to it when the field is left; one that sets the value only later (after a request) sees the old colour until it does, so keep the new value in state at once. The chip is not a button and not a picker: it only shows the colour. The text is set in the monospace font, and the box reads left to right on any page, chip first. The box takes 64 characters at most; pass `maxLength` to change that. Unknown props go to the `<input>`. A value given as a colour's name on a server is shown as written until the page is live, then as hex, and a form sent before then carries no colour for it: give the first value as hex where that matters. The box, label and message are the shared field's.",
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "disabled",
+    "error",
+    "empty"
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "does": "Moves to the field; leaving it takes the colour and rewrites the text as hex, or shows the message when it is not a colour."
+    },
+    {
+      "keys": "Escape",
+      "does": "Puts the held colour's text back, undoing what was typed since the colour was last taken. A dialog around the field stays open; with nothing to put back, Escape passes on to it."
+    },
+    {
+      "keys": "Enter",
+      "does": "Takes the colour without leaving the field, and sends the form around it. When the text is not a colour it shows the message instead. While an input method is composing, Enter confirms the word and takes nothing."
+    }
+  ],
+  "screenReader": "A text input named by `label`. The hint or the error line is linked with aria-describedby and read in a live region (assertive for an error), and an error sets aria-invalid. The chip is hidden from a screen reader: the value is the text itself. The message for text that is not a colour, and for an empty required field, is also the field's validation message to the browser, so a form says the same words. In forced colours the chip keeps its true colour and gains an edge.",
+  "styling": {
+    "root": {
+      "element": "div"
+    },
+    "states": [
+      {
+        "name": "disabled",
+        "when": "`disabled` is on"
+      },
+      {
+        "name": "invalid",
+        "when": "a message shows: the text is not a colour, a required field is empty, or `error` is set"
+      },
+      {
+        "name": "empty",
+        "when": "the chip shows no colour"
+      },
+      {
+        "name": "readonly",
+        "when": "`readOnly` is on"
+      }
+    ],
+    "options": [],
+    "variables": [
+      {
+        "name": "hex-field-chip-radius",
+        "default": "radius-sm, at most 30%",
+        "does": "The chip's corners"
+      },
+      {
+        "name": "hex-field-chip-line",
+        "default": "ink at 16%",
+        "does": "The chip's edge"
+      }
+    ]
+  },
+  "dataProps": [
+    {
+      "key": "label",
+      "type": "string",
+      "description": "The field's label. An empty string for none (then give the input an aria-label).",
+      "default": "Colour"
+    },
+    {
+      "key": "labelPlacement",
+      "type": "\"float\" | \"above\"",
+      "description": "float: the label sits in the box and rises on focus or with a value. above: a static label over the box.",
+      "default": "float"
+    },
+    {
+      "key": "hint",
+      "type": "string",
+      "description": "A line under the field.",
+      "default": ""
+    },
+    {
+      "key": "value",
+      "type": "string",
+      "description": "The colour (controlled), in any form the field reads; it is held and reported as lowercase hex. An empty string for none."
+    },
+    {
+      "key": "defaultValue",
+      "type": "string",
+      "description": "The first colour (uncontrolled), and the one a form's reset returns to.",
+      "default": ""
+    },
+    {
+      "key": "onChange",
+      "type": "(value: string) => void",
+      "description": "Called with the hex when a different colour is taken (on leaving the field, Enter, or a colour pasted whole), and with an empty string when the field was emptied. Never with text that is not a colour."
+    },
+    {
+      "key": "onPreview",
+      "type": "(value: string | null) => void",
+      "description": "Called with what the text means each time that changes: the hex, an empty string when the box is emptied, null when the text is not a colour. Not called for the first value."
+    },
+    {
+      "key": "onBlur",
+      "type": "(event: React.FocusEvent<HTMLInputElement>) => void",
+      "description": "Called when the field loses focus."
+    },
+    {
+      "key": "onFocus",
+      "type": "(event: React.FocusEvent<HTMLInputElement>) => void",
+      "description": "Called when the field takes focus."
+    },
+    {
+      "key": "alpha",
+      "type": "boolean",
+      "description": "Also accept a colour that is not solid, held as eight hex digits.",
+      "default": false
+    },
+    {
+      "key": "disabled",
+      "type": "boolean",
+      "description": "Shown but not editable or sent.",
+      "default": false
+    },
+    {
+      "key": "readOnly",
+      "type": "boolean",
+      "description": "Shown and sent, not editable.",
+      "default": false
+    },
+    {
+      "key": "required",
+      "type": "boolean",
+      "description": "An empty field is an error on leaving and holds a form back.",
+      "default": false
+    },
+    {
+      "key": "revealErrors",
+      "type": "number",
+      "description": "Raise it on every submit: the field shows its message at once and shakes if anything is wrong.",
+      "default": 0
+    },
+    {
+      "key": "messages",
+      "type": "{ required?: string; invalid?: string; solid?: string }",
+      "description": "The error copy, over a Phrasebook given to <Theme> and the English defaults: required \"Enter a colour\", invalid \"Enter a valid colour\", solid \"Enter a colour with no transparency\"."
+    },
+    {
+      "key": "error",
+      "type": "string",
+      "description": "A message of your own; marks the field invalid."
+    },
+    {
+      "key": "maxWidth",
+      "type": "number",
+      "description": "The field's widest, in px. 0 for none.",
+      "default": 240
+    },
+    {
+      "key": "id",
+      "type": "string",
+      "description": "The input's id."
+    },
+    {
+      "key": "name",
+      "type": "string",
+      "description": "The field's name in a form. The held hex is sent, never the text as typed."
+    },
+    {
+      "key": "autoFocus",
+      "type": "boolean",
+      "description": "Focus the field when it mounts.",
+      "default": false
+    },
+    {
+      "key": "placeholder",
+      "type": "string",
+      "description": "Shown in an empty box (with a floating label, once the label has risen)."
+    },
+    {
+      "key": "demo",
+      "type": "boolean",
+      "description": "With no value: a sample colour and a hint. Gallery only.",
+      "default": false
+    },
+    {
+      "key": "className",
+      "type": "string",
+      "description": "Class on the root, beside the component's own."
+    },
+    {
+      "key": "style",
+      "type": "React.CSSProperties",
+      "description": "Style on the root. The --ts-hex-field-* variables can be set here or on any element above."
+    },
+    {
+      "key": "ref",
+      "type": "Ref<HTMLInputElement>",
+      "description": "The input."
+    },
+    {
+      "key": "...rest",
+      "type": "attributes",
+      "description": "Any other attribute (aria-*, data-*, onKeyDown, onPaste, maxLength) goes to the <input>; `form` goes to the hidden input too."
+    }
+  ],
+  "controls": [
+    {
+      "group": "Content",
+      "key": "label",
+      "label": "Label",
+      "type": "text",
+      "default": "Colour"
+    },
+    {
+      "group": "Content",
+      "key": "hint",
+      "label": "Hint",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "group": "Style",
+      "key": "labelPlacement",
+      "label": "Label placement",
+      "type": "select",
+      "options": [
+        "float",
+        "above"
+      ],
+      "default": "float"
+    },
+    {
+      "group": "Behaviour",
+      "key": "alpha",
+      "label": "Allow transparency",
+      "type": "toggle",
+      "default": false
+    },
+    {
+      "group": "State",
+      "key": "required",
+      "label": "Required",
+      "type": "toggle",
+      "default": false
+    },
+    {
+      "group": "State",
+      "key": "readOnly",
+      "label": "Read only",
+      "type": "toggle",
+      "default": false
+    },
+    {
+      "group": "State",
+      "key": "disabled",
+      "label": "Disabled",
+      "type": "toggle",
+      "default": false
+    },
+    {
+      "group": "Demo",
+      "key": "demo",
+      "label": "Sample content",
+      "type": "toggle",
+      "default": false
+    }
+  ],
+  "presets": {
+    "Label above": {
+      "labelPlacement": "above"
+    },
+    "With transparency": {
+      "alpha": true,
+      "label": "Overlay colour"
+    }
+  },
+  "demoProps": {
+    "demo": true
+  },
+  "example": "import { HexField } from \"@tweensmith/ui/hex-field\";\n\n// a brand colour in settings, saved whenever it becomes a different colour\nconst [brand, setBrand] = useState(\"#2f6fed\");\n<HexField label=\"Brand colour\" value={brand} onChange={setBrand} hint=\"Hex, rgb() or a colour's name.\" />;\n\n// in a form, uncontrolled: the hex is what the form receives\n<HexField label=\"Accent\" labelPlacement=\"above\" name=\"accent\" required defaultValue=\"#14a078\" />;\n\n// a colour that may be see-through\n<HexField label=\"Overlay\" alpha defaultValue=\"#00000080\" />;"
+}

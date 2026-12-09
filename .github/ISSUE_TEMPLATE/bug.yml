@@ -1,0 +1,43 @@
+name: Bug
+description: Something does not work as its docs say.
+labels: [bug]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      description: The component's name or slug, for example Tabs or tabs.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce it
+      description: The smallest code that shows it, and the steps.
+      render: jsx
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The release or commit you are on.
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device and React version
+      placeholder: Chrome 131 on a laptop, React 19
+  - type: checkboxes
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - label: Accessibility (keyboard, screen reader, contrast, reduced motion)
+        - label: Server rendering or hydration
+        - label: Motion

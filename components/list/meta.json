@@ -1,0 +1,316 @@
+{
+  "name": "List",
+  "slug": "list",
+  "export": "List",
+  "order": 86,
+  "kind": "components",
+  "category": "display",
+  "subcategory": "lists",
+  "platform": "web",
+  "level": "primitive",
+  "tier": "free",
+  "added": "2026-11-25",
+  "hint": "Move the pointer down the crew: one highlight travels from row to row and the dividers beside it step back. Press a row to open that person; the On call switches work without opening the row. Tab through the rows and switches, Enter opens. Drag across a row to select its text.",
+  "description": "The plain list an app is made of: rows with a leading mark, a title, a line under it and something at the end, and its sibling, the description list of term and value pairs (an account's details, an order summary). The row is the unit. A row with href or onPress is one target the size of the whole row, a real link or button, and a control in its trailing slot is a separate target beside it, never inside it. One highlight for the whole list glides on a named spring to the row under the pointer and to the row with keyboard focus; it appears in place, fades where it is when the pointer leaves, dips under a press, and the dividers it touches step back. The parts line up across rows without a table: every title starts on one line whether or not its row has a leading mark, and every meta ends on one line whether or not its row has a trailing control. Text in a row can still be selected by dragging.",
+  "intents": [
+    "list of people with avatars and a switch on some rows",
+    "settings list where each row opens a page and some rows have a toggle",
+    "clickable list rows with a title, a subtitle and a time at the end",
+    "order summary with amounts aligned at the end and a total line",
+    "account details as label and value pairs",
+    "description list that stacks on a narrow container",
+    "list with a hover highlight that slides between rows"
+  ],
+  "tags": [
+    "list",
+    "list item",
+    "list row",
+    "rows",
+    "item list",
+    "menu list",
+    "settings list",
+    "people list",
+    "contact list",
+    "description list",
+    "definition list",
+    "dl",
+    "key value",
+    "label value",
+    "details",
+    "order summary",
+    "totals",
+    "divider",
+    "hover highlight",
+    "stretched link"
+  ],
+  "usage": "Use for the everyday lists an app is made of: people, settings, files, recent items, search results, menus of destinations; and DescriptionList for details shown as term and value (an account, an order, a shipment) or a summary with a total. Not for rows that arrive live and keep their place as data changes (Arrivals), who-did-what feeds (Activity Feed), nested data (Tree View), records you sort by column (Data Table), or choosing one option from a set (Radio Group, Select). A list is not a listbox: there is no selection model and no arrow-key handling; every target is a Tab stop in order, so it works inside any page. Rows: pass ListRow children or `items` (row props with an `id`; the same markup). A row with `href` is a link and with `onPress` a button, and that link or button IS the row (leading, title, description, meta and `children` are inside it), so the browser's own behaviour holds: open in a new tab, copy link, Enter, and Space on a button. Anything in `trailing` (a Switch, a Button, a menu) sits beside the target over the row's end, so a press on it never presses the row and the row's highlight steps off while the pointer is on it. Never put an interactive element in a target row's `children`; put it in `trailing`. Parts line up because the list is one grid whose columns every row shares: the leading column is as wide as the widest leading mark and empty when no row has one, so titles start on one line; meta (a time, an amount, in tabular figures) ends on one line whether or not a row has a trailing control. `lines` truncates the title to 1 or 2 lines or lets it wrap. `dividers`: \"inset\" starts where the text starts, \"full\" runs edge to edge, \"none\"; there is one hairline between two rows and none at the ends, and the ones the highlight touches step back. `current` marks a row (aria-current) with a bar at its start; `disabled` on a row or the list. `ordered` makes an <ol> and numbers rows that have no leading mark. The highlight follows the latest of pointer and keyboard focus; `highlight={false}` turns it off (focus rings stay). Dragging across a row selects its text (the click that ends the drag does not press the row); a plain press presses it. The price of that: a link row cannot be dragged out as a link. Touch: rows are at least 44px on phones and touch screens; a finger that rests on a row lights it and lifting presses it; a finger that scrolls lights nothing. DescriptionList: `items` ({ term, value, hint?, total? }) or your own <dt>/<dd> children (put data-total on the last pair for a total line). The term column is as wide as the longest term up to 40% (--ts-description-list-term-share); values line up and wrap under their own start. When the list itself is narrower than `stackBelow` px (default 360; 0 never), each term stacks over its value; it measures its own width, not the window's. `align=\"between\"` puts values at the end in tabular figures for a summary. It has no motion of its own.",
+  "states": [
+    "default",
+    "hover",
+    "active",
+    "focus",
+    "disabled"
+  ],
+  "keyboard": [
+    { "keys": "Tab / Shift+Tab", "does": "Moves through the rows that are targets and the controls in their trailing slots, in reading order. The highlight follows focus onto a row and steps off onto a trailing control." },
+    { "keys": "Enter", "does": "Follows a link row or presses a button row." },
+    { "keys": "Space", "does": "Presses a button row (on a link row it scrolls the page, as on any link)." }
+  ],
+  "screenReader": "A list (an ordered list with `ordered`) named by `label`, announced with its number of items; each row is a list item. A target row is a link or a button named by its title and described by its description and meta; aria-current=\"page\" on a current link row, \"true\" on a current button row or plain row. Disabled rows are disabled buttons, or links with no href and aria-disabled. A trailing control is announced as itself, after its row. The highlight is hidden from assistive technology. DescriptionList is a <dl> named by `label`: terms and their definitions in order.",
+  "controls": [
+    { "group": "Layout", "key": "dividers", "label": "Dividers", "type": "select", "options": ["inset", "full", "none"], "default": "inset" },
+    { "group": "Layout", "key": "density", "label": "Density", "type": "select", "options": ["comfortable", "compact"], "default": "comfortable" },
+    { "group": "Layout", "key": "size", "label": "Size", "type": "select", "options": ["sm", "md", "lg"], "default": "md" },
+    { "group": "Layout", "key": "ordered", "label": "Ordered", "type": "toggle", "default": false },
+    { "group": "Motion", "key": "highlight", "label": "Travelling highlight", "type": "toggle", "default": true },
+    { "group": "Motion", "key": "spring", "label": "Spring", "type": "select", "options": ["snappy", "settle", "soft", "entrance", "playful"], "default": "snappy" },
+    { "group": "Content", "key": "label", "label": "Label", "type": "text", "default": "" },
+    { "group": "Content", "key": "as", "label": "Root element", "type": "select", "options": ["div", "nav", "section", "aside"], "default": "div" },
+    { "group": "State", "key": "disabled", "label": "Disabled", "type": "toggle", "default": false },
+    { "group": "Demo", "key": "demo", "label": "Sample content", "type": "toggle", "default": false }
+  ],
+  "presets": {
+    "Settings": { "dividers": "full", "density": "compact", "size": "md" },
+    "Quiet": { "dividers": "none", "spring": "settle" }
+  },
+  "demoProps": {
+    "demo": true
+  },
+  "dataProps": [
+    { "key": "children", "type": "ReactNode", "description": "ListRow elements. Leave out and pass `items` instead." },
+    { "key": "items", "type": "Array<{ id: string | number; leading?: ReactNode; title?: ReactNode; description?: ReactNode; meta?: ReactNode; trailing?: ReactNode; href?: string; target?: string; onPress?: (event: React.MouseEvent<HTMLButtonElement>) => void; current?: boolean; disabled?: boolean; lines?: number | \"wrap\" }>", "description": "The rows as data: each item is a ListRow's props plus an `id` (its key). Renders the same markup as ListRow children; an item's data-* and aria-* keys go onto its <li>." },
+    { "key": "ordered", "type": "boolean", "description": "Render an <ol>; rows with no leading mark are numbered in the leading column.", "default": false },
+    { "key": "dividers", "type": "\"inset\" | \"full\" | \"none\"", "description": "Hairlines between rows: \"inset\" starts where the text starts (not under the leading mark), \"full\" runs edge to edge. Never before the first row or after the last; the ones beside the highlight step back.", "default": "inset" },
+    { "key": "density", "type": "\"comfortable\" | \"compact\"", "description": "Row height and padding.", "default": "comfortable" },
+    { "key": "size", "type": "\"sm\" | \"md\" | \"lg\"", "description": "Type size, padding and row height.", "default": "md" },
+    { "key": "highlight", "type": "boolean", "description": "The one highlight that travels to the row under the pointer and the row with keyboard focus. Off: no highlight; focus rings stay.", "default": true },
+    { "key": "spring", "type": "\"snappy\" | \"settle\" | \"soft\" | \"entrance\" | \"playful\"", "description": "The kit's named spring the highlight travels and dips on (tokens.json motion.springs).", "default": "snappy" },
+    { "key": "label", "type": "string", "description": "Accessible name of the list (and of the landmark when `as` is nav, section or aside).", "default": "" },
+    { "key": "disabled", "type": "boolean", "description": "Every row is disabled: no presses, no highlight. Trailing controls are yours to disable.", "default": false },
+    { "key": "linkAs", "type": "component", "description": "The component rows with `href` render as (your router's link), in place of <a>, for every row that does not set its own. It receives href, target, rel, className, aria-* attributes, onClick, draggable and the row's content. Left out, the Theme's `link` setting, else <a>." },
+    { "key": "demo", "type": "boolean", "description": "With no rows: a depot's crew on shift with details and hours beside them. For the gallery and the docs: the sample page is a file of its own beside the component, which an install does not include, and without that file `demo` changes nothing (with no rows the list draws an empty list, as without `demo`).", "default": false },
+    { "key": "as", "type": "\"div\" | \"nav\" | \"section\" | \"aside\"", "description": "The wrapper element that holds the list and its highlight. nav, section or aside make it a landmark named by `label`.", "default": "div" },
+    { "key": "className", "type": "string", "description": "Class on the wrapper." },
+    { "key": "style", "type": "React.CSSProperties", "description": "Style on the wrapper; set the variables in its styling list here to tune the look." },
+    { "key": "ref", "type": "Ref<HTMLElement>", "description": "The wrapper element (it holds the highlight and the <ul> or <ol>)." },
+    { "key": "...rest", "type": "attributes", "description": "Any other attribute (id, data-*, aria-*, event handlers) goes to the wrapper <div>." }
+  ],
+  "exports": [
+    {
+      "export": "ListRow",
+      "description": "One row of a List, an <li>. With `href` a link and with `onPress` a button, and that target is the whole row; `trailing` sits beside it, never inside it. Without either, plain content. Use it only inside a List.",
+      "props": [
+        { "key": "leading", "type": "ReactNode", "description": "The mark at the start: an Avatar, an icon, a number. Its column is shared by every row, so titles line up whether or not a row has one." },
+        { "key": "title", "type": "ReactNode", "description": "The row's title; it names a target row." },
+        { "key": "description", "type": "ReactNode", "description": "The line under the title (up to two lines unless `lines` is \"wrap\"); it describes a target row." },
+        { "key": "meta", "type": "ReactNode", "description": "Short text at the end: a time, an amount. Right-aligned (start-aligned in right to left) in tabular figures; it describes a target row." },
+        { "key": "trailing", "type": "ReactNode", "description": "A control at the end (Switch, Button, menu): a separate target beside the row, never inside it." },
+        { "key": "children", "type": "ReactNode", "description": "Anything under the text (tags, a progress bar). Inside a target row it is part of the target, so nothing interactive." },
+        { "key": "href", "type": "string", "description": "Makes the row a link." },
+        { "key": "target", "type": "string", "description": "The link's target; \"_blank\" gets rel=\"noopener noreferrer\" unless you pass `rel`." },
+        { "key": "rel", "type": "string", "description": "The link's rel." },
+        { "key": "onPress", "type": "(event: React.MouseEvent<HTMLButtonElement>) => void", "description": "Makes the row a button (or runs before a link row's navigation, with the link's click). Not called by a press on the trailing control, nor by the click that ends a drag that selected text." },
+        { "key": "current", "type": "boolean", "description": "Marks the row as the current one: aria-current and a bar at its start.", "default": false },
+        { "key": "disabled", "type": "boolean", "description": "The row cannot be pressed or focused and gets no highlight.", "default": false },
+        { "key": "lines", "type": "number | \"wrap\"", "description": "How a long title shows: 1 (one line with an ellipsis), 2 (two lines), or \"wrap\" (wrapped in full).", "default": 1 },
+        { "key": "linkAs", "type": "component", "description": "The component this row's link renders as (your router's link), in place of <a>. Left out, the List's `linkAs`, then the Theme's `link` setting, else <a>." },
+        { "key": "className", "type": "string", "description": "Class on the <li>." },
+        { "key": "style", "type": "React.CSSProperties", "description": "Style on the <li>." },
+        { "key": "ref", "type": "Ref<HTMLLIElement>", "description": "The <li>." },
+        { "key": "...rest", "type": "attributes", "description": "Any other attribute (id, data-*) goes to the <li>." }
+      ],
+      "example": "<ListRow\n  leading={<Avatar name=\"Ines Duarte\" aria-hidden=\"true\" />}\n  title=\"Ines Duarte\"\n  description=\"Shift lead\"\n  meta=\"8 h\"\n  onPress={() => openPerson(\"ines\")}\n  trailing={<Switch size=\"sm\" aria-label=\"On call: Ines Duarte\" checked={onCall} onChange={setOnCall} />}\n/>"
+    },
+    {
+      "export": "DescriptionList",
+      "description": "Term and value pairs in a real <dl>: an account's details, an order summary. The term column is as wide as the longest term up to 40% of the width, values line up and a long value wraps under its own start; narrower than `stackBelow` (its own width, not the window's) it stacks each term over its value. `align=\"between\"` puts values at the end in tabular figures; a `total` item is the last line of a summary. No motion of its own.",
+      "props": [
+        { "key": "items", "type": "Array<{ id?: string | number; term: ReactNode; value: ReactNode; hint?: ReactNode; total?: boolean }>", "description": "The pairs. `hint` is a small note under the term; `total` styles the pair as a summary's total line. An item's data-* and aria-* keys go onto its <dt>." },
+        { "key": "children", "type": "ReactNode", "description": "Your own <dt>/<dd> pairs (optionally each pair in a <div>) instead of `items`; data-total on a dt and its dd makes a total line." },
+        { "key": "align", "type": "\"start\" | \"between\"", "description": "\"start\": values start after the term column. \"between\": values sit at the end in tabular figures.", "default": "start" },
+        { "key": "stackBelow", "type": "number", "description": "Width in px of the list itself below which each term stacks over its value. 0 never stacks.", "default": 360 },
+        { "key": "dividers", "type": "\"full\" | \"none\"", "description": "A hairline between pairs, none before the first or after the last. A total line has its own rule either way.", "default": "full" },
+        { "key": "density", "type": "\"comfortable\" | \"compact\"", "description": "Padding of each pair.", "default": "comfortable" },
+        { "key": "size", "type": "\"sm\" | \"md\" | \"lg\"", "description": "Type size and spacing.", "default": "md" },
+        { "key": "label", "type": "string", "description": "Accessible name of the <dl>.", "default": "" },
+        { "key": "className", "type": "string", "description": "Class on the <dl>." },
+        { "key": "style", "type": "React.CSSProperties", "description": "Style on the <dl>; the --ts-description-list-* variables in the styling list tune the look." },
+        { "key": "ref", "type": "Ref<HTMLDListElement>", "description": "The <dl>." },
+        { "key": "...rest", "type": "attributes", "description": "Any other attribute (id, data-*, aria-*) goes to the <dl>." }
+      ],
+      "example": "<DescriptionList\n  label=\"Order summary\"\n  align=\"between\"\n  items={[\n    { term: \"Subtotal\", value: \"€184.00\" },\n    { term: \"Delivery\", hint: \"Lisbon, next day\", value: \"€6.50\" },\n    { term: \"Total\", value: \"€190.50\", total: true },\n  ]}\n/>"
+    }
+  ],
+  "example": "import { List, ListRow, DescriptionList } from \"@tweensmith/ui/list\";\nimport { Avatar } from \"@tweensmith/ui/avatar\";\nimport { Switch } from \"@tweensmith/ui/switch\";\n\n<List label=\"On shift today\" dividers=\"inset\">\n  <ListRow\n    leading={<Avatar name=\"Ines Duarte\" aria-hidden=\"true\" />}\n    title=\"Ines Duarte\"\n    description=\"Shift lead\"\n    meta=\"8 h\"\n    onPress={() => setOpen(\"ines\")}\n    trailing={<Switch size=\"sm\" aria-label=\"On call: Ines Duarte\" checked={onCall} onChange={setOnCall} />}\n  />\n  <ListRow title=\"Rota for next week\" description=\"Published Friday\" href=\"/rota/next\" />\n  <ListRow title=\"Depot address\" description=\"Rua do Porto 14, Lisbon\" />\n</List>\n\n<DescriptionList\n  label=\"Hours this week\"\n  align=\"between\"\n  items={[\n    { term: \"Hours worked\", value: \"42.5 h\" },\n    { term: \"Overtime\", value: \"2.5 h\" },\n    { term: \"Paid hours\", value: \"43.8 h\", total: true },\n  ]}\n/>",
+  "styling": {
+    "root": {
+      "element": "div",
+      "otherwise": "the element `as` names (nav, section or aside); DescriptionList's root is its <dl>"
+    },
+    "states": [
+      {
+        "name": "disabled",
+        "when": "`disabled` is on (every row disabled)"
+      },
+      {
+        "name": "disabled",
+        "when": "the row's `disabled` is on, or the List's",
+        "on": "each row (its <li>)"
+      },
+      {
+        "name": "current",
+        "when": "the row's `current` is on",
+        "on": "each row (its <li>)"
+      }
+    ],
+    "options": [
+      {
+        "name": "size",
+        "values": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "absent": "never: always written, md by default (also on DescriptionList's <dl>)"
+      },
+      {
+        "name": "density",
+        "values": [
+          "comfortable",
+          "compact"
+        ],
+        "absent": "never: always written, comfortable by default (also on DescriptionList's <dl>)"
+      },
+      {
+        "name": "dividers",
+        "values": [
+          "inset",
+          "full",
+          "none"
+        ],
+        "absent": "never: always written, inset by default (DescriptionList: full or none, full by default)"
+      },
+      {
+        "name": "align",
+        "values": [
+          "start",
+          "between"
+        ],
+        "absent": "never: always written on DescriptionList's <dl>, start by default"
+      }
+    ],
+    "variables": [
+      {
+        "name": "list-pad-x",
+        "default": "12px (sm 10px, lg 16px)",
+        "does": "Space at the start and end of every row"
+      },
+      {
+        "name": "list-pad-y",
+        "default": "11px (sm 8px, lg 14px; less when compact)",
+        "does": "Space above and below a row's content"
+      },
+      {
+        "name": "list-gap",
+        "default": "12px (sm 10px, lg 14px)",
+        "does": "Space between the leading mark, the text, the meta and the trailing control"
+      },
+      {
+        "name": "list-row-height",
+        "default": "56px (sm 44px, lg 68px; less when compact)",
+        "does": "A row's least height (44px at least on phones and touch screens)"
+      },
+      {
+        "name": "list-title-size",
+        "default": "14.5px (sm 13.5px, lg the type scale's h5, 16px)",
+        "does": "The title's font size"
+      },
+      {
+        "name": "list-description-size",
+        "default": "the type scale's small, 13px (sm 12.5px, lg the scale's body, 14px)",
+        "does": "The description's font size"
+      },
+      {
+        "name": "list-meta-size",
+        "default": "13px (sm 12.5px, lg 14px)",
+        "does": "The meta's font size, and an ordered list's numbers"
+      },
+      {
+        "name": "list-divider",
+        "default": "1px",
+        "does": "The thickness of the hairline between rows"
+      },
+      {
+        "name": "list-divider-line",
+        "default": "line",
+        "does": "The colour of the hairline between rows"
+      },
+      {
+        "name": "list-marker-fill",
+        "default": "accent",
+        "does": "The bar that marks the current row",
+        "only": "current"
+      },
+      {
+        "name": "list-highlight-fill",
+        "default": "ink, drawn at 6.5% (7.5% in dark mode)",
+        "does": "The travelling highlight's colour"
+      },
+      {
+        "name": "list-highlight-radius",
+        "default": "radius-md",
+        "does": "The travelling highlight's corners (and the focus ring's)"
+      },
+      {
+        "name": "list-dip",
+        "default": "2px",
+        "does": "How far the highlight draws in on each side under a press"
+      },
+      {
+        "name": "description-list-term-share",
+        "default": "40%",
+        "does": "DescriptionList: the widest the term column grows, as a share of the width"
+      },
+      {
+        "name": "description-list-gap",
+        "default": "20px (sm 16px, lg 24px)",
+        "does": "DescriptionList: space between a term and its value"
+      },
+      {
+        "name": "description-list-pad-y",
+        "default": "10px (sm 8px, lg 13px, compact 5px)",
+        "does": "DescriptionList: space above and below each pair"
+      },
+      {
+        "name": "description-list-term-size",
+        "default": "13.5px (sm 12.5px, lg 15px)",
+        "does": "DescriptionList: the term's font size"
+      },
+      {
+        "name": "description-list-value-size",
+        "default": "the type scale's body, 14px (sm the scale's small, 13px; lg its lead, 16px)",
+        "does": "DescriptionList: the value's font size"
+      },
+      {
+        "name": "description-list-hint-size",
+        "default": "the type scale's caption, 12px (sm 11.5px, lg the scale's small, 13px)",
+        "does": "DescriptionList: the hint's font size"
+      },
+      {
+        "name": "description-list-total-size",
+        "default": "16px (sm 14.5px, lg 19px)",
+        "does": "DescriptionList: the total value's font size"
+      },
+      {
+        "name": "description-list-divider",
+        "default": "1px",
+        "does": "DescriptionList: the thickness of the hairline between pairs and of the total's rule"
+      },
+      {
+        "name": "description-list-divider-line",
+        "default": "line",
+        "does": "DescriptionList: the colour of the hairline between pairs"
+      }
+    ]
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "slug": "sign-in",
+  "name": "Sign in, whole flow on one screen",
+  "category": "getting-in",
+  "tier": "free",
+  "platform": "web",
+  "description": "A two-half sign-in screen that carries the whole flow as states of one page: email and password, an emailed code instead of a password, the authenticator step, wrong password and locked out, a slow request with a way to stop it, and the hand-off to a password reset. The left half is the form; the right half follows the step and tells the person exactly what they should see next (the email that is coming, the authenticator entry and its 30-second window, when a pause lifts) and how to tell it is really the product, so it earns its space instead of holding an illustration.",
+  "intents": [
+    "sign in page",
+    "login screen with passwordless option",
+    "two factor sign in with one-time code",
+    "login with magic link or email code",
+    "forgot password and locked account states"
+  ],
+  "theme": {
+    "preset": "forest",
+    "mode": "dark"
+  },
+  "state": [
+    "step: 'credentials' | 'code' | 'totp' | 'reset' | 'done'. Owned by the page. The step container slides between steps (direction +1 forward, -1 back) and the panel follows it; no component owns it.",
+    "method: 'password' | 'code'. Owned by the page; switched by the secondary button in the form. The password field folds in or out with it, the primary button's label follows, the panel follows.",
+    "email: owned by the page and passed to text-field as value/onChange. It survives every step change, so 'Back to sign in' and 'Use a different email' return with it filled. The panel and the code step's sentence read it.",
+    "password: owned by the page and passed to password-field as value/onChange. Cleared when the account is locked.",
+    "emailError, passwordError: owned by the page, computed on submit and from the server. text-field shows emailError and password-field shows passwordError, each through its `error` prop. Each clears as soon as its field changes, and passwordError is also cleared when a submit starts.",
+    "submits: a counter the page bumps on every submit, passed to both text-field and password-field as `revealErrors`. Each bump shakes a field that shows an error, so a second submit with the same message shakes again.",
+    "pending: null | 'password' | 'send' | 'verify' | 'reset'. Owned by the page. Drives the primary button's `loading`, disables the fields and the secondary actions, sets otp-input's `busy` while a code is checked, and starts the slow-request timers.",
+    "slow: 0 | 1 | 2. Derived from pending by timers: 1 after 2.5 s (a status line), 2 after 8 s (adds Stop). Stop aborts the request through its AbortController.",
+    "lockedUntil: a timestamp from the server's 'locked' answer. Owned by the page. While it is in the future the alert banner shows, method is forced to 'code', the 'use password' button is hidden and the panel shows the countdown.",
+    "expiresAt, resendAt: when the emailed code or reset link expires, and when 'Send a new code' unlocks (30 s). Owned by the page; the panel shows expiresAt, the resend button counts down resendAt.",
+    "code, codeError: the code step's digits and error text, passed to otp-input as `value`/`onChange` and `error`. A rejected code sets codeError and sets code to '' (the cells empty); otp-input puts the caret back in the first cell itself, so the page does not focus it. Typing clears codeError.",
+    "workspace: returned by the final verify call; shown in the done state."
+  ],
+  "sections": [
+    {
+      "id": "page",
+      "component": null,
+      "props": {},
+      "layout": "Hand-written. Wrap everything in <Theme preset=\"forest\" mode> with an explicit background var(--ts-bg) and min-height 100dvh. CSS grid, two equal columns at 861px and wider: areas \"main panel\" / \"foot panel\". At 860px and under one column in the order main, panel, foot, 16px side gutter, form top-aligned (not vertically centred) so the primary button sits high on a phone.",
+      "copy": {
+        "brand": "Product mark (an inline SVG on var(--ts-accent) with var(--ts-accent-ink)) and the product name at 16px/650, top left of the form half"
+      }
+    },
+    {
+      "id": "step-heading",
+      "component": null,
+      "props": {},
+      "layout": "Hand-written h1 (22px, 650, -0.03em, tabIndex -1) and one muted 14px line under it, inside the sliding step container, form column max-width 400px centred in the left half. Steps slide horizontally 36px with the settle spring (stiffness 220, damping 24), opacity on a 0.2s fade; under reduced motion opacity only. Use AnimatePresence mode=\"popLayout\" with custom={direction} and put the focus ref on a plain div inside the motion child (popLayout replaces the motion child's own ref).",
+      "copy": {
+        "credentials": "'Sign in to <Product>' and who should use which email ('Use the work email your trust invited.')",
+        "code": "'Check your email' and 'If <email> has a <Product> account, we've sent it a 6-digit code.' Never confirm the account exists.",
+        "totp": "'One more step' and 'Enter the 6-digit code from your authenticator app.'",
+        "reset": "'Check your email' and 'If <email> has a <Product> account, we've sent it a link to choose a new password.'",
+        "done": "'You're signed in' and 'Taking you to <workspace>.'"
+      }
+    },
+    {
+      "id": "locked-banner",
+      "component": "alert-banner",
+      "props": {
+        "tone": "danger",
+        "surface": "soft",
+        "title": "Password sign-in is paused until {lockedUntilClock}",
+        "description": "{lockedDescription}",
+        "dismissible": false,
+        "open": "{lockedUntil > now}"
+      },
+      "layout": "Credentials step only, between the heading and the form, as a direct child of the step's flex column (24px gap). Keep it mounted and drive `open` from lockedUntil: it folds its own height open when the account locks and closed when the pause lifts, and folds the column's gap with it. Closed, it takes no slot in the gap, so heading to form stays 24px; no wrapper or margin. The danger tone gives it role=alert. With no action labels it renders no buttons. On a phone it spans the column.",
+      "copy": {
+        "title": "When the pause lifts, as a clock time",
+        "description": "Why, without blaming or confirming the account: 'Too many wrong passwords for this address. You can still sign in with a code sent to your email.'"
+      }
+    },
+    {
+      "id": "email",
+      "component": "text-field",
+      "props": {
+        "label": "Work email",
+        "labelPlacement": "above",
+        "type": "email",
+        "validate": "none",
+        "icon": "mail",
+        "name": "email",
+        "maxWidth": 0,
+        "value": "{email}",
+        "onChange": "{setEmail}",
+        "error": "{emailError}",
+        "revealErrors": "{submits}",
+        "disabled": "{pending}"
+      },
+      "layout": "First field of a <form noValidate onSubmit={submit}>, full column width. labelPlacement 'above' so it matches the password field and the form reads as one style. It shakes when `error` appears and again on every bump of `revealErrors` while an error shows. Pass ref={emailRef}: text-field forwards it to the <input>, so emailRef.current.focus() works.",
+      "copy": {
+        "label": "What the product calls the identifier ('Work email')",
+        "errors": "Set by the page on submit: empty -> 'Enter the email you use for <Product>'; malformed -> 'That doesn't look like an email address'; forgot-password with no email -> 'Enter your email and we'll send a reset link there'"
+      }
+    },
+    {
+      "id": "password",
+      "component": "password-field",
+      "props": {
+        "label": "Password",
+        "labelPlacement": "above",
+        "name": "password",
+        "showRules": false,
+        "showStrength": false,
+        "maxWidth": 0,
+        "value": "{password}",
+        "onChange": "{setPassword}",
+        "error": "{passwordError}",
+        "revealErrors": "{submits}",
+        "disabled": "{pending}"
+      },
+      "layout": "Credentials step with method 'password' only, in your own fold that animates height with the settle spring (padding 4px / margin -4px so the focus ring is not clipped). With showRules and showStrength off it is a plain password box: autocomplete=\"current-password\", a lock icon, a show/hide button (aria-pressed, aria-controls, 44px under 640px or on touch), and `error` shown under it with aria-invalid and aria-describedby. It shakes when `error` appears and again on every bump of `revealErrors` (not under reduced motion), so 'Enter your password' twice shakes twice. Pass ref={pwRef}: it is the <input>, for focus() and select(). Both fields use labelPlacement='above' so the form reads as one style. Under it, right-aligned, a text button 'Forgot password?' (type=button, 44px tall).",
+      "copy": {
+        "label": "'Password'",
+        "errors": "Empty -> 'Enter your password'. Wrong -> 'That email and password don't match. Check both, or get an emailed code instead.' plus, at three or fewer tries left, ' N more tries before password sign-in pauses for 15 minutes.' Never say which of the two was wrong."
+      }
+    },
+    {
+      "id": "primary",
+      "component": "button",
+      "props": {
+        "type": "submit",
+        "label": "{method === 'password' ? 'Sign in' : 'Email me a code'}",
+        "variant": "primary",
+        "size": "lg",
+        "fullWidth": true,
+        "loading": "{pending is 'password', 'send' or 'reset'}"
+      },
+      "layout": "Pass ref={actionRef} (Button forwards its ref to the <button>) for the keyboard check and for focusing it on lock. Directly under the fields. While loading it shrinks to a 52px spinner circle, centred in the full width it held, so it needs no centring wrapper. scroll-margin-bottom 16px. Under it, the slow-request line (hand-written, role=status, 12px muted) folding in after 2.5 s, plus a ghost lg button 'Stop' after 8 s.",
+      "copy": {
+        "label": "'Sign in' or 'Email me a code'",
+        "slow": "'Still working on it. This is slower than usual.' then ', and you can stop and try again.'"
+      }
+    },
+    {
+      "id": "method-switch",
+      "component": "button",
+      "props": {
+        "label": "{method === 'password' ? 'Email me a sign-in code' : 'Use my password instead'}",
+        "variant": "secondary",
+        "size": "lg",
+        "fullWidth": true,
+        "icon": "{<Icon name={method === 'password' ? 'mail' : 'lock'} size={18} />}",
+        "disabled": "{pending}",
+        "onClick": "{toggleMethod}"
+      },
+      "layout": "Under a hand-written 'or' divider (12px muted, hairline rules either side). Hidden while locked.",
+      "copy": {
+        "label": "Names the other way in, as an action"
+      }
+    },
+    {
+      "id": "code",
+      "component": "otp-input",
+      "props": {
+        "length": 6,
+        "groupAfter": 3,
+        "cellSize": "{phone ? 46 : 52}",
+        "label": "{step === 'code' ? 'Code from the email' : 'Authenticator code'}",
+        "hint": "{step === 'code' ? 'Paste it or type it. It fills every box.' : \"It's under <Product> in your app.\"}",
+        "value": "{code}",
+        "onChange": "{(c) => { setCode(c); setCodeError('') }}",
+        "error": "{codeError}",
+        "busy": "{pending === 'verify'}",
+        "onComplete": "{verify}"
+      },
+      "layout": "Code and totp steps, inside its own <form> so Enter never reloads. Pass ref={otpRef} (the first cell) to focus it. On a rejected code set `error` and set `value` to '': the cells empty, turn red and shake once, the message replaces the hint (announced through aria-live=assertive), and the kit puts the caret in the first cell (no manual focus). `busy` makes the cells read-only and aria-busy while you check, so onComplete cannot fire twice. Under it, a Loader ring with 'Checking code' while verifying. Then a column of full-width lg buttons. 46px cells on a phone so six cells and the separator fit inside the 16px gutters.",
+      "copy": {
+        "codeError": "'That code didn't match. Check the newest email from <Product> and try again.' / for totp: 'That code didn't match. Use the code showing in your app right now.'"
+      }
+    },
+    {
+      "id": "checking",
+      "component": "loader",
+      "props": {
+        "kind": "ring",
+        "size": 18,
+        "tone": "accent",
+        "label": "Checking code"
+      },
+      "layout": "Inline beside a 12px muted 'Checking code' (aria-hidden, the loader carries the label) while a code is verified; again in the done state with label 'Opening your workspace'. The panel's done view uses size 24.",
+      "copy": {
+        "label": "What is being waited for"
+      }
+    },
+    {
+      "id": "code-actions",
+      "component": "button",
+      "props": {
+        "label": "{resendLeft > 0 ? 'Send a new code in 0:SS' : 'Send a new code'}",
+        "variant": "secondary",
+        "size": "lg",
+        "fullWidth": true,
+        "disabled": "{resendLeft > 0 || pending}",
+        "loading": "{pending === 'send'}",
+        "onClick": "{resend}"
+      },
+      "layout": "Code step only. Followed by a ghost lg fullWidth button with an arrowLeft icon: 'Use a different email' on the code step, 'Back to sign in' on totp and reset (variant secondary on reset). Back keeps the email filled and puts focus in it.",
+      "copy": {
+        "resend": "Counts down 30 s; after a resend, a success toast"
+      }
+    },
+    {
+      "id": "toasts",
+      "component": "toast-stack",
+      "props": {
+        "fixed": true,
+        "position": "bottom-right"
+      },
+      "layout": "Mounted once at the root. Only for passing events: toast({ title: 'New code sent', description: 'The earlier code no longer works.', tone: 'success' }) on resend, and toast({ title: \"We couldn't send the code\", description: 'Check your connection and try again.', tone: 'danger' }) if sending fails. Errors that belong to a field never go in a toast.",
+      "copy": {}
+    },
+    {
+      "id": "panel",
+      "component": null,
+      "props": {},
+      "layout": "Hand-written <aside aria-label=\"What to expect\">: var(--ts-surface), radius-lg, 1px var(--ts-line) inset ring, 16px margin, content vertically centred with 44px/64px padding, max-width 440. Its content is keyed by kind = step, or 'password' / 'code' / 'locked' on the credentials step, and swaps with AnimatePresence mode=\"popLayout\": y 18 -> 0 on the settle spring, opacity fade; opacity only under reduced motion. On a phone it becomes a card under the form (margin 0 16px 16px, padding 24/20, title 16px). It owns no state, only clocks (a 1 s tick; 250 ms for the authenticator ring).",
+      "copy": {
+        "password": "'<Product> only asks for your password on this page.', the real sign-in URL in a mono chip with a lock icon, and three plain facts: never asks for a password by email or phone; a new browser gets a two-step check; every signed-in device is listed in Settings and can be signed out",
+        "code": "'Look for this in your inbox.' and a drawn preview of the email: sender address, subject, masked code '••• •••', the button it contains; a line that the code and the button do the same thing; 'Expires in M:SS' from expiresAt",
+        "totp": "'Open your authenticator app.' and the entry as it appears there (product name, the email, masked code) with a ring that empties on the real 30-second Unix-time window and 'New code in Ns'; a line that the previous code still works for a few seconds",
+        "locked": "'Password sign-in reopens at <time>.', a 44px mono countdown, and why an emailed code still works",
+        "reset": "Preview of the reset email (security@ sender, subject), that the link works once for 30 minutes, and what to do if nothing arrives, including that the screen cannot say whether an address has an account",
+        "done": "'Opening <workspace>.' with a loader and one line of what is loading",
+        "foot": "Optional, and only if true for the product: one static product fact at the foot of the panel. The proof uses a still spectrogram of the night the product recorded, drawn once from SVG rects in var(--ts-accent) at varying opacity, with a one-line caption. Never animate it and never use a stock illustration or testimonial here."
+      }
+    },
+    {
+      "id": "foot",
+      "component": null,
+      "props": {},
+      "layout": "Hand-written footer in the 'foot' grid area: 12px muted line about how accounts are created, and two text links (44px tall, 44px min width).",
+      "copy": {
+        "line": "How people get an account ('New to <Product>? Your trust's admin sends invites.')",
+        "links": "Help, Privacy"
+      }
+    }
+  ],
+  "acceptance": [
+    "Submitting the empty form shows 'Enter the email you use for <Product>' under the email field, sets aria-invalid on it, ties the message with aria-describedby, and moves focus into the email field.",
+    "With an email filled and the password empty, pressing Enter in the email field submits the form, shows 'Enter your password' under the password field, shakes it (not under reduced motion) and moves focus to it.",
+    "A wrong password turns the primary button into a spinner (aria-busy) with the fields disabled, then shows one message under the password field that does not say which of email or password was wrong; focus returns to the password with its text selected.",
+    "The fifth wrong password folds the password field away, shows the danger alert banner with the time the pause lifts (role=alert), changes the primary to 'Email me a code' and focuses it; the panel shows a live countdown. 'Email me a code' still works while locked.",
+    "'Email me a sign-in code' swaps the password field out and the primary label in place; submitting moves to the code step with focus in the first cell, a sentence that does not confirm the account exists, and 'Send a new code' disabled with a 30-second countdown.",
+    "Pasting a 6-digit code (spaces allowed) into the first cell fills every cell and submits it; a rejected code clears the cells, shows the error (announced through aria-live=assertive) and puts focus back in the first cell; a right code reaches the done state with focus on its heading.",
+    "The right password leads to the authenticator step with focus in the first cell; the panel ring and 'New code in Ns' match the 30-second window of an authenticator app; the right code signs in.",
+    "'Forgot password?' with no email focuses the email field with 'Enter your email and we'll send a reset link there'; with an email it shows the reset state and the email preview; 'Back to sign in' returns with the email still filled and focused.",
+    "A request slower than 2.5 s adds 'Still working on it…' under the button; after 8 s a Stop button appears, and Stop ends the wait and re-enables the form without changing step.",
+    "At 390px: no horizontal scroll, every tap target at least 44px (password-field's show/hide button is 44px under 640px), the six code cells inside the 16px gutters, and the primary button's bottom above the top of a typical on-screen keyboard (under 508px from the top) on the credentials step. Keyboard only, the tab order is email, password, show/hide, Forgot password, primary, method switch, footer links, each with a visible focus ring."
+  ],
+  "notes": [
+    "For the sign-in password use Password Field with `showRules={false}` and `showStrength={false}`: it becomes a plain password box with autocomplete=\"current-password\". Give it `name=\"password\"` and `value`/`onChange`, and show the wrong-password message through `error`.",
+    "Validate the email in the page and pass the message through text-field's `error`, with `validate=\"none\"`. With `validate=\"email\"` text-field draws a green check on a well-formed address, which next to a wrong-password error reads as 'this account exists' (`showSuccess={false}` also removes the check).",
+    "otp-input has no built-in right code; leave `expected` and `demo` off. Check the code in `onComplete`, set `busy` while it is checked, and on a rejection set `error` and set `value` to \"\" to empty the cells (the caret returns to the first cell by itself); clear `error` in `onChange`.",
+    "Leave Button's `demo` (old name `simulate`) off; drive `loading` from the request. Button renders type=\"button\" unless you pass type=\"submit\", and only a submit button lets Enter submit from any field. Keep every other button type=\"button\".",
+    "Never reveal whether an email has an account: the same wrong-password message for unknown emails, 'If <email> has an account…' after sending a code or reset link, lockout counted per address whether or not it exists, and the same response time on the server.",
+    "Autofill: email input type=email (text-field sets autocomplete=\"email\"), password autocomplete=\"current-password\" (password-field sets it when showRules and showStrength are off), code cells come with autocomplete=\"one-time-code\" and inputmode=numeric from otp-input. Put the fields in a real <form> and do not clear or re-render fields under a password manager while it fills.",
+    "Focus moves on every change of step: to the first code cell on code and totp, to the email field on the way back, to the heading on reset and done, to the first invalid field on a failed submit, and to the primary button when the account locks. After a rejected code otp-input moves the caret itself. Fields are disabled while a request runs, so focus them in a timeout after pending clears.",
+    "One accent: the primary button, the brand mark and the panel's small accents. The alert banner is the only danger colour block. Hand-written parts use the type scale 12 / 14 / 16 / 22 / 44 and radii var(--ts-radius-sm / md / lg) only; one type voice, monospace only for the URL chip, masked codes and countdowns.",
+    "Phone: single column, form top-aligned, panel below the form and footer last. On visualViewport resize, if focus is in the form and the primary button is under the keyboard, scroll it into view (block 'end'). otp-input cellSize 46 under 640px.",
+    "Motion explains: steps slide in the direction of travel, the password field folds out of the way when it stops being needed (method switch or lock), the button becomes a spinner in place, errors slide out from under the field they belong to, the panel's content rises into place when the step changes. Nothing loops except the authenticator ring, which is a clock. Read useReducedMotion and fall back to opacity only.",
+    "The proof's state switcher (bottom strip with ?state=default|slow|wrong|locked|code|code-error|totp|reset|done and the test values) is a harness, not part of the screen. Replace the api object's timeouts with real calls that accept an AbortSignal."
+  ]
+}

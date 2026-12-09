@@ -1,0 +1,36 @@
+{
+  "slug": "mode-switch",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-01",
+      "kind": "fixed",
+      "summary": "The record's example compiles under strict TypeScript: `children` and the mode's state are typed. The component did not change."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "changed",
+      "summary": "The record types `onChange`'s event as what it is: React's click on a choice or React's key press on the group, and null when the choice came from storage. It was typed as the browser's plain Event. Nothing in the component changed."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The chosen option carries `data-checked` (it was `data-selected`), as every radio set in the kit does, and its colour variable is `--ts-mode-switch-checked-ink` (it was `--ts-mode-switch-selected-ink`). Nothing is released, so the old names are not kept."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "Its words are read through the Phrasebook: `labels` still wins, then a Theme's Phrasebook, then the English. The one button's name with `cycle` is one entry, buttonName (\"{name}: {mode}\"). Its restyling attributes and variables moved from the usage text to the record's styling field."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-27",
+      "kind": "added",
+      "summary": "First version of Mode Switch."
+    }
+  ]
+}

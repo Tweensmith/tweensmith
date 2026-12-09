@@ -1,0 +1,31 @@
+{
+  "slug": "dropdown-menu",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "fixed",
+      "summary": "An element given as `trigger` from a server component is kept. Next.js's development server hands such an element over in a form the menu did not recognise, and the page failed to hydrate. A trigger given from a client component behaves as before."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The trigger carries data-open while the menu is open (your own trigger too) and the built-in button data-disabled, listed in a styling field. An item's label and icon take a node as well as a string; typeahead and the announcement read `textValue`, else a string label, else the label's words. The phone drill-down's Back row reads its word from a new `labels` prop, then a Phrasebook on <Theme>."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes it takes from the kit's shared parts are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Dropdown Menu."
+    }
+  ]
+}

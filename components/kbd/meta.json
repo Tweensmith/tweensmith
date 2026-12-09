@@ -1,0 +1,205 @@
+{
+  "name": "Kbd",
+  "slug": "kbd",
+  "export": "Kbd",
+  "order": 40.55,
+  "kind": "components",
+  "category": "feedback",
+  "subcategory": "status",
+  "platform": "web",
+  "level": "primitive",
+  "tier": "free",
+  "added": "2026-11-25",
+  "hint": "Press any shortcut in the list: its keys light while you hold them, and the row is marked when you complete it. Try G then I for the sequence.",
+  "description": "A keyboard shortcut shown in text, a menu, a tooltip or a button: one key, a combination or a sequence, written once and right for the reader. `keys=\"mod+k\"` shows ⌘ K on Apple platforms and Ctrl K elsewhere, with the modifiers in the platform's own order. A combination is one flat face with the keys inside it; a sequence (\"g i\") is separate faces joined by a short wire. A screen reader hears the keys' names (\"Command K\", \"G then I\"), never the glyphs, and copying a selection gives the platform's text (\"⌘K\", \"Ctrl+K\"). With `listen` it hears the reader press it: each key lights while it is held, a completed shortcut gives one confirming ring on the kit's spring and calls `onMatch`, and in a sequence the wire drains over the time left to press the next key. Flat by design: a hairline outline and a quiet fill, no raised cap. It never changes the height of the line it sits on.",
+  "intents": [
+    "show a keyboard shortcut in text or a menu",
+    "keyboard shortcuts help panel that lights the keys you press",
+    "shortcut hint that is right on mac and windows",
+    "bind a shortcut and show its hint in one place",
+    "teach a key sequence like g then i",
+    "keycap label inside a button or tooltip"
+  ],
+  "tags": [
+    "kbd",
+    "keyboard",
+    "shortcut",
+    "hotkey",
+    "keybinding",
+    "key combination",
+    "key sequence",
+    "command key",
+    "ctrl",
+    "keycap",
+    "accelerator",
+    "help",
+    "inline"
+  ],
+  "usage": "Use wherever a shortcut is named: in running text, a menu item, a tooltip, a button, a shortcuts help panel. Write the shortcut once in `keys`: `+` joins keys held together (\"mod+shift+p\"), a space separates keys pressed one after another (\"g i\"). `mod` is Command on Apple platforms and Control elsewhere; `alt` is Option there and Alt elsewhere; `meta` is Command, Windows or Super. Other names: shift, ctrl, enter, backspace, delete, escape, tab, space, up, down, left, right, home, end, pageup, pagedown, capslock, f1 to f24, and any single character. For keys a string cannot hold, pass an array of steps, each a string or an array of names taken literally ([[\"mod\", \"+\"]]). Glyphs: Command ⌘, Control ⌃ on Apple and Ctrl elsewhere, Option ⌥ / Alt, Shift ⇧, Enter ↵, Backspace ⌫, Delete Del, Escape Esc, Tab Tab, Space Space, Caps Lock ⇪, arrows ↑ ↓ ← →, F1 to F24 as written, letters in capitals. The platform is read once per page (`platform` overrides it). On a server, and while React hydrates that HTML, a key that depends on the platform is an empty face held at the width of its widest form (\"Ctrl\"); it is filled in before the first hydrated frame is painted, so on Windows and Linux nothing moves, and on Apple platforms the face narrows once, sideways only, before the page is interactive. Don't use it for something that is not a key (a code value, a file name: use code), and don't make it the only way to do something: a shortcut is a faster way, never the only one. With `listen` it binds the shortcut: `onMatch(event)` is called when the reader completes it. It listens politely: never while focus is in a text field, a textarea, a select or anything editable (unless `allowInFields`), never on a key repeat, never when a modifier the shortcut does not name is also held, and it leaves the browser's own action alone unless `preventDefault` is set. A sequence must be finished within `sequenceMs`. Matching: letters match by the key the reader's layout produces, so a Dvorak or AZERTY reader presses the letter shown; when Option (or a non-Latin layout) changes what a letter key produces, it falls back to the physical key, which on a layout whose letters sit elsewhere (Dvorak with Option, for example) is the key in that position on a US layout. Digits fall back to the physical key under Shift or Option; other characters match by what is produced, with Shift ignored for a symbol such as \"?\" unless the shortcut names Shift. Some combinations never reach a page because the system or the browser keeps them (Command+Q, Command+W, Control+Alt+Delete). Touch: a Kbd is text, not a control, so it needs no target; on a touch screen with no keyboard nothing is pressed, and the keys are simply shown. Use tone `onAccent` inside a primary Button or a Tooltip (it takes the host's text colour) and `plain` for the glyphs alone in dense menus. `size` sets it against the surrounding text, so it follows the type it sits in and the look's --ts-size with it.",
+  "states": [
+    "default",
+    "active",
+    "success",
+    "disabled"
+  ],
+  "keyboard": [
+    { "keys": "Character", "does": "Pressing the shortcut's own keys lights each one while it is held; completing the combination, or the sequence within sequenceMs, calls onMatch.", "when": "listen is on, focus is not in editable text (unless allowInFields)" },
+    { "keys": "Tab", "does": "Passes over it: a Kbd is text and takes no focus." }
+  ],
+  "screenReader": "Each Kbd is read as the names of its keys: \"Command K\" (\"Control K\" off Apple platforms), \"Control Shift P\", \"G then I\". The drawn glyphs are hidden from assistive technology and the names are in visually hidden text, so the shortcut is read in place with the sentence around it. `label` replaces the whole name; `labels` replaces any key's spoken name and the word \"then\", for other languages. A Kbd is not focusable and has no role of its own; a control it labels should also carry aria-keyshortcuts. Listening announces nothing: what the shortcut does is the announcement.",
+  "controls": [
+    { "group": "Keys", "key": "keys", "label": "Keys", "type": "text", "default": "" },
+    { "group": "Keys", "key": "platform", "label": "Platform", "type": "select", "options": ["auto", "mac", "windows", "linux"], "default": "auto" },
+    { "group": "Look", "key": "size", "label": "Size", "type": "select", "options": ["sm", "md", "lg"], "default": "md" },
+    { "group": "Look", "key": "tone", "label": "Tone", "type": "select", "options": ["default", "onAccent", "plain"], "default": "default" },
+    { "group": "Listen", "key": "listen", "label": "Listen", "type": "toggle", "default": false },
+    { "group": "Listen", "key": "allowInFields", "label": "Also in text fields", "type": "toggle", "default": false },
+    { "group": "Listen", "key": "preventDefault", "label": "Prevent the browser's action", "type": "toggle", "default": false },
+    { "group": "Listen", "key": "sequenceMs", "label": "Time for the next key", "type": "range", "min": 300, "max": 3000, "step": 50, "unit": "ms", "default": 1000 },
+    { "group": "Listen", "key": "spring", "label": "Confirming spring", "type": "select", "options": ["snappy", "settle", "soft", "entrance", "playful"], "default": "snappy" },
+    { "group": "Speech", "key": "label", "label": "Spoken name", "type": "text", "default": "" },
+    { "group": "State", "key": "disabled", "label": "Disabled", "type": "toggle", "default": false },
+    { "group": "Demo", "key": "demo", "label": "Sample content", "type": "toggle", "default": false }
+  ],
+  "presets": {
+    "Menu": { "tone": "plain", "size": "sm" },
+    "Listening": { "keys": "mod+k", "listen": true }
+  },
+  "demoProps": {
+    "demo": true
+  },
+  "dataProps": [
+    { "key": "keys", "type": "string | (string | string[])[]", "description": "The shortcut. \"+\" joins keys held together (\"mod+shift+p\"), a space separates keys pressed one after another (\"g i\"). Or an array of steps, each a string (\"mod+k\") or an array of key names taken literally ([\"mod\", \"+\"]).", "default": "" },
+    { "key": "children", "type": "string", "description": "A single key, written literally, when `keys` is not given (<Kbd>Esc</Kbd>)." },
+    { "key": "platform", "type": "\"auto\" | \"mac\" | \"windows\" | \"linux\"", "description": "Whose keys to show (and to listen for). auto reads the reader's platform once per page.", "default": "auto" },
+    { "key": "size", "type": "\"sm\" | \"md\" | \"lg\"", "description": "Its type against the surrounding text (0.78, 0.86 or 0.94 of it), so it scales with what it sits in.", "default": "md" },
+    { "key": "tone", "type": "\"default\" | \"onAccent\" | \"plain\"", "description": "default: hairline outline and quiet fill from the theme. onAccent: drawn from the host's text colour, for a primary Button or a Tooltip. plain: the glyphs alone, for dense menus.", "default": "default" },
+    { "key": "listen", "type": "boolean", "description": "Hear the reader press it: keys light while held, a completed shortcut confirms and calls onMatch.", "default": false },
+    { "key": "onMatch", "type": "(event: KeyboardEvent) => void", "description": "Called with the keydown that completes the shortcut (only with `listen`)." },
+    { "key": "allowInFields", "type": "boolean", "description": "Also listen while focus is in a text field, textarea, select or editable element.", "default": false },
+    { "key": "preventDefault", "type": "boolean", "description": "Prevent the browser's own action for the keydown that completes the shortcut.", "default": false },
+    { "key": "sequenceMs", "type": "number", "description": "Time allowed between the keys of a sequence, in ms. The wire between them drains over it.", "default": 1000 },
+    { "key": "spring", "type": "\"snappy\" | \"settle\" | \"soft\" | \"entrance\" | \"playful\"", "description": "The kit's named spring for the confirming ring.", "default": "snappy" },
+    { "key": "label", "type": "string", "description": "Replaces the whole spoken name.", "default": "" },
+    { "key": "labels", "type": "Record<string, string>", "description": "Words by key, for other languages (a Phrasebook given to Theme does the same for every Kbd). A key's spoken name under the key's name (\"meta\", \"ctrl\", \"alt\", \"shift\", \"enter\", \"/\", \"k\"...), for every platform; a name that differs by platform also has a form per platform (\"metaMac\", \"metaLinux\", \"metaOther\"; \"altMac\", \"enterMac\", \"backspaceMac\", \"deleteMac\" and their \"…Other\"). \"then\" joins the steps of a sequence. The copy… keys are what a selection copies off Apple platforms (\"copyCtrl\": \"Strg\", \"copyShift\", \"copyEnter\", \"copyMetaOther\"...)." },
+    { "key": "disabled", "type": "boolean", "description": "Dimmed, and it does not listen.", "default": false },
+    { "key": "demo", "type": "boolean", "description": "With no keys: Northwind's keyboard shortcuts panel, every row listening. For the gallery and the docs: the sample panel is a file of its own beside the component, which an install does not include, and without that file `demo` changes nothing (with no keys the Kbd draws nothing, as without `demo`).", "default": false },
+    { "key": "as", "type": "string", "description": "The root element. Keep it kbd unless it sits where kbd cannot.", "default": "kbd" },
+    { "key": "className", "type": "string", "description": "Class on the root element." },
+    { "key": "style", "type": "React.CSSProperties", "description": "Style on the root element (--ts-kbd-radius, --ts-kbd-line, --ts-kbd-fill and the other variables in its styling list restyle it)." },
+    { "key": "ref", "type": "Ref<HTMLElement>", "description": "The root <kbd>." },
+    { "key": "...rest", "type": "attributes", "description": "Any other attribute (id, data-*, aria-*) goes to the root <kbd>." }
+  ],
+  "example": "import { Kbd } from \"@tweensmith/ui/kbd\";\nimport { Button } from \"@tweensmith/ui/button\";\n\n<p>Press <Kbd keys=\"mod+k\" /> to search, or <Kbd keys=\"g i\" /> to go to your inbox.</p>\n\n{/* bind the action and the hint in one place */}\n<Kbd keys=\"mod+shift+p\" listen preventDefault onMatch={() => openCommandMenu()} />\n\n{/* inside a primary button */}\n<Button aria-keyshortcuts=\"Meta+Enter\">Send <Kbd keys=\"mod+enter\" tone=\"onAccent\" size=\"sm\" /></Button>",
+  "styling": {
+    "root": {
+      "element": "kbd",
+      "otherwise": "the element `as` names"
+    },
+    "states": [
+      {
+        "name": "success",
+        "when": "with `listen`, once the reader completes the shortcut, until its keys change or it stops listening"
+      },
+      {
+        "name": "disabled",
+        "when": "`disabled` is on"
+      }
+    ],
+    "options": [
+      {
+        "name": "size",
+        "values": [
+          "sm",
+          "md",
+          "lg"
+        ],
+        "absent": "never: always written, md by default"
+      },
+      {
+        "name": "tone",
+        "values": [
+          "default",
+          "onAccent",
+          "plain"
+        ],
+        "absent": "never: always written, default by default"
+      }
+    ],
+    "variables": [
+      {
+        "name": "kbd-fill",
+        "default": "ink at 5% (onAccent: the text colour at 14%; plain: none)",
+        "does": "The face's fill"
+      },
+      {
+        "name": "kbd-ink",
+        "default": "the text colour (plain: at 78%)",
+        "does": "The glyphs' colour"
+      },
+      {
+        "name": "kbd-line",
+        "default": "ink at 20% (onAccent: the text colour at 38%; plain: none)",
+        "does": "The face's outline colour"
+      },
+      {
+        "name": "kbd-border",
+        "default": "1px",
+        "does": "The thickness of the outline, the hairline between keys and the wire"
+      },
+      {
+        "name": "kbd-radius",
+        "default": "radius-sm, at most .42em",
+        "does": "The face's corners"
+      },
+      {
+        "name": "kbd-pad-x",
+        "default": ".42em (plain: .1em)",
+        "does": "Space either side of each key's glyph"
+      },
+      {
+        "name": "kbd-pad-y",
+        "default": ".2em",
+        "does": "Space above and below the glyphs (it does not change the line's height)"
+      },
+      {
+        "name": "kbd-divider-line",
+        "default": "ink at 13% (onAccent: the text colour at 26%; plain: none)",
+        "does": "The hairline between the keys of a combination"
+      },
+      {
+        "name": "kbd-lit-fill",
+        "default": "accent (onAccent: accent-ink; plain: accent at 16%)",
+        "does": "A key's fill while it is held (with `listen`)"
+      },
+      {
+        "name": "kbd-lit-ink",
+        "default": "accent-ink (onAccent: accent; plain: accent-text)",
+        "does": "A key's glyph colour while it is held (with `listen`)"
+      },
+      {
+        "name": "kbd-success-line",
+        "default": "accent (onAccent: the text colour; plain: none on the step, accent-text for the wire's run and the ring)",
+        "does": "The outline of a completed step, the wire's run and the confirming ring",
+        "only": "success"
+      },
+      {
+        "name": "kbd-success-fill",
+        "default": "accent at 12% (onAccent: the text colour at 24%; plain: none)",
+        "does": "The fill of a completed step",
+        "only": "success"
+      },
+      {
+        "name": "kbd-success-ink",
+        "default": "accent-text (onAccent: the text colour)",
+        "does": "The glyphs of a completed step",
+        "only": "success"
+      },
+      {
+        "name": "kbd-wire-width",
+        "default": ".62em",
+        "does": "The length of the wire between the steps of a sequence"
+      }
+    ]
+  }
+}

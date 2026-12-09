@@ -1,0 +1,9 @@
+{
+  "slug": "slider",
+  "since": "0.1.0",
+  "changes": [
+    { "version": "0.1.0", "date": "2026-12-04", "kind": "accessibility", "summary": "The part of the track the value has not filled is drawn in ink at 48% (40% in dark mode), as Switch's off track is, so the track stands at 3:1 or more against the page in every preset; it was the second surface, which some presets drew close to the page. `--ts-slider-track-fill` still overrides it." },
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "changed", "summary": "The record types `step` as a number or \"any\", which the slider always took, and lets a `marks` list hold a null entry, which it always left out. Nothing in the component changed." },
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "added", "summary": "First version of Slider." }
+  ]
+}

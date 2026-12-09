@@ -1,0 +1,11 @@
+{
+  "slug": "swatch-group",
+  "since": "0.1.0",
+  "changes": [
+    { "version": "0.1.0", "date": "2026-12-01", "kind": "fixed", "summary": "The record's example compiles under strict TypeScript: its state is `useState<string | null>`, since `onChange` hands back null when nothing is chosen. The component did not change." },
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "changed", "summary": "The record types `onChange`'s event as React's own, `React.ChangeEvent<HTMLInputElement>` (still null after a form's reset). It was typed as the browser's plain Event. Nothing in the component changed." },
+    { "version": "0.1.0", "date": "2026-11-28", "kind": "changed", "summary": "The chosen option's label carries data-checked in place of data-selected. The word for an option with no colour is read through the Phrasebook (`labels` still wins). An option's own data-* and aria-* keys reach its radio. Its restyling attributes and variables moved from the usage text to the record's styling field." },
+    { "version": "0.1.0", "date": "2026-11-27", "kind": "fixed", "summary": "Its hints to a developer (no name, two options alike, `required` with no `name`) are now logged in the browser once the group is on the page, never while a server renders, and a group with no swatches is not asked for a name. Its record names the element other attributes go to, the <fieldset>." },
+    { "version": "0.1.0", "date": "2026-11-27", "kind": "added", "summary": "First version of Swatch Group." }
+  ]
+}

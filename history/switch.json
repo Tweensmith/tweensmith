@@ -1,0 +1,49 @@
+{
+  "slug": "switch",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "changed",
+      "summary": "The record types `onChange`'s event as React's own, `React.MouseEvent<HTMLButtonElement>`, and says where it comes from: the click on the switch, or on its row when the row is shown; none on a form reset. It was typed with the browser's event. Nothing in the component changed."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "accessibility",
+      "summary": "The off track is stronger: 48% of the ink in light mode and 40% in dark (it was 16%), so an off switch stands at least 3 to 1 against its surface in every preset. Its hover tone follows (56% and 48%). On is unchanged."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The root (the row, or the bare switch) carries data-checked, data-disabled and data-invalid while each state is on; the record lists them in its styling field. The description reads its size from the type scale's small step."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "Right to left: the switch is mirrored, so off sits at the right and the thumb travels left to on, instead of running past the end of the track."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "A look can scale every switch with one number, `--ts-size` (1 when unset): the track, its padding and the thumb's travel follow. Nothing changes where it is not set."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Switch."
+    }
+  ]
+}

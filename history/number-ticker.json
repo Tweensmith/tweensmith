@@ -1,0 +1,55 @@
+{
+  "slug": "number-ticker",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-04",
+      "kind": "motion",
+      "summary": "A digit's wheel asks the browser for a layer of its own (`will-change: transform`) only while it turns, and gives it back when it comes to rest; it held one for as long as it was on the page. A page with many resting tickers keeps less memory. The turn itself is unchanged."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-02",
+      "kind": "fixed",
+      "summary": "Under React's StrictMode in development, a number that grew by a digit left its new leading digits blank. They now roll in as they do in a production build."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The number carries data-loading while loading and data-empty when it has no value, its promised names are listed in a styling field, and the words read to screen readers (\"loading\", and the label before the value) can come from a Phrasebook."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "In a right-to-left page the digits keep their left-to-right order, and the up/down arrow sits at the end the space is kept for, not over the digits."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "fixed",
+      "summary": "In the sample, the row of buttons keeps each label on one line on phones 360px wide and up; narrower than that, the row wraps as a whole."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel, except one that went down a half pixel so its text stays on one line.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-23",
+      "kind": "motion",
+      "summary": "A digit or separator slot animates its width as it arrives or leaves, so the text around the number moves with it; the digits themselves roll by transform."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Number Ticker."
+    }
+  ]
+}

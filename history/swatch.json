@@ -1,0 +1,10 @@
+{
+  "slug": "swatch",
+  "since": "0.1.0",
+  "changes": [
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "fixed", "summary": "The sample (`demo`) works on React 18. It stopped there with \"Unexpected ref object provided for button\" and took the page around it down. Nothing changes on React 19, and a swatch used without `demo` was never affected." },
+    { "version": "0.1.0", "date": "2026-11-28", "kind": "changed", "summary": "Its words are read through the Phrasebook: `labels` still wins, then a Theme's Phrasebook, then the English. The button's name and the message after a copy are each one entry (copyThis, copiedValue) built from the single words, so labels that give only copy, copied and failed read as before. The copy button's corners sit on a rule one class strong, so a class of yours can change them. Its restyling attributes and variables moved from the usage text to the record's styling field." },
+    { "version": "0.1.0", "date": "2026-11-27", "kind": "changed", "summary": "Its record names the element other attributes go to, the root <span>, so its types say so. Nothing in the component changed." },
+    { "version": "0.1.0", "date": "2026-11-27", "kind": "added", "summary": "First version of Swatch." }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "slug": "toast-stack",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "The record lists `toast` and `useToast` among the exports, so the generated types declare both and `import { toast }` compiles in TypeScript."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "Each toast carries data-open while it shows (it goes as the toast leaves) and takes the data- and aria- keys given to toast(); the promised names are listed in a styling field, the × button's name comes from a new `labels` prop or a Phrasebook, the title reads the type scale, and the edge-distance variables written from `offset` lost the prefix."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "In a right-to-left page a toast's padding follows the text direction and its timer bar shrinks toward the start of the line (the right), as it does toward the left in left to right."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-23",
+      "kind": "motion",
+      "summary": "A toast animates its height when the stack fans open or closes, so the toasts around it move with it; everything else moves by transform."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Toast Stack."
+    }
+  ]
+}

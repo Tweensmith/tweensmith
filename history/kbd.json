@@ -1,0 +1,26 @@
+{
+  "slug": "kbd",
+  "since": "0.1.0",
+  "changes": [
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "changed", "summary": "The keyboard shortcuts panel the gallery shows moved out of the component into a file of its own, which an install does not include. The component no longer imports Button or the icons, so installing Kbd brings neither along. With `demo` and no sample file the Kbd draws from its props. The Kbd itself and the gallery's sample are unchanged." },
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "fixed", "summary": "Its --ts-kbd-* variables now take effect from a class of yours or from an element around the key, as well as from style, and a value you set wins in every tone, plain included (the lit key, a completed step's glyphs, the wire's run and the ring); the look is unchanged." },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The root carries data-disabled while disabled (it was data-off) and data-success once a listened shortcut is completed (it was data-matched). Variables renamed to the kit's scheme: --ts-kbd-split is --ts-kbd-divider-line, --ts-kbd-lit is --ts-kbd-lit-fill, --ts-kbd-wire is --ts-kbd-wire-width, the --ts-kbd-done-* trio is --ts-kbd-success-*; the wire colour and the ring's reach are private now. The record lists what you can restyle in a styling field."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "Every word Kbd writes is in one table read through labels and the Theme's Phrasebook: the spoken key names, \"then\", and the names a selection copies off Apple platforms (so a German page can copy \"Strg+C\")."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "added",
+      "summary": "First version of Kbd."
+    }
+  ]
+}

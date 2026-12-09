@@ -1,0 +1,37 @@
+{
+  "slug": "choice-cards",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-01",
+      "kind": "fixed",
+      "summary": "The record's example compiles under strict TypeScript: its handler keeps the value when it is a string (it is an array in multiple mode and null after a form reset to nothing). The component did not change."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The fieldset carries data-disabled and data-invalid, and each card data-checked when chosen and data-disabled when it cannot be chosen; the record lists them, with data-meta-font, in its styling field. An item's data- and aria- keys go onto its card. New `labels` prop: the component's words come from one English table, which `labels` or a Phrasebook on Theme can change one word at a time. Descriptions read their size from the type scale's small step."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "Right to left: the check sits at the reading end of each card, the price on a phone lines up at the end, and in multiple mode ArrowRight moves to the previous card and ArrowLeft to the next."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Choice Cards."
+    }
+  ]
+}

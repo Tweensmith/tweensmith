@@ -1,0 +1,42 @@
+{
+  "slug": "drawer",
+  "since": "0.1.0",
+  "changes": [
+    { "version": "0.1.0", "date": "2026-12-01", "kind": "changed", "summary": "The built-in trigger's word, \"Open\", is now one of the drawer's labels (`open`): left at its default, `labels` or a Phrasebook translates it with the drawer's other words. A `triggerLabel` of yours shows as before." },
+    { "version": "0.1.0", "date": "2026-12-01", "kind": "fixed", "summary": "A drawer with no `title` and no `triggerLabel` of yours was announced to screen readers as \"Open\", the built-in button's default word, even with your own trigger or none. It is now announced as \"Panel\" (the `panel` label, which a Phrasebook translates). A `triggerLabel` you pass still names it, and so do `title`, `aria-label` and `aria-labelledby`. Nothing you see changed. A drawer with no title should be given an `aria-label`." },
+    { "version": "0.1.0", "date": "2026-12-01", "kind": "fixed", "summary": "When `busy` turned on while Close held focus, focus fell to the page behind the drawer and stayed there, so a keyboard or screen reader user lost their place. Focus now moves to the dialog itself for that time and returns to Close when `busy` clears, unless the reader has moved on. With `closeWhileBusy`, or with focus anywhere else, nothing changed." },
+    { "version": "0.1.0", "date": "2026-12-01", "kind": "changed", "summary": "The record now says what each key does and what a screen reader is told, written from pressing every key and reading what the drawer reports. The component did not change." },
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "changed", "summary": "The record types a ref given as `returnFocusTo` as `RefObject<HTMLElement | null>`, which is what `useRef<HTMLButtonElement>(null)` gives under React 19's types; as the record was worded, types generated from it would have refused a plain ref. Nothing in the component changed." },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "fixed",
+      "summary": "An element given as `trigger` from a server component is kept. Next.js's development server hands such an element over in a form the drawer did not recognise, so it drew its own Open button in its place and the page failed to hydrate. A trigger given from a client component behaves as before."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "changed",
+      "summary": "The record now gives the exact types of `children`, `footer`, `side`, `onOpenChange`, `onClose`, `trigger`, `returnFocusTo` and `ref`, so the TypeScript declaration checks them. Nothing in the component changed."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "changed",
+      "summary": "Drawer is now part of the free set, and nothing about its look or behaviour changed. You can restyle it through the variables its record lists (fill, corners, line, gap, a side sheet's width), replace the words it writes with the new `labels` prop or a Phrasebook, and use it right to left: the header and the Close button follow the page's direction. The panel carries `data-open`, `data-loading` and `data-dragging` while those states are on."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Drawer."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "textarea",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "changed",
+      "summary": "The record types the event of `onFocus` and `onBlur` as React's own, `React.FocusEvent<HTMLTextAreaElement>`, which is what they always received. It was typed with the browser's event. Nothing in the component changed."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "accessibility",
+      "summary": "Placeholder text is drawn in the second ink at full strength (it was 75% of it), so it stands at least 4.5 to 1 against the field in every preset and both modes.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "`data-readonly` on the root while `readOnly` is on, as on the other fields."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The root carries data-disabled, data-invalid and data-success while each state is on, so a stylesheet can hook every state; the record lists them in its styling field. The words come from one English table read through `messages`, then a Phrasebook on Theme; `tooLong` and `count` also take a string with {max} and {count}, and functions still work."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "In right-to-left pages the check mark sits at the end of the box with room kept for it there, and the character counter sits at the end of the message line (both were pinned to the right)."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes it takes from the kit's shared parts are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "A look can scale every field with one number, `--ts-size` (1 when unset), the one Button and Switch take: the text, its line height, the label and the message line follow, and the box grows by the same lines. On phones and touch screens the text stays 16px. Nothing changes where it is not set.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-21",
+      "kind": "added",
+      "summary": "First version of Textarea."
+    }
+  ]
+}

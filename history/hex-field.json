@@ -1,0 +1,49 @@
+{
+  "slug": "hex-field",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "changed",
+      "summary": "The record types the event of `onFocus` and `onBlur` as React's own, `React.FocusEvent<HTMLInputElement>`, which is what they always received. It was typed with the browser's event. Nothing in the component changed."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "accessibility",
+      "summary": "Placeholder text is drawn in the second ink at full strength (it was 75% of it), so it stands at least 4.5 to 1 against the field in every preset and both modes.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "`data-readonly` on the root while `readOnly` is on, as on the other fields."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The record lists what a stylesheet can rely on in its styling field (data-disabled, data-invalid and data-empty on the root; --ts-hex-field-chip-radius and --ts-hex-field-chip-line), in place of the list in its usage text. The words are read through `messages`, then a Phrasebook on Theme, then the English table."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "Typing with an input method (Japanese, Chinese, Korean): the Enter that confirms a conversion no longer takes the half-typed text."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-27",
+      "kind": "changed",
+      "summary": "Its record names the element other attributes go to, the <input>, so its types say so. Nothing in the component changed."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-27",
+      "kind": "added",
+      "summary": "First version of Hex Field."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "button",
+  "since": "0.1.0",
+  "changes": [
+    { "version": "0.1.0", "date": "2026-12-01", "kind": "changed", "summary": "`priority` and `menuLabel`, which Button Group reads from its child buttons, are now props of Button, so `<Button priority={2}>` inside a group compiles under TypeScript. A button outside a group ignores them, and they no longer land on the element as attributes there (React used to warn about `menuLabel`). Nothing else about the button changed." },
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "changed", "summary": "The record types `onClick`'s event as React's own, `React.MouseEvent<HTMLButtonElement>`, which is what it always received, and says that with `href` it is the link's. It was typed with the browser's event, which refused a handler written the usual React way in strict TypeScript. Nothing in the component changed." },
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "motion", "summary": "The loading morph shrinks from the button's own width instead of dropping to a sliver first, and coming back from the tick no longer overshoots and pushes what is beside it." },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "New `href` and `linkAs`: with `href` the button is a link (an <a>, or your router's link) with the same look and states; while disabled or busy it cannot be followed. New `labels` to change the words the live region says. The root carries `data-disabled`, `data-loading` and `data-success` while those states are on, and the record lists them in a `styling` field."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "Height, side padding, type size and full width are set in the button's stylesheet rather than inline, so a class of yours can change them. Nothing looks different."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "A look can scale every button with one number, `--ts-size` (1 when unset): height, side padding and type follow, and a loading button stays a centred circle. Nothing changes where it is not set."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "fixed",
+      "summary": "A full-width button in its loading state keeps its round shape inside a flex row; it used to shrink to a sliver the width of its spinner."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Button."
+    }
+  ]
+}

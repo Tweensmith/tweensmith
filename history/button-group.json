@@ -1,0 +1,26 @@
+{
+  "slug": "button-group",
+  "since": "0.1.0",
+  "changes": [
+    { "version": "0.1.0", "date": "2026-12-01", "kind": "fixed", "summary": "In the gallery sample, the handle that resizes the panel takes a finger: its touch area is 45px wide (it was 36px, part of it past the screen's edge on a phone). The component itself did not change." },
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "fixed", "summary": "Its --ts-button-group-* variables now take effect from a class of yours or from an element around the group, as well as from style; the look is unchanged." },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "With one folded action, the More button's name reads \"1 more action\"; it read \"1 more actions\"."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "Its variables take the component's full name: --ts-bgrp-gap, -line and -radius are now --ts-button-group-gap, -line and -radius, and the two seam colours can be set as --ts-button-group-seam-line and --ts-button-group-seam-fill; the rest are private. The root carries `data-disabled` while disabled, the record lists all of these in a `styling` field, and `labels` can be set for every group from a Phrasebook on <Theme>, with `options` and `action` for the menu's fallback names."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "added",
+      "summary": "First version of Button Group: related actions drawn as one outline with one hairline between neighbours, folding the trailing ones into a More menu when the row is too narrow."
+    }
+  ]
+}

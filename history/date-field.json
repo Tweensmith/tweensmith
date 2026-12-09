@@ -1,0 +1,9 @@
+{
+  "slug": "date-field",
+  "since": "0.1.0",
+  "changes": [
+    { "version": "0.1.0", "date": "2026-12-01", "kind": "changed", "summary": "With a mouse too, the calendar in the popover is one card, not a padded card inside the popover's padded card: the calendar gives up its own padding and edge and the popover is 312px wide (it was 344px). The days keep their size and place. On a phone or a touch screen nothing changed." },
+    { "version": "0.1.0", "date": "2026-12-01", "kind": "fixed", "summary": "On a phone or any touch screen the calendar's days are 44px wide (they were 40px, under the size a finger needs). The calendar sat as a padded card inside the popover's padded card; on a small screen it now gives up its own padding and edge, so the popover is its one card. With a mouse on a wide screen nothing changed. On a screen 320px wide the days are 39px: seven of 44px do not fit." },
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "added", "summary": "First version of Date Field." }
+  ]
+}

@@ -1,0 +1,52 @@
+name: Component proposal
+description: Propose a new component or a new prop. Nothing is built until the proposal is accepted.
+labels: [proposal]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A component needs four things settled before any code: its spec, its motion, its states, and whether it
+        is free. Fill in what you can; the maintainer decides and may take a few days to reply.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What it is for
+      description: The job it does in an app, and why the existing components do not do it.
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: Spec
+      description: Props with their types and defaults, variants, sizes, and what a keyboard and a screen reader get.
+    validations:
+      required: true
+  - type: textarea
+    id: motion
+    attributes:
+      label: Motion
+      description: What moves, on which spring from tokens.json, and what happens under reduced motion.
+    validations:
+      required: true
+  - type: textarea
+    id: states
+    attributes:
+      label: States
+      description: For example default, hover, focus, active, disabled, loading, error, empty.
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: Who would build it
+      options:
+        - I would like to build it once accepted
+        - I am asking for it to be built
+    validations:
+      required: true

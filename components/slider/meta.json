@@ -1,0 +1,124 @@
+{
+  "name": "Slider",
+  "slug": "slider",
+  "export": "Slider",
+  "order": 26.5,
+  "kind": "components",
+  "category": "forms",
+  "subcategory": "pickers",
+  "platform": "web",
+  "level": "primitive",
+  "tier": "free",
+  "added": "2026-11-30",
+  "hint": "Drag the thumb, press the track, or use the arrow keys.",
+  "description": "One thumb on a track for one value: a volume, a brightness, a zoom level, a balance around a middle. The thumb is held, not teleported: a press on the track sends it there on a spring, a drag takes it over without a jump, and while it is held a value tag rises above it and leans against the travel, standing upright again when the hand stops.",
+  "intents": [
+    "volume slider",
+    "single value slider",
+    "brightness or opacity control",
+    "zoom level slider",
+    "balance slider with a centre",
+    "pick one number by dragging"
+  ],
+  "tags": [
+    "slider",
+    "single thumb",
+    "volume",
+    "brightness",
+    "opacity",
+    "zoom",
+    "balance",
+    "value tag",
+    "marks",
+    "one value"
+  ],
+  "usage": "Use for one number on a scale where the place matters more than the exact digits: a volume, a brightness, an opacity, a zoom level, a tip, a price cap. For two ends of a range use Range Slider; for an exact count use Stepper; for a score use Rating. Set `min`, `max` and `step` (or `step=\"any\"` for a continuous value; a step that does not divide the range still reaches `max` with End), a `label` (or `aria-label`), then `value` + `onChange` (controlled) or `defaultValue`. `onChange` fires as the value changes; `onChangeEnd` once when a drag, a press or a key press is done, never for a value that did not change: save there. A controlled slider follows the hand while it is held and then rests on the value it reported; when `value` has not followed 300ms after the hand or key lets go, it goes back to `value`. A value outside `min`..`max` is drawn at the nearest end and never written back; a `value` that is not a number (still loading) rests at `min`, or at `origin` when that is set. `origin` is where the fill grows from (default `min`): `origin={0}` on -50..50 fills from the middle, for a balance, a pan or an exposure. `marks` is `true` for a tick at every step (past 20 steps, one tick every few steps so there are at most 21) or a list of `{ value, label? }`; labelled marks are written under the track and a pointer press on one sends the thumb there. `snap=\"marks\"` makes the marks the only values: the thumb follows the finger freely while held, the value changes once each time it comes nearest another mark, and it lands on that mark when let go. `tag` is \"hold\" (the default: while held or focused from the keyboard), \"always\" or \"never\"; `showValue` writes the value at the end of the label row. `formatValue(value)` writes the number on screen and for screen readers; without it numbers are written through Intl in the Theme's locale. `name` puts the value in a form through a hidden input; a form reset brings back `defaultValue`; `disabled` is not submitted. `required` means nothing for a slider (it always has a value), so there is no such prop. `readOnly` keeps it focusable and announced but it does not move. `orientation=\"vertical\"` puts min at the bottom and takes its height from `length` (px or any CSS length) or from its container. A wheel over the slider scrolls the page, never the value. On touch: a horizontal slider lets a vertical page scroll that starts on it go on as a scroll (nothing changes until it is a tap or a drag along the track), and the thumb's target is 44px or more at every size. `labels` replaces the words it writes itself: `name` (the accessible name when there is no label) and `markValue` (\"{value}, {mark}\", said on a labelled mark when `formatValue` is not given); a Phrasebook on <Theme> fills the rest.",
+  "states": [
+    "default",
+    "focus",
+    "dragging",
+    "disabled",
+    "error"
+  ],
+  "previewState": "dragging",
+  "keyboard": [
+    { "keys": "Tab", "does": "Moves to the thumb (not when disabled)." },
+    { "keys": "ArrowRight / ArrowUp", "does": "One step up; with snap \"marks\", the next mark. In right to left ArrowLeft is the one that adds, ArrowRight takes away." },
+    { "keys": "ArrowLeft / ArrowDown", "does": "One step down; with snap \"marks\", the mark before." },
+    { "keys": "PageUp / PageDown", "does": "A tenth of the range up or down (or `largeStep`), at least one step; with snap \"marks\", to the mark nearest that far on." },
+    { "keys": "Home / End", "does": "To `min` or `max` (with snap \"marks\", the first or the last mark)." }
+  ],
+  "screenReader": "One slider (role slider) named by `label`, else `aria-label`, else \"Value\". It says its value through `formatValue` as aria-valuetext (on a labelled mark without `formatValue`: \"50, Half\"), with aria-valuemin, aria-valuemax, aria-valuenow and aria-orientation. `readOnly` is aria-readonly, `disabled` aria-disabled and out of the Tab order, `error` aria-invalid with the message read as its description (a hint is read the same way). The label row's readout, the tag and the mark labels are hidden from screen readers: the slider says the value itself.",
+  "controls": [
+    { "group": "Scale", "key": "min", "label": "Min", "type": "range", "min": -100, "max": 0, "step": 10, "default": 0 },
+    { "group": "Scale", "key": "max", "label": "Max", "type": "range", "min": 10, "max": 1000, "step": 10, "default": 100 },
+    { "group": "Scale", "key": "step", "label": "Step", "type": "range", "min": 1, "max": 50, "step": 1, "default": 1 },
+    { "group": "Behaviour", "key": "snap", "label": "Snap to", "type": "select", "options": ["step", "marks"], "default": "step" },
+    { "group": "Behaviour", "key": "tag", "label": "Value tag", "type": "select", "options": ["hold", "always", "never"], "default": "hold" },
+    { "group": "Behaviour", "key": "spring", "label": "Spring", "type": "select", "options": ["snappy", "settle", "soft"], "default": "snappy" },
+    { "group": "Look", "key": "size", "label": "Size", "type": "select", "options": ["sm", "md", "lg"], "default": "md" },
+    { "group": "Look", "key": "orientation", "label": "Orientation", "type": "select", "options": ["horizontal", "vertical"], "default": "horizontal" },
+    { "group": "Look", "key": "showValue", "label": "Value in the label row", "type": "toggle", "default": true },
+    { "group": "Content", "key": "label", "label": "Label", "type": "text", "default": "" },
+    { "group": "Content", "key": "hint", "label": "Hint", "type": "text", "default": "" },
+    { "group": "State", "key": "disabled", "label": "Disabled", "type": "toggle", "default": false },
+    { "group": "State", "key": "readOnly", "label": "Read only", "type": "toggle", "default": false },
+    { "group": "Demo", "key": "demo", "label": "Sample content", "type": "toggle", "default": false }
+  ],
+  "presets": {
+    "Vertical": { "orientation": "vertical", "label": "Level", "tag": "always" },
+    "Large, tag always": { "size": "lg", "tag": "always", "label": "Brightness" }
+  },
+  "demoProps": {
+    "demo": true
+  },
+  "dataProps": [
+    { "key": "value", "type": "number", "description": "Controlled value. Pass it with onChange; the thumb rests where it says (drawn at the nearest end when outside min..max, never written back). Leave undefined to let the slider keep its own." },
+    { "key": "defaultValue", "type": "number", "description": "Starting value when uncontrolled, put on the nearest step; also what a form reset brings back. Defaults to `origin`, else `min`." },
+    { "key": "onChange", "type": "(value: number) => void", "description": "Called as the value changes: each step a drag crosses, a press on the track or a mark, each key press." },
+    { "key": "onChangeEnd", "type": "(value: number) => void", "description": "Called once when a drag, a press or a key press is done, with the value it left; not called when the value did not change." },
+    { "key": "origin", "type": "number", "description": "The value the fill grows from. Defaults to `min`; `origin={0}` on -50..50 fills from the middle to the thumb on either side." },
+    { "key": "step", "type": "number | \"any\"", "description": "The gap between the values the thumb can rest on; 1 when left out. `\"any\"` lets it rest anywhere under a pointer, and an arrow key then moves a hundredth of the range." },
+    { "key": "marks", "type": "boolean | Array<{ value: number; label?: string } | null>", "description": "`true`: a tick at every step (one every few steps past 20). A list: a tick at each value, and its label under the track; a pointer press on a label sends the thumb there. Entries that are null, have no value, sit outside min..max or repeat a value are left out." },
+    { "key": "largeStep", "type": "number", "description": "How far PageUp and PageDown move. Defaults to a tenth of the range, at least one step." },
+    { "key": "formatValue", "type": "(value: number) => string", "description": "Writes the value for the label row, the tag and aria-valuetext. Without it numbers are written through Intl in the Theme's locale." },
+    { "key": "error", "type": "string", "description": "An error you already have: the thumb ring and the fill turn the danger colour and the message shows under the slider and is announced." },
+    { "key": "name", "type": "string", "description": "Form field name: a hidden input carries the value in a <form>. A form reset brings back defaultValue; when disabled it is not submitted." },
+    { "key": "length", "type": "number | string", "description": "The track's height when vertical: px as a number, or any CSS length. Left out, a vertical slider fills its container's height (160px when the container gives none)." },
+    { "key": "labels", "type": "{ name?: string; markValue?: string }", "description": "Replaces the words the slider writes itself: `name` (\"Value\", the accessible name when there is no label) and `markValue` (\"{value}, {mark}\")." },
+    { "key": "ref", "type": "Ref<HTMLDivElement>", "description": "Goes to the root <div>." },
+    { "key": "...rest", "type": "attributes", "description": "Any other attribute (id, data-*, aria-*) goes to the root <div>; aria-label and aria-describedby go to the slider itself. className and style are merged with the component's own." }
+  ],
+  "styling": {
+    "root": {
+      "element": "div",
+      "otherwise": "a <section> holding three sliders when `demo` is on"
+    },
+    "states": [
+      { "name": "disabled", "when": "`disabled` is on" },
+      { "name": "readonly", "when": "`readOnly` is on" },
+      { "name": "invalid", "when": "`error` is set" },
+      { "name": "dragging", "when": "the thumb is held under a pointer (a drag, or a press on the track until it is let go)" }
+    ],
+    "options": [
+      { "name": "size", "values": ["sm", "md", "lg"], "absent": "never: always written, md by default" },
+      { "name": "orientation", "values": ["horizontal", "vertical"], "absent": "never: always written, horizontal by default" }
+    ],
+    "variables": [
+      { "name": "slider-track-thickness", "default": "3px, 4px or 6px by size", "does": "The track's thickness" },
+      { "name": "slider-track-fill", "default": "ink at 48% (40% in dark mode)", "does": "The track's colour where the value has not filled it" },
+      { "name": "slider-value-fill", "default": "accent (with an error: danger)", "does": "The filled part of the track and the ticks it has passed" },
+      { "name": "slider-radius", "default": "fully round", "does": "The track's corners" },
+      { "name": "slider-thumb-size", "default": "18px, 22px or 26px by size (on touch 24px, 28px or 32px); its target stays 44px or more", "does": "The thumb's width and height" },
+      { "name": "slider-thumb-fill", "default": "surface", "does": "The thumb's face" },
+      { "name": "slider-thumb-border", "default": "2px", "does": "The thickness of the thumb's ring" },
+      { "name": "slider-thumb-line", "default": "accent (with an error: danger)", "does": "The colour of the thumb's ring" },
+      { "name": "slider-thumb-radius", "default": "fully round", "does": "The thumb's corners" },
+      { "name": "slider-mark-size", "default": "6px", "does": "The length of each tick under the track" },
+      { "name": "slider-mark-fill", "default": "ink at 50%", "does": "The ticks the value has not passed" },
+      { "name": "slider-tag-fill", "default": "ink", "does": "The value tag's background" },
+      { "name": "slider-tag-ink", "default": "bg", "does": "The value tag's text" }
+    ]
+  },
+  "example": "<Slider\n  label=\"Volume\"\n  min={0}\n  max={100}\n  name=\"volume\"\n  value={volume}\n  onChange={setVolume}\n  onChangeEnd={(v) => save({ volume: v })}\n  formatValue={(v) => `${v}%`}\n/>"
+}

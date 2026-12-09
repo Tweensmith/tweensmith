@@ -1,0 +1,297 @@
+{
+  "name": "Mode Switch",
+  "slug": "mode-switch",
+  "export": "ModeSwitch",
+  "order": 23.7,
+  "kind": "components",
+  "category": "forms",
+  "subcategory": "choices",
+  "platform": "web",
+  "level": "primitive",
+  "tier": "free",
+  "added": "2026-11-27",
+  "hint": "Press an icon or use the arrow keys: the thumb travels and the page drawing follows. Try One button in the panel.",
+  "description": "The reader's choice of light, dark or their system's setting, drawn as a sun, a moon and a screen and never as words. The thumb travels to the chosen icon on a spring and the sun turns in to meet it. It works out what the choice comes to, light or dark, and tells you, including when the system changes while the choice is System, so you hand one value to your Theme. Give it a storage key and it remembers the choice in the browser and keeps every switch with that key in step, on the page and in other tabs. It can drop the system choice, or become a single button that steps to the next choice.",
+  "intents": [
+    "light and dark mode switch",
+    "dark mode toggle with a system option",
+    "theme toggle with sun and moon icons",
+    "let the user choose light, dark or system",
+    "remember the chosen colour mode",
+    "one button that toggles dark mode in a navbar",
+    "follow the operating system's colour scheme"
+  ],
+  "tags": [
+    "mode switch",
+    "dark mode",
+    "light mode",
+    "theme toggle",
+    "theme switch",
+    "colour mode",
+    "color mode",
+    "color scheme",
+    "appearance",
+    "system",
+    "sun",
+    "moon",
+    "toggle",
+    "prefers-color-scheme",
+    "theme switcher",
+    "night mode",
+    "theme picker"
+  ],
+  "usage": "Use where the reader chooses how the whole interface looks: a navbar, a footer, a settings page. Keep the mode in your own state and hand it to the Theme: `const [mode, setMode] = useState(\"dark\")`, `<Theme mode={mode}>`, and inside it `<ModeSwitch storageKey=\"mode\" onModeChange={setMode} />`. In a framework with server components that state and the Theme live in a client component. `value`, `defaultValue` and `onChange` are the choice, one of \"light\", \"dark\" and \"system\"; `onModeChange` is what that comes to, \"light\" or \"dark\". It is called once when the page is live, before the browser paints, and again on every change, including when the system changes while the choice is System. With `storageKey` the choice is kept in the browser's local storage under that name and read when the page is live; every switch with the same key stays in step, on the same page (a desktop and a mobile navbar) and in other tabs. It is written when the choice has changed, so a controlling parent that turns a choice down stores nothing. The switch does the remembering, so it has to be on the page for a stored choice to apply: put it in a layout every page shares. A page built in the browser is in the right mode from its first paint. A page built on a server is drawn in whatever mode your state starts with, and changes once it is live if the stored choice or the system says otherwise. To avoid that change, keep two cookies yourself, the choice (`onChange`) and the mode it came to (`onModeChange`); on the server start your `mode` state from the second and pass the first as `value`. A first visit with the choice on System is still a guess, since a server cannot see the reader's system. `system={false}` offers the two modes only (a stored or given \"system\" is then shown as the mode it comes to, and is still what `onChange` is handed from storage). `cycle` makes it one square button showing the current choice that steps to the next on each press, in the order light, dark, system, for a crowded navbar; the three-icon form shows every choice and is the default. The icons are the kit's sun, moon and desktop. There is no text and no option for one: `label` names the control and `labels` names each choice for a screen reader and the tooltip, so translate those. Sizes are Button's heights: 34, 42 and 52px; on a phone or a touch screen it is 44 tall at least and each choice is 44 wide. Its corners follow Button's (`buttonShape` on the Theme). Do not use it for an on/off setting (use Switch) or for a choice among your own options (use Segmented Control). The attributes and variables you can restyle with are listed under styling.",
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "disabled"
+  ],
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "does": "Moves to the chosen icon; the control is one stop."
+    },
+    {
+      "keys": "ArrowRight / ArrowDown",
+      "does": "Chooses the next mode, wrapping from the last to the first. Left and right swap in a right-to-left page."
+    },
+    {
+      "keys": "ArrowLeft / ArrowUp",
+      "does": "Chooses the previous mode, wrapping from the first to the last."
+    },
+    {
+      "keys": "Home / End",
+      "does": "Chooses the first or the last mode."
+    },
+    {
+      "keys": "Enter / Space",
+      "does": "With `cycle`: steps to the next mode."
+    }
+  ],
+  "screenReader": "A radio group named by `label` (\"Colour mode\") with one radio per choice, each named by `labels` (\"Light\", \"Dark\", \"System\") and marked checked or not; the icons are hidden from it. Each choice's name is also its tooltip. With `cycle` it is one button whose name is the label and the current choice (\"Colour mode: Dark\"), with the choice alone as its tooltip; after a press the new name is also said through a polite status message, since not every screen reader re-reads a focused button whose name changed. Disabled is announced and skipped by Tab. In forced colours the track keeps an edge and the chosen icon takes the system's highlight.",
+  "dataProps": [
+    {
+      "key": "value",
+      "type": "\"light\" | \"dark\" | \"system\"",
+      "description": "The choice, when you control it. Update it in `onChange`."
+    },
+    {
+      "key": "defaultValue",
+      "type": "\"light\" | \"dark\" | \"system\"",
+      "description": "The choice to start with when you do not control it. A stored choice replaces it once the page is live.",
+      "default": "system"
+    },
+    {
+      "key": "onChange",
+      "type": "(value: \"light\" | \"dark\" | \"system\", event: React.MouseEvent<HTMLButtonElement> | React.KeyboardEvent<HTMLDivElement> | null) => void",
+      "description": "Called with the new choice. The event is the click on a choice or the key press on the group, and null when the choice came from storage."
+    },
+    {
+      "key": "onModeChange",
+      "type": "(mode: \"light\" | \"dark\") => void",
+      "description": "Called with what the choice comes to: once when the page is live, before the browser paints, then on every change, including a change of the system's setting while the choice is System. Hand it to your Theme's `mode`."
+    },
+    {
+      "key": "storageKey",
+      "type": "string",
+      "description": "Remember the choice in the browser's local storage under this name. Every switch with the same key stays in step, on this page and in other tabs. Left out, nothing is stored."
+    },
+    {
+      "key": "system",
+      "type": "boolean",
+      "description": "Offer the system choice. Off leaves light and dark.",
+      "default": true
+    },
+    {
+      "key": "cycle",
+      "type": "boolean",
+      "description": "One button showing the current choice; each press steps to the next.",
+      "default": false
+    },
+    {
+      "key": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "description": "Height: 34, 42 or 52px. On a phone or touch screen 44 at least, with each choice 44 wide.",
+      "default": "md"
+    },
+    {
+      "key": "disabled",
+      "type": "boolean",
+      "description": "Shown but not usable.",
+      "default": false
+    },
+    {
+      "key": "label",
+      "type": "string",
+      "description": "The control's name for a screen reader: \"Colour mode\" when left out, or the Phrasebook's `name`. An `aria-label` of your own replaces it."
+    },
+    {
+      "key": "labels",
+      "type": "{ name?: string, light?: string, dark?: string, system?: string, buttonName?: string }",
+      "description": "Each choice's name, for a screen reader and the tooltip. Defaults: Light, Dark, System; name is the control's own when `label` is not given (Colour mode). buttonName is the one button's name with `cycle`, default \"{name}: {mode}\" ({name} is the label, {mode} the current choice's name). A Theme's Phrasebook can give them too; these win."
+    },
+    {
+      "key": "demo",
+      "type": "boolean",
+      "description": "Adds a drawing of a page that follows the choice. Gallery only.",
+      "default": false
+    },
+    {
+      "key": "className",
+      "type": "string",
+      "description": "Class on the root, beside the component's own."
+    },
+    {
+      "key": "style",
+      "type": "React.CSSProperties",
+      "description": "Style on the root. The variables under styling can be set here or on any element above."
+    },
+    {
+      "key": "ref",
+      "type": "Ref<HTMLElement>",
+      "description": "The radio group, or the button with `cycle`."
+    },
+    {
+      "key": "...rest",
+      "type": "attributes",
+      "description": "Any other attribute (id, aria-*, data-*) goes to the root."
+    }
+  ],
+  "controls": [
+    {
+      "group": "State",
+      "key": "defaultValue",
+      "label": "Starts on",
+      "type": "select",
+      "options": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "default": "system"
+    },
+    {
+      "group": "State",
+      "key": "disabled",
+      "label": "Disabled",
+      "type": "toggle",
+      "default": false
+    },
+    {
+      "group": "Style",
+      "key": "system",
+      "label": "System choice",
+      "type": "toggle",
+      "default": true
+    },
+    {
+      "group": "Style",
+      "key": "cycle",
+      "label": "One button",
+      "type": "toggle",
+      "default": false
+    },
+    {
+      "group": "Style",
+      "key": "size",
+      "label": "Size",
+      "type": "select",
+      "options": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    {
+      "group": "Demo",
+      "key": "demo",
+      "label": "Page drawing",
+      "type": "toggle",
+      "default": false
+    }
+  ],
+  "presets": {
+    "Two modes": {
+      "system": false,
+      "defaultValue": "dark"
+    },
+    "One button": {
+      "cycle": true,
+      "defaultValue": "dark"
+    },
+    "Small": {
+      "size": "sm"
+    }
+  },
+  "demoProps": {
+    "demo": true
+  },
+  "styling": {
+    "root": {
+      "element": "div",
+      "otherwise": "a button with `cycle`"
+    },
+    "states": [
+      {
+        "name": "disabled",
+        "when": "`disabled` is on"
+      },
+      {
+        "name": "checked",
+        "when": "the option is the chosen one",
+        "on": "each option (not with `cycle`)"
+      }
+    ],
+    "options": [
+      {
+        "name": "size",
+        "values": [
+          "sm",
+          "lg"
+        ],
+        "absent": "md"
+      },
+      {
+        "name": "cycle",
+        "values": [],
+        "absent": "off"
+      }
+    ],
+    "variables": [
+      {
+        "name": "mode-switch-fill",
+        "default": "surface2",
+        "does": "The track"
+      },
+      {
+        "name": "mode-switch-line",
+        "default": "line",
+        "does": "The track's edge"
+      },
+      {
+        "name": "mode-switch-thumb-fill",
+        "default": "surface (a lifted grey in dark mode)",
+        "does": "The thumb under the chosen icon",
+        "only": "three icons, not `cycle`"
+      },
+      {
+        "name": "mode-switch-ink",
+        "default": "ink2",
+        "does": "Icons at rest"
+      },
+      {
+        "name": "mode-switch-checked-ink",
+        "default": "ink",
+        "does": "The chosen icon, an icon under the pointer, and the one button's icon"
+      },
+      {
+        "name": "mode-switch-radius",
+        "default": "Button's corners (radius-button, else radius-md)",
+        "does": "The track's corners; the thumb and options follow, less the inner space"
+      }
+    ]
+  },
+  "example": "import { useState, type ReactNode } from \"react\";\nimport { ModeSwitch } from \"@tweensmith/ui/mode-switch\";\n\n// Theme is the kit's own (components/_shared/theme)\nexport function App({ children }: { children: ReactNode }) {\n  const [mode, setMode] = useState<\"light\" | \"dark\">(\"dark\");\n  return (\n    <Theme mode={mode} page>\n      <header>\n        {/* remembers the choice and follows the system while the choice is System */}\n        <ModeSwitch storageKey=\"mode\" onModeChange={setMode} />\n      </header>\n      {children}\n    </Theme>\n  );\n}\n\n{/* a single button for a crowded navbar, light and dark only */}\n<ModeSwitch cycle system={false} storageKey=\"mode\" onModeChange={setMode} />\n\n{/* controlled, with your own names for a translated page */}\n<ModeSwitch value={choice} onChange={setChoice} onModeChange={setMode}\n  label=\"Farbmodus\" labels={{ light: \"Hell\", dark: \"Dunkel\", system: \"System\" }} />"
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "avatar",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "changed",
+      "summary": "The record types `onClick`'s event as React's own, `React.MouseEvent<HTMLButtonElement>`, and says that with `href` the avatar is a link and the handler runs on the link's click. It was typed with the browser's event. Nothing in the component changed."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "Writes data-loading while loading and data-disabled while a disabled link or button, for selectors; the record lists what it promises for restyling. A link is drawn with `linkAs`, or the Theme's link setting. The status words read from the Phrasebook."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "In right to left the status mark and the badge sit on the left-hand corners, mirrored."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-21",
+      "kind": "added",
+      "summary": "First version of Avatar."
+    }
+  ]
+}

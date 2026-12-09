@@ -1,0 +1,44 @@
+{
+  "slug": "alert-banner",
+  "since": "0.1.0",
+  "changes": [
+    { "version": "0.1.0", "date": "2026-12-04", "kind": "changed", "summary": "The sample's addresses use the reserved `.example` ending (studio.example) instead of a made-up domain that could be someone's real site. Only sample text changed." },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-01",
+      "kind": "fixed",
+      "summary": "The record's example compiles under strict TypeScript: its error state is `useState<Error | null>(null)`. The component did not change."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "changed",
+      "summary": "The record types the event of `onAction` and `onSecondary` as React's own, `React.MouseEvent<HTMLButtonElement>`, which is what they always received. It was typed with the browser's event, which refused a handler written the usual React way in strict TypeScript. Nothing in the component changed."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The root carries data-empty when there is nothing to show, data-open while the banner shows, and data-disabled and data-loading while those props are on, for your own CSS to hook. The default words of the restore link and the × (\"Show the banner again\", \"Dismiss\") are kept in a table, so a Phrasebook given to <Theme> translates them; `restoreLabel` and `dismissLabel` still win. The title and the description read their sizes from the theme's type scale (h6 and small); with no scale set they look the same."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "Right to left: the outline surface's tone bar, the countdown line and the padding sit on the reading side's start, and the countdown shrinks toward it."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Alert Banner."
+    }
+  ]
+}

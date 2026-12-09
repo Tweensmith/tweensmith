@@ -1,0 +1,15 @@
+{
+  "name": "@tweensmith/runtime",
+  "version": "0.1.0",
+  "description": "The shared runtime of Tweensmith components: Theme, the style registry, the hooks and the icon set.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": true,
+  "publishConfig": { "access": "public" },
+  "keywords": ["react", "components", "motion", "theme"],
+  "peerDependencies": {
+    "motion": ">=11",
+    "react": ">=18",
+    "react-dom": ">=18"
+  }
+}

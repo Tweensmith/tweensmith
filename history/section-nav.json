@@ -1,0 +1,13 @@
+{
+  "slug": "section-nav",
+  "since": "0.1.0",
+  "changes": [
+    { "version": "0.1.0", "date": "2026-12-01", "kind": "fixed", "summary": "In Safari the switch rows of the gallery's sample were up to three times too tall, with their text centred in the empty space: Safari keeps a grid's rows at the height they had when the box was first laid out narrow. The sample stacks them in a column now, which looks the same in other browsers. The component itself did not change." },
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "changed", "summary": "The workspace settings page the gallery shows moved out of the component into a file of its own, which an install does not include. The component no longer imports Button, Switch, Text Field, Segmented Control or Avatar, so installing Section Nav brings none of them along. With `demo` and no sample file the nav draws from its props. The nav itself and the gallery's sample are unchanged." },
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "changed", "summary": "The record types a ref given as `root` or `scroller` as `RefObject<HTMLElement | null>`, which is what `useRef<HTMLDivElement>(null)` gives under React 19's types; a plain ref was refused before. Nothing in the component changed." },
+    { "version": "0.1.0", "date": "2026-11-30", "kind": "fixed", "summary": "Its --ts-section-nav-* variables now take effect from a class of yours or from an element around the nav, as well as from style, and a value you set wins in both orientations and on phones; the look is unchanged." },
+    { "version": "0.1.0", "date": "2026-11-28", "kind": "changed", "summary": "The look's variables are named for the component in full: --ts-snav-* became --ts-section-nav-*, and the three colours end in fill (rail-fill, read-fill, marker-fill). They are listed in the record's styling field. An item's own data-* and aria-* keys reach its link." },
+    { "version": "0.1.0", "date": "2026-11-28", "kind": "fixed", "summary": "Right to left: the vertical marker and the read part of the rail sit on the rail's side by the element's own direction, not only under a dir attribute." },
+    { "version": "0.1.0", "date": "2026-11-25", "kind": "added", "summary": "First version of Section Nav: a list of a page's sections whose marker follows the reader continuously and travels with the page on a press." }
+  ]
+}

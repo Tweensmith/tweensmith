@@ -1,0 +1,37 @@
+{
+  "slug": "radio-group",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "changed",
+      "summary": "The record types `onChange`'s event as React's own, `React.ChangeEvent<HTMLInputElement>` (still null on a form reset). It was typed as the browser's plain Event. Nothing in the component changed."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The fieldset carries data-disabled, data-readonly and data-invalid, and each option row data-checked when chosen and data-disabled when it cannot be chosen; data-size is written only for sm and lg. The record lists these in its styling field. An option's data- and aria- keys go onto its row. Descriptions read their size from the type scale's small step."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "Right to left: the required star keeps its gap on the reading side, and read-only arrow keys follow a direction set on Theme before the page's own."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-21",
+      "kind": "added",
+      "summary": "First version of Radio Group."
+    }
+  ]
+}

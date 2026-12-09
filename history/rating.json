@@ -1,0 +1,31 @@
+{
+  "slug": "rating",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The root carries data-disabled, data-readonly and data-invalid while each state is on; the record lists them in its styling field. The star colour's variable is private now (--rate-tone, still set by `tone`). New `labels` prop: the announced value comes from one English table (\"3.5 out of 5 stars\", plural on the number of stars), which `labels` or a Phrasebook on Theme can change; `formatValue` still wins."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "fixed",
+      "summary": "Right to left: ArrowLeft raises the rating and ArrowRight lowers it, and a pointer picks the star under it, counted from the right."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-25",
+      "kind": "changed",
+      "summary": "Font sizes are whole pixels now: each half-pixel size went up to the next pixel.",
+      "scope": "kit"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Rating."
+    }
+  ]
+}

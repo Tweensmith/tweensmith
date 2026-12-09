@@ -1,0 +1,42 @@
+{
+  "slug": "liquid-tabs",
+  "since": "0.1.0",
+  "changes": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-01",
+      "kind": "fixed",
+      "summary": "The record's example compiles under strict TypeScript: it keeps the id as `setTab(String(id))`, since a tab id may be a number. The component did not change."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-30",
+      "kind": "fixed",
+      "summary": "On a server-rendered page opened on a phone, React no longer warns that a style it drew first differs from the server's. The first drawing over server HTML now agrees with the server and the phone layout follows at once; where the bar ends up is the same as before."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "changed",
+      "summary": "The root carries data-disabled while every tab is disabled, a tab object's own data-* and aria-* keys reach its button, and the root's text colour is a stylesheet rule rather than an inline style, so a class of your own can set it. The record lists what you can restyle in a styling field."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-28",
+      "kind": "accessibility",
+      "summary": "In right to left the arrow keys follow the direction they point (ArrowLeft moves to the next tab), the panel slides in from the side the selection moved toward, and an overflowing rail scrolls the selected tab into view and fades the right edges."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-23",
+      "kind": "motion",
+      "summary": "The pill animates the position and width of its SVG shapes between tabs, because scaling them would distort the rounded caps; the panel moves by transform."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-20",
+      "kind": "added",
+      "summary": "First version of Liquid Tabs."
+    }
+  ]
+}
