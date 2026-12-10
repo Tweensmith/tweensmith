@@ -7,7 +7,7 @@
 
 A motion-first component library that your AI builds with, served over MCP.
 
-Tweensmith is a motion-first component library for React and Expo. Its movement is written down as five named
+Tweensmith is a motion-first component library for React. Its movement is written down as five named
 springs, each component spells out its controls and the range each one takes, and an MCP server hands all of
 it to your coding agent, so the agent picks the right part and uses it as designed.
 

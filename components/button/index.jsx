@@ -156,13 +156,22 @@ export const Button = forwardRef(function Button({
     } else if (!busy && !morphing.current && el) { atRest(el); idle.current = { w: el.offsetWidth, h: el.offsetHeight }; }
     if (busy || morphing.current) pad(); // before paint: the padding change and a mount in the busy state
   });
+  // At rest a resize updates the idle size. Busy and full width, it pads again: the circle's margins are measured from
+  // its container, which can change width after the morph (a resized window, a turned phone) without a new render. A
+  // change pad caused itself is not answered: a button stretched by its parent gives up width to its margins, and the
+  // two would feed each other.
+  const padded = useRef(-1);
   useEffect(() => {
     const el = own.current;
     if (!el || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(() => { if (!busyRef.current && !morphing.current) idle.current = { w: el.offsetWidth, h: el.offsetHeight }; });
+    const ro = new ResizeObserver((entries) => {
+      if (!busyRef.current && !morphing.current) idle.current = { w: el.offsetWidth, h: el.offsetHeight };
+      else if (fullWidth && (entries.some((e) => e.target !== el) || el.offsetWidth !== padded.current)) pad();
+    });
     ro.observe(el);
+    if (fullWidth && el.parentElement) ro.observe(el.parentElement);
     return () => ro.disconnect();
-  }, [Root]);   // a router-link Button that turns disabled becomes a plain <a>, a new element to watch
+  }, [Root, fullWidth]);   // a router-link Button that turns disabled becomes a plain <a>, a new element to watch
   useEffect(() => () => clearTimeout(morphTimer.current), []);
   // At rest the width belongs to the sheet (auto, or 100% for full width), so a customer's class can set it: drop the
   // inline width motion writes at mount and at the end of a morph. Motion measures again when the next morph starts.
@@ -182,6 +191,7 @@ export const Button = forwardRef(function Button({
     if (!W) return;
     const m = Math.max(0, (W - el.offsetWidth) / 2);
     el.style.marginLeft = el.style.marginRight = m >= 0.5 ? m + "px" : "";
+    padded.current = el.offsetWidth;
   };
   // run after motion has written this frame's width, so the margins match it exactly (no one-frame lag)
   const padAfterRender = () => frame.postRender(pad);

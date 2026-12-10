@@ -1,7 +1,7 @@
 {
   "name": "tweensmith",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A motion-first component library for React, with an MCP server for coding agents.",
   "license": "MIT",
   "type": "module",
