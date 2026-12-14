@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the history check compares a pull request's two ends, so both must be here
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -43,9 +45,7 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
-        run: |
-          git fetch --no-tags --depth=1 origin "$BASE"
-          node scripts/gen-history.mjs --changed "$BASE" "$HEAD"
+        run: node scripts/gen-history.mjs --changed "$BASE" "$HEAD"
       - name: Runtime package builds
         run: node scripts/build-runtime.mjs --out="$RUNNER_TEMP/runtime"
 
