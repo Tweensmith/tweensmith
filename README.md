@@ -54,6 +54,8 @@ white background while the text turns light. In the Next.js App Router, put the 
 body: `<Theme as="body" page>`. The docs' Install page has both setups in full.
 
 ## Connect it to Claude Code
+[![Tweensmith MCP server](https://glama.ai/mcp/servers/Tweensmith/tweensmith/badges/score.svg)](https://glama.ai/mcp/servers/Tweensmith/tweensmith)
+
     claude mcp add tweensmith -- npx -y @tweensmith/mcp@latest
 
 The server runs on your machine, carries the components inside it and makes no network requests. From a clone, the
