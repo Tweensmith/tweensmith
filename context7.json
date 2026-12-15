@@ -1,0 +1,19 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/tweensmith/tweensmith",
+  "public_key": "pk_gqxwlpUNygSTXp8HioQSm",
+  "projectTitle": "Tweensmith",
+  "description": "Motion-first React components, free and open source under MIT. Each component publishes its props, states, presets and tested prop ranges as data, and a local MCP server hands them to coding agents.",
+  "excludeFolders": [".github", "previews", "tests", "scripts", "types", "history"],
+  "excludeFiles": ["AGENTS.md", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "SECURITY.md", "COVERAGE.md"],
+  "rules": [
+    "Search for a component before writing UI (search_components, then get_component), and use its source as it is.",
+    "Wrap the app once in <Theme preset mode> from components/_shared/theme, inside <MotionConfig reducedMotion=\"user\">.",
+    "Colour comes only from --ts-* variables. Mix shadows from var(--ts-black) and highlights from var(--ts-white). No raw hex.",
+    "Move things with the named springs in tokens.json: snappy, settle, soft, entrance, playful. Do not invent stiffness and damping.",
+    "Change a component through its props, inside the tested range its meta.json lists, and prefer a named preset.",
+    "Ask for reduced motion with useReducedMotion() from components/_shared/theme, not the motion library's hook.",
+    "Keep \"use client\" as the first line of a component file when you copy or edit it.",
+    "Keep every interaction: keyboard access, a :focus-visible ring in var(--ts-focus), touch targets of at least 44px."
+  ]
+}
