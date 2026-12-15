@@ -1,7 +1,7 @@
 // Minimal Chrome DevTools Protocol driver shared by probe.mjs and previews.mjs.
 // One headless Chrome, real time (not virtual time), so rAF-driven layout settles like it does for people.
 import { spawn } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, openSync, closeSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createServer } from "node:net";
@@ -41,19 +41,32 @@ export async function launch({ width = 1280, height = 800 } = {}) {
   const profile = mkdtempSync(join(tmpdir(), "tweensmith-cdp-"));
   hook();
   // detached: Chrome leads its own process group, so killing -pid takes its helper processes with it
-  const proc = spawn(CHROME, ["--headless=new", "--disable-gpu", "--hide-scrollbars", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, `--window-size=${width},${height}`, "about:blank"], { stdio: "ignore", detached: true });
+  // Chrome's own messages go to a file beside its profile, so a start that fails can say why. A file, not a pipe: a
+  // pipe would hold this process open. Beside, not inside: an early exit deletes the profile before it can be read.
+  const log = profile + ".log", fd = openSync(log, "w");
+  const proc = spawn(CHROME, ["--headless=new", "--disable-gpu", "--hide-scrollbars", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, `--window-size=${width},${height}`, "about:blank"], { stdio: ["ignore", "ignore", fd], detached: true });
+  closeSync(fd);
   proc.unref();
   const b = { proc, profile };
   live.add(b);
   proc.once("exit", () => { live.delete(b); try { b.watchdog?.kill("SIGKILL"); } catch {} try { rmSync(profile, { recursive: true, force: true }); } catch {} });
   b.watchdog = spawn("/bin/sh", ["-c", 'while kill -0 "$1" 2>/dev/null && kill -0 "$2" 2>/dev/null; do sleep 1; done; kill -9 -"$2" 2>/dev/null; kill -9 "$2" 2>/dev/null; rm -rf "$3"', "watchdog", String(process.pid), String(proc.pid), profile], { stdio: "ignore", detached: true });
   b.watchdog.unref();
-  let target;
-  for (let i = 0; i < 60 && !target; i++) {
+  // up to 30 seconds: a shared CI machine has been seen to need more than 9 for a cold start
+  let target, exited = null;
+  proc.once("exit", (code, signal) => { exited = signal ?? code; });
+  for (let i = 0; i < 200 && !target && exited === null; i++) {
     await new Promise((r) => setTimeout(r, 150));
     try { target = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find((t) => t.type === "page"); } catch {}
   }
-  if (!target) { reap(b); throw new Error("Chrome did not start"); }
+  if (!target) {
+    let said = "";
+    try { said = readFileSync(log, "utf8").trim().split("\n").slice(-12).join("\n"); } catch {}
+    reap(b);
+    try { rmSync(log, { force: true }); } catch {}
+    throw new Error(`Chrome did not start ${exited === null ? "within 30 seconds" : `(it exited: ${exited})`}${said ? `; it said:\n${said}` : ""}`);
+  }
+  try { rmSync(log, { force: true }); } catch {}   // Chrome keeps writing to it, unseen, until it exits
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((r) => ws.addEventListener("open", r, { once: true }));
   let id = 0;
