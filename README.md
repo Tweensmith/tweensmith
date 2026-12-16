@@ -67,6 +67,18 @@ Tools: `list_categories` (the structure: kinds, categories, subcategories), `lis
 snippet; `detail: "reference"` leaves the source out, `shared: false` leaves the shared files out), `get_preview`,
 `get_recipe`, `get_design_tokens` (includes every theme as CSS variables), `get_guidelines`.
 
+## Add the skill
+
+The skill is one file of rules your coding agent follows when it builds with these components. Either command
+saves it into your project:
+
+    npx skills add tweensmith/tweensmith
+    gh skill install tweensmith/tweensmith tweensmith --agent claude-code
+
+Run from Claude Code, the first finds the agent itself; the second names it. For another agent, pass its name:
+`-a <agent>` or `--agent <agent>`. The docs' [skill page](https://tweensmith.com/docs/agents/skill) says what it asks of
+the agent.
+
 ## Theming
 One Theme around the app also carries the components' CSS, so server-rendered pages arrive styled; `locale` on it
 sets how numbers and dates are written (default `en-US`).
